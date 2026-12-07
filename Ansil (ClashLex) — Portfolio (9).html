@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ansil (ClashLex) — Portfolio</title>
+<meta name="description" content="Ansil (ClashLex), Computer Science student at KMEA Engineering College, Kerala.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://clashlex.github.io/Portfolio/">
+<link rel="canonical" href="https://clashlex.github.io/Portfolio/">
+<meta property="og:title" content="Ansil (ClashLex) — Portfolio">
+<meta property="og:description" content="Computer Science student at KMEA Engineering College, Kerala.">
+<meta property="og:image" content="https://clashlex.github.io/Portfolio/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#e9e4d6">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://clashlex.github.io/Portfolio/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ff6b2c'/%3E%3Cpath d='M16 6C16 6 23 14 23 19A7 7 0 0 1 9 19C9 14 16 6 16 6Z' fill='%234a6fe3' stroke='%23f7f1e3' stroke-width='2'/%3E%3C/svg%3E">
+<script>
+/* Apply saved or system theme before first paint (no flash) */
+(function(){try{var s=localStorage.getItem('theme');var d=s?s==='dark':matchMedia('(prefers-color-scheme: dark)').matches;if(d){document.documentElement.classList.add('dark');var m=document.querySelector('meta[name=theme-color]');if(m)m.content='#1c1512';}}catch(e){}})();
+</script>
+<noscript><style>.blur-fade{opacity:1!important;filter:none!important;transform:none!important}</style></noscript>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#e9e4d6;
+    --fg:#2b2118;
+    --muted:#dfd8c7;
+    --muted-fg:#5a5243;
+    --border:rgba(91,58,44,.22);
+    --or:#ff6b2c;
+    --blue:#4a6fe3;
+    --cream:#f7f1e3;
+    --halo:#ebe3d0;
+    --br:#5b3a2c;
+    --slate:#3d2c24;
+    --ink-x:50vw;
+    --ink-y:92vh;
+  }
+  html.dark{
+    --slate:#5b3a2c;
+    --bg:#1c1512;
+    --fg:#f7f1e3;
+    --muted:#2b211c;
+    --muted-fg:#b6ab96;
+    --border:rgba(247,241,227,.18);
+  }
+  html{color-scheme:light}
+  html.dark{color-scheme:dark}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:rgba(255,107,44,.18)}
+  ::selection{background:var(--or);color:var(--cream)}
+  html{scrollbar-width:thin;scrollbar-color:var(--br) var(--bg)}
+  @supports not (scrollbar-color:auto){
+    ::-webkit-scrollbar{width:10px;height:10px}
+    ::-webkit-scrollbar-track{background:var(--bg)}
+    ::-webkit-scrollbar-thumb{background:var(--br);border:2px solid var(--bg);border-radius:6px}
+  }
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--fg);
+    font:500 16px/1.6 'Barlow',-apple-system,BlinkMacSystemFont,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:40;
+    opacity:.72;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Native View Transition API circular reveal synced with WebGL2 InkBleed frontier */
+  ::view-transition-image-pair(root){isolation:auto}
+  ::view-transition-old(root),
+  ::view-transition-new(root){
+    mix-blend-mode:normal;
+    animation-fill-mode:both;
+  }
+  ::view-transition-old(root){
+    z-index:1;
+    animation:holdOld 1.35s linear both;
+  }
+  ::view-transition-new(root){
+    z-index:2;
+    animation:inkClipReveal 1.35s cubic-bezier(.22,.61,.36,1) both;
+  }
+  @keyframes holdOld{
+    from,to{opacity:1}
+  }
+  @keyframes inkClipReveal{
+    from{clip-path:circle(0px at var(--ink-x) var(--ink-y))}
+    to{clip-path:circle(150vmax at var(--ink-x) var(--ink-y))}
+  }
+
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;cursor:pointer}
+  :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+  h1,h2,h3,.cd{font-family:'Barlow Semi Condensed','Arial Narrow',sans-serif}
+  svg{display:block;max-width:100%;height:auto;overflow:visible}
+
+  /* Single-column max-w-2xl layout */
+  .page-shell{
+    max-width:42rem;
+    margin:0 auto;
+    padding:44px 24px 128px;
+    position:relative;
+    z-index:2;
+  }
+  @media (min-width:640px){
+    .page-shell{padding-top:84px}
+  }
+  .view-panel{display:none;flex-direction:column;gap:40px}
+  .view-panel.active{display:flex}
+
+  .blur-fade{
+    opacity:0;
+    filter:blur(6px);
+    transform:translateY(8px);
+    transition:opacity .45s ease,filter .45s ease,transform .45s ease;
+  }
+  .blur-fade.in{opacity:1;filter:blur(0);transform:translateY(0)}
+
+  /* Hero */
+  .hero{display:flex;flex-direction:column;gap:26px}
+  .hero-banner{
+    width:100%;
+    aspect-ratio:1200/630;
+    border-radius:6px;
+    overflow:hidden;
+    border:2px solid var(--br);
+    box-shadow:3px -3px 0 var(--blue),-3px 3px 0 var(--or);
+    filter:url(#rough2);
+    position:relative;
+  }
+  .hero-banner img{width:100%;height:100%;display:block;object-fit:cover}
+  .hero-banner canvas{width:100%;height:100%;display:block}
+  .hero-banner svg{width:100%;height:100%;display:block;overflow:hidden}
+  .hero-split{
+    display:grid;
+    grid-template-columns:1fr; /* 1.15fr .85fr when #hero-stamp is active */
+    gap:24px;
+    align-items:center;
+  }
+  @media (max-width:600px){
+    .hero-split{grid-template-columns:1fr;gap:20px}
+  }
+  .hero-title{
+    margin:0;
+    font-size:clamp(36px,6vw,54px);
+    font-weight:700;
+    letter-spacing:-.02em;
+    line-height:1;
+  }
+  .ansil-stamp-target{
+    position:relative;
+    display:inline-block;
+    cursor:pointer;
+    user-select:none;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .ansil-plain{
+    display:inline-block;
+    transform-origin:center center;
+    transition:transform .2s steps(3),opacity .16s steps(2);
+  }
+  .ansil-svg{
+    position:absolute;
+    left:50%;
+    top:50%;
+    width:136%;
+    transform:translate(-50%,-50%) scale(.88) rotate(2deg);
+    transform-origin:center center;
+    opacity:0;
+    pointer-events:none;
+    z-index:3;
+    transition:transform .22s steps(3),opacity .16s steps(2);
+  }
+  .ansil-svg svg{display:block;width:100%;height:auto;overflow:visible}
+  @media (hover:hover){
+    .ansil-stamp-target:hover .ansil-plain{opacity:0;transform:skewX(-12deg) scale(1.08,.78)}
+    .ansil-stamp-target:hover .ansil-svg{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-2deg)}
+  }
+  .ansil-stamp-target:focus-visible .ansil-plain,
+  .ansil-stamp-target.stamped .ansil-plain{
+    opacity:0;
+    transform:skewX(-12deg) scale(1.08,.78);
+  }
+  .ansil-stamp-target:focus-visible .ansil-svg,
+  .ansil-stamp-target.stamped .ansil-svg{
+    opacity:1;
+    transform:translate(-50%,-50%) scale(1) rotate(-2deg);
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .ansil-stamp-target.stamped .ansil-svg{animation:ansilStampPop .28s steps(1) 1}
+  }
+  @keyframes ansilStampPop{
+    0%{transform:translate(-50%,-50%) scale(1.16) rotate(-5deg)}
+    45%{transform:translate(-50%,-50%) scale(.95) rotate(-.5deg)}
+    100%{transform:translate(-50%,-50%) scale(1) rotate(-2deg)}
+  }
+  .hero-sub{
+    margin:10px 0 0;
+    font-size:16px;
+    line-height:1.55;
+    color:var(--muted-fg);
+  }
+  .hero-meta-row{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:14px;
+    margin-top:14px;
+  }
+  .social-row{display:flex;align-items:center;gap:4px}
+  .icon-pill{
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:34px;
+    height:34px;
+    border-radius:8px;
+    color:var(--muted-fg);
+    transition:background-color .15s,color .15s;
+  }
+  .icon-pill .dock-tip{bottom:38px}
+  .icon-pill.tip-on .dock-tip{opacity:1;visibility:visible;transform:translateX(-50%) scale(1);transition:opacity .08s steps(1),visibility 0s}
+  .icon-pill:hover{background:var(--muted);color:var(--fg)}
+  .clock-tag{
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.05em;
+    color:var(--muted-fg);
+  }
+
+  /* Section Headings */
+  .sec-h2{margin:0 0 14px;font-size:24px;font-weight:700;letter-spacing:-.01em}
+  .prose{margin:0;font-size:15px;line-height:1.68;color:var(--muted-fg)}
+  .prose + .prose{margin-top:10px}
+
+  /* Accordion Resume Cards */
+  .card-list{display:flex;flex-direction:column;gap:14px}
+  .resume-card{
+    display:flex;
+    align-items:flex-start;
+    gap:16px;
+    padding:4px 0;
+    cursor:pointer;
+  }
+  .pm-avatar{width:48px;height:48px;flex-shrink:0}
+  .card-body{flex:1;min-width:0}
+  .card-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .card-org{font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+  .chevron{width:14px;height:14px;color:var(--muted-fg);opacity:0;transition:transform .2s ease,opacity .2s ease}
+  .resume-card:hover .chevron,.resume-card.open .chevron{opacity:1}
+  .resume-card.open .chevron{transform:rotate(90deg)}
+  .card-date{font-size:12px;color:var(--muted-fg);white-space:nowrap}
+  .card-role{font-size:13px;color:var(--muted-fg);margin-top:2px}
+  .card-details{
+    max-height:0;
+    overflow:hidden;
+    font-size:13.5px;
+    line-height:1.6;
+    color:var(--muted-fg);
+    opacity:0;
+    transition:max-height .28s ease,margin-top .2s ease,opacity .2s ease;
+  }
+  .resume-card.open .card-details{max-height:400px;margin-top:8px;opacity:1}
+
+  /* Skills (2x2 Editorial Grid with Risograph Ink Pills) */
+  .skill-groups{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:26px 32px;
+  }
+  @media (max-width:560px){
+    .skill-groups{grid-template-columns:1fr;gap:22px}
+  }
+  .skill-group{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .skill-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:8px;
+    padding-bottom:6px;
+    border-bottom:1px dashed var(--border);
+  }
+  .cat-label{
+    font-family:'Barlow Semi Condensed','Arial Narrow',sans-serif;
+    font-size:15px;
+    font-weight:700;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--fg);
+  }
+  .cat-sub{
+    font-size:11.5px;
+    color:var(--muted-fg);
+  }
+  .pill-plate{fill:var(--slate)}
+  .skill-pills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:2px 0;
+    align-items:center;
+  }
+  .skill-pills svg{
+    height:44px;
+    width:auto;
+    transition:transform .12s steps(2);
+  }
+  .skill-pills svg:hover{
+    transform:translateY(-2px);
+  }
+
+  /* Projects & Hackathons Views */
+  .tab-bar{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    width:fit-content;
+  }
+  .tab-btn{
+    border:1.5px dashed var(--border);
+    background:transparent;
+    padding:5px 13px 4px;
+    border-radius:3px;
+    font-family:'Barlow Semi Condensed','Arial Narrow',sans-serif;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--muted-fg);
+    filter:url(#rough2);
+    transition:background-color .12s steps(2),color .12s steps(2),transform .12s steps(2);
+  }
+  .tab-btn:hover{color:var(--fg);border-color:var(--or);transform:translateY(-1.5px)}
+  .tab-btn.active{
+    background:var(--or);
+    color:var(--cream);
+    border-style:solid;
+    border-color:var(--or);
+    box-shadow:2px -2px 0 var(--blue),-2px 2px 0 var(--br);
+  }
+  .proj-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:36px 26px;
+  }
+  @media (max-width:600px){
+    .proj-grid{grid-template-columns:1fr}
+  }
+  .proj-entry{display:flex;flex-direction:column;gap:10px}
+  .proj-entry.hidden{display:none}
+  .proj-title{margin:4px 0 0;font-size:21px;font-weight:700;line-height:1.1}
+  .proj-desc{margin:0;font-size:14px;line-height:1.55;color:var(--muted-fg)}
+  .proj-tags{font-family:'Barlow Semi Condensed','Arial Narrow',sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+  .proj-shot{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;border:2px solid var(--br);box-shadow:3px -3px 0 var(--blue),-3px 3px 0 var(--or);filter:url(#rough2)}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .blur-fade{transition:none;filter:none;transform:none}
+    .dock-btn,.chevron,.card-details{transition:none}
+  }
+  .proj-link{
+    font-size:13px;
+    font-weight:600;
+    color:var(--fg);
+    text-decoration:underline 2px var(--or);
+    text-underline-offset:4px;
+    width:fit-content;
+  }
+
+  .proj-links{display:flex;flex-wrap:wrap;gap:6px 18px}
+  .proj-links:empty{display:none}
+  .small-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:20px 28px;
+  }
+  @media (max-width:600px){
+    .small-grid{grid-template-columns:1fr}
+  }
+  .small-item{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+  .small-item p{margin:0;font-size:13.5px;color:var(--muted-fg)}
+
+  /* GitHub activity */
+  .gh-wrap svg{width:100%;height:auto}
+  .gh-cell:hover{stroke:#f7f1e3;stroke-width:1.6}
+  .gh-note{margin-top:12px;font-size:13.5px}
+  .gh-tip{position:fixed;z-index:70;display:none;pointer-events:none;line-height:0;white-space:nowrap;transform:translate(-50%,-100%)}
+  .gh-tip svg{display:block;max-width:none}
+
+  /* Contact */
+  .contact-sec{
+    text-align:center;
+    padding:24px 12px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:16px;
+  }
+  .contact-icons{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    margin-top:4px;
+  }
+  .contact-stamp-btn{
+    position:relative;
+    width:46px;
+    height:46px;
+    border-radius:10px;
+    border:none;
+    background:transparent;
+    padding:0;
+    display:grid;
+    place-items:center;
+    transition:transform .14s steps(2);
+  }
+  .contact-stamp-btn:hover{transform:translateY(-3px) scale(1.08)}
+  .contact-stamp-btn:active{transform:scale(.9)}
+  .contact-stamp-btn .dock-tip{bottom:48px}
+  .contact-stamp-btn.tip-on .dock-tip{opacity:1;visibility:visible;transform:translateX(-50%) scale(1);transition:opacity .08s steps(1),visibility 0s}
+  .pill-tag{
+    display:inline-block;
+    border-radius:3px;
+    background:var(--or);
+    color:var(--cream);
+    padding:5px 14px 4px;
+    font-family:'Barlow Semi Condensed','Arial Narrow',sans-serif;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    box-shadow:2.5px -2px 0 var(--blue),-2.5px 2px 0 var(--br);
+    filter:url(#rough2);
+  }
+  .contact-h2{margin:0;font-size:clamp(30px,5vw,44px);font-weight:700;letter-spacing:-.02em}
+  .contact-p{margin:0;max-width:460px;font-size:15px;line-height:1.6;color:var(--muted-fg)}
+  .blue-link{color:var(--blue);font-weight:600;text-decoration:underline 2px var(--blue);text-underline-offset:4px}
+
+  /* Bottom Floating Glass Dock with Risograph Stamp Icons */
+  .dock-backdrop{
+    position:fixed;
+    inset:auto 0 0 0;
+    height:68px;
+    background:linear-gradient(to top,var(--bg),transparent);
+    backdrop-filter:blur(8px);
+    -webkit-mask-image:linear-gradient(to top,black 40%,transparent);
+    mask-image:linear-gradient(to top,black 40%,transparent);
+    pointer-events:none;
+    z-index:25;
+  }
+  .dock-wrap{
+    position:fixed;
+    left:0;
+    right:0;
+    bottom:16px;
+    z-index:30;
+    display:flex;
+    justify-content:center;
+    pointer-events:none;
+  }
+  .dock{
+    pointer-events:auto;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    height:56px;
+    padding:0 12px;
+    border-radius:8px;
+    border:1.5px solid var(--br);
+    background:rgba(233,228,214,.92);
+    backdrop-filter:blur(10px);
+    box-shadow:3px -3px 0 var(--blue),-3px 3px 0 var(--br);
+  }
+  html.dark .dock{
+    background:rgba(28,21,18,.92);
+    border-color:rgba(247,241,227,.28);
+    box-shadow:3px -3px 0 var(--blue),-3px 3px 0 var(--or);
+  }
+  .dock-btn{
+    position:relative;
+    width:42px;
+    height:42px;
+    border-radius:9999px;
+    border:none;
+    background:transparent;
+    display:grid;
+    place-items:center;
+    transition:transform .16s steps(3),background-color .15s;
+  }
+  .dock-btn:hover{
+    transform:scale(1.16) translateY(-3px);
+    background:var(--muted);
+  }
+  .dock-btn .dock-plate{fill:var(--slate);transition:fill .15s}
+  .dock-btn.active{
+    background:var(--muted);
+    box-shadow:inset 0 0 0 2px var(--or);
+  }
+  .dock-btn.active .dock-plate,#theme-toggle:hover .dock-plate{fill:var(--or)}
+  /* Pop-ups match the portfolio's Paper / Ink theme with subtle risograph accent */
+  .dock-tip,.stamp-toast{line-height:0;white-space:nowrap;pointer-events:none;z-index:60}
+  .dock-tip svg,.stamp-toast svg{display:block;max-width:none}
+  .dock-tip{
+    position:absolute;
+    bottom:48px;
+    left:50%;
+    transform:translateX(-50%) scale(.7);
+    opacity:0;
+    visibility:hidden;
+    transition:opacity .12s steps(2),visibility 0s linear .12s;
+  }
+  .dock-btn.tip-on .dock-tip{opacity:1;visibility:visible;transform:translateX(-50%) scale(1);transition:opacity .08s steps(1),visibility 0s}
+  .stamp-toast{
+    position:fixed;
+    left:50%;
+    bottom:80px;
+    z-index:50;
+    transform:translateX(-50%);
+  }
+  .stamp-toast.out{opacity:0;transition:opacity .16s steps(2)}
+  @media (prefers-reduced-motion:no-preference){
+    .dock-btn.tip-on .dock-tip,.icon-pill.tip-on .dock-tip,.contact-stamp-btn.tip-on .dock-tip{animation:tipPop .26s steps(1) 1}
+    .stamp-toast{animation:toastPop .3s steps(1) 1}
+  }
+  @keyframes tipPop{0%{transform:translateX(-50%) translateY(5px) scale(.6)}25%{transform:translateX(-50%) translateY(-2px) scale(1.14)}50%{transform:translateX(-50%) scale(.95)}75%{transform:translateX(-50%) scale(1.04)}100%{transform:translateX(-50%) scale(1)}}
+  @keyframes toastPop{0%{transform:translateX(-50%) translateY(8px) scale(.6)}25%{transform:translateX(-50%) translateY(-3px) scale(1.14)}50%{transform:translateX(-50%) scale(.95)}75%{transform:translateX(-50%) scale(1.04)}100%{transform:translateX(-50%) scale(1)}}
+  .dock-sep{width:1px;height:24px;background:var(--border);margin:0 3px}
+
+  /* Dock icon micro-animations: stepped "on twos" to match the risograph look */
+  .g-home,.g-top,.g-bot,.g-bolt,.g-drop{transform-box:fill-box;transform-origin:center}
+  .dock-btn svg{transition:transform .09s steps(2)}
+  .dock-btn:active svg{transform:scale(.86)}
+  @media (prefers-reduced-motion:no-preference){
+    .dock-btn.active svg{animation:dockPop .32s steps(1) 1}
+    .dock-btn:hover .g-home,.dock-btn:focus-visible .g-home{animation:gHome .5s steps(1) 1}
+    .dock-btn:hover .g-top,.dock-btn:focus-visible .g-top{animation:gTop .5s steps(1) 1}
+    .dock-btn:hover .g-bot,.dock-btn:focus-visible .g-bot{animation:gBot .5s steps(1) 1}
+    .dock-btn:hover .g-bolt,.dock-btn:focus-visible .g-bolt{animation:gBolt .5s steps(1) 1}
+    .dock-btn:hover .g-drop,.dock-btn:focus-visible .g-drop{animation:gDrop .5s steps(1) 1}
+  }
+  @keyframes dockPop{0%{transform:scale(.8)}33%{transform:scale(1.14)}66%{transform:scale(.96)}100%{transform:scale(1)}}
+  @keyframes gHome{0%{transform:none}20%{transform:translateY(-1.6px) rotate(-5deg)}40%{transform:translateY(0) rotate(5deg)}60%{transform:translateY(-1px) rotate(-3deg)}80%{transform:rotate(2deg)}100%{transform:none}}
+  @keyframes gTop{0%{transform:none}25%{transform:translateY(-1.6px)}50%{transform:translateY(-2.4px)}75%{transform:translateY(-1px)}100%{transform:none}}
+  @keyframes gBot{0%{transform:none}25%{transform:translateY(1px)}50%{transform:translateY(1.8px)}75%{transform:translateY(.8px)}100%{transform:none}}
+  @keyframes gBolt{0%{transform:none;opacity:1}16%{transform:scale(1.2) rotate(-7deg)}32%{transform:scale(1.05) rotate(4deg);opacity:.45}48%{transform:scale(1.18) rotate(-4deg);opacity:1}64%{transform:scale(1.08);opacity:.6}80%{transform:scale(1.12) rotate(2deg);opacity:1}100%{transform:none;opacity:1}}
+  @keyframes gDrop{0%{transform:none}20%{transform:translateY(-1px) scale(.9,1.16)}40%{transform:translateY(1px) scale(1.12,.88)}60%{transform:scale(.95,1.07)}80%{transform:scale(1.03,.98)}100%{transform:none}}
+</style>
+</head>
+<body>
+
+<!-- Shared Risograph SVG Filters -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="4.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="rough2" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="9" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="gr">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="2" result="g"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 .36 0 0 0 0 .14 0 0 0 0 .05 1.7 0 0 0 -.78" result="s"/>
+      <feComposite in="s" in2="SourceAlpha" operator="in" result="k"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="k"/></feMerge>
+    </filter>
+  </defs>
+</svg>
+
+<div class="page-shell">
+
+  <noscript>
+    <p class="prose">This portfolio draws its stamps and sections with JavaScript. Without it, find me here:
+      <a class="blue-link" href="https://github.com/ClashLex">GitHub</a>,
+      <a class="blue-link" href="https://www.linkedin.com/in/ansil-muhammed-n-s-882449377">LinkedIn</a>,
+      <a class="blue-link" href="mailto:ansilmuhammed919@gmail.com">email</a>.</p>
+  </noscript>
+
+  <!-- VIEW 1: INDEX / HOME -->
+  <main id="view-home" class="view-panel active">
+    <section id="hero" class="hero blur-fade">
+      <div class="hero-banner">
+        <!-- Commented out WebGL banner canvas (shader code below is kept and skips itself when this is absent):
+        <canvas id="banner-gl" aria-label="Cobalt-blue and risograph-orange WebGL banner"></canvas>
+        -->
+        <img src="https://clashlex.github.io/Portfolio/og.png" alt="Ansil (ClashLex) — Risograph stamp portrait" loading="eager">
+        <!-- Commented out inline pixel-silhouette SVG:
+        <svg viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Glitched pixel silhouette portrait in umber, cream and cobalt blue"><rect width="1200" height="400" fill="#2b2118"/><path d="M160,0h20v20h-20zM180,0h20v20h-20zM340,0h20v20h-20zM360,0h20v20h-20zM400,0h20v20h-20zM560,0h20v20h-20zM580,0h20v20h-20zM600,0h20v20h-20zM620,0h20v20h-20zM640,0h20v20h-20zM660,0h20v20h-20zM680,0h20v20h-20zM700,0h20v20h-20zM740,0h20v20h-20zM760,0h20v20h-20zM60,20h20v20h-20zM160,20h20v20h-20zM180,20h20v20h-20zM340,20h20v20h-20zM360,20h20v20h-20zM540,20h20v20h-20zM560,20h20v20h-20zM580,20h20v20h-20zM600,20h20v20h-20zM620,20h20v20h-20zM640,20h20v20h-20zM660,20h20v20h-20zM680,20h20v20h-20zM700,20h20v20h-20zM720,20h20v20h-20zM740,20h20v20h-20zM760,20h20v20h-20zM780,20h20v20h-20zM800,20h20v20h-20zM820,20h20v20h-20zM1000,20h20v20h-20zM140,40h20v20h-20zM160,40h20v20h-20zM320,40h20v20h-20zM340,40h20v20h-20zM360,40h20v20h-20zM520,40h20v20h-20zM540,40h20v20h-20zM560,40h20v20h-20zM580,40h20v20h-20zM680,40h20v20h-20zM700,40h20v20h-20zM780,40h20v20h-20zM800,40h20v20h-20zM820,40h20v20h-20zM320,60h20v20h-20zM340,60h20v20h-20zM360,60h20v20h-20zM500,60h20v20h-20zM520,60h20v20h-20zM540,60h20v20h-20zM840,60h20v20h-20zM860,60h20v20h-20zM980,60h20v20h-20zM380,80h20v20h-20zM480,80h20v20h-20zM500,80h20v20h-20zM520,80h20v20h-20zM560,80h20v20h-20zM840,80h20v20h-20zM860,80h20v20h-20zM880,80h20v20h-20zM900,80h20v20h-20zM1000,80h20v20h-20zM1020,80h20v20h-20zM1040,80h20v20h-20zM1140,80h20v20h-20zM1160,80h20v20h-20zM320,100h20v20h-20zM380,100h20v20h-20zM440,100h20v20h-20zM460,100h20v20h-20zM480,100h20v20h-20zM500,100h20v20h-20zM880,100h20v20h-20zM900,100h20v20h-20zM920,100h20v20h-20zM1020,100h20v20h-20zM1160,100h20v20h-20zM60,120h20v20h-20zM80,120h20v20h-20zM260,120h20v20h-20zM280,120h20v20h-20zM300,120h20v20h-20zM380,120h20v20h-20zM400,120h20v20h-20zM440,120h20v20h-20zM460,120h20v20h-20zM500,120h20v20h-20zM900,120h20v20h-20zM920,120h20v20h-20zM980,120h20v20h-20zM1020,120h20v20h-20zM1160,120h20v20h-20zM140,140h20v20h-20zM200,140h20v20h-20zM260,140h20v20h-20zM280,140h20v20h-20zM300,140h20v20h-20zM320,140h20v20h-20zM340,140h20v20h-20zM400,140h20v20h-20zM420,140h20v20h-20zM480,140h20v20h-20zM900,140h20v20h-20zM920,140h20v20h-20zM1180,140h20v20h-20zM240,160h20v20h-20zM260,160h20v20h-20zM280,160h20v20h-20zM300,160h20v20h-20zM340,160h20v20h-20zM380,160h20v20h-20zM400,160h20v20h-20zM420,160h20v20h-20zM1040,160h20v20h-20zM1060,160h20v20h-20zM1120,160h20v20h-20zM1140,160h20v20h-20zM40,180h20v20h-20zM320,180h20v20h-20zM340,180h20v20h-20zM360,180h20v20h-20zM380,180h20v20h-20zM400,180h20v20h-20zM420,180h20v20h-20zM440,180h20v20h-20zM1000,180h20v20h-20zM1140,180h20v20h-20zM120,200h20v20h-20zM160,200h20v20h-20zM180,200h20v20h-20zM320,200h20v20h-20zM340,200h20v20h-20zM360,200h20v20h-20zM380,200h20v20h-20zM400,200h20v20h-20zM440,200h20v20h-20zM1000,200h20v20h-20zM1080,200h20v20h-20zM1140,200h20v20h-20zM160,220h20v20h-20zM180,220h20v20h-20zM320,220h20v20h-20zM340,220h20v20h-20zM360,220h20v20h-20zM380,220h20v20h-20zM1000,220h20v20h-20zM1080,220h20v20h-20zM40,240h20v20h-20zM160,240h20v20h-20zM180,240h20v20h-20zM300,240h20v20h-20zM320,240h20v20h-20zM340,240h20v20h-20zM360,240h20v20h-20zM400,240h20v20h-20zM1000,240h20v20h-20zM40,260h20v20h-20zM140,260h20v20h-20zM160,260h20v20h-20zM300,260h20v20h-20zM320,260h20v20h-20zM340,260h20v20h-20zM360,260h20v20h-20zM960,260h20v20h-20zM1000,260h20v20h-20zM1180,260h20v20h-20zM20,280h20v20h-20zM60,280h20v20h-20zM140,280h20v20h-20zM160,280h20v20h-20zM280,280h20v20h-20zM300,280h20v20h-20zM320,280h20v20h-20zM340,280h20v20h-20zM360,280h20v20h-20zM1000,280h20v20h-20zM1160,280h20v20h-20zM120,300h20v20h-20zM140,300h20v20h-20zM160,300h20v20h-20zM180,300h20v20h-20zM200,300h20v20h-20zM260,300h20v20h-20zM280,300h20v20h-20zM300,300h20v20h-20zM320,300h20v20h-20zM340,300h20v20h-20zM380,300h20v20h-20zM980,300h20v20h-20zM1000,300h20v20h-20zM1160,300h20v20h-20zM120,320h20v20h-20zM160,320h20v20h-20zM260,320h20v20h-20zM280,320h20v20h-20zM300,320h20v20h-20zM320,320h20v20h-20zM340,320h20v20h-20zM360,320h20v20h-20zM380,320h20v20h-20zM980,320h20v20h-20zM1000,320h20v20h-20zM1160,320h20v20h-20zM1180,320h20v20h-20zM0,340h20v20h-20zM20,340h20v20h-20zM40,340h20v20h-20zM120,340h20v20h-20zM140,340h20v20h-20zM280,340h20v20h-20zM300,340h20v20h-20zM320,340h20v20h-20zM960,340h20v20h-20zM980,340h20v20h-20zM1000,340h20v20h-20zM20,360h20v20h-20zM120,360h20v20h-20zM300,360h20v20h-20zM320,360h20v20h-20zM960,360h20v20h-20zM1000,360h20v20h-20zM100,380h20v20h-20zM120,380h20v20h-20zM160,380h20v20h-20zM180,380h20v20h-20zM200,380h20v20h-20zM240,380h20v20h-20zM260,380h20v20h-20zM280,380h20v20h-20zM300,380h20v20h-20zM320,380h20v20h-20zM1000,380h20v20h-20z" fill="#ff6b2c" transform="translate(5 -4)"/><path d="M40,0h20v20h-20zM60,0h20v20h-20zM80,0h20v20h-20zM140,0h20v20h-20zM220,0h20v20h-20zM320,0h20v20h-20zM380,0h20v20h-20zM720,0h20v20h-20zM780,0h20v20h-20zM800,0h20v20h-20zM820,0h20v20h-20zM840,0h20v20h-20zM860,0h20v20h-20zM1000,0h20v20h-20zM1120,0h20v20h-20zM1140,0h20v20h-20zM1180,0h20v20h-20zM80,20h20v20h-20zM140,20h20v20h-20zM300,20h20v20h-20zM320,20h20v20h-20zM380,20h20v20h-20zM400,20h20v20h-20zM500,20h20v20h-20zM520,20h20v20h-20zM840,20h20v20h-20zM860,20h20v20h-20zM880,20h20v20h-20zM1120,20h20v20h-20zM1140,20h20v20h-20zM60,40h20v20h-20zM80,40h20v20h-20zM120,40h20v20h-20zM180,40h20v20h-20zM300,40h20v20h-20zM380,40h20v20h-20zM400,40h20v20h-20zM500,40h20v20h-20zM600,40h20v20h-20zM620,40h20v20h-20zM640,40h20v20h-20zM660,40h20v20h-20zM720,40h20v20h-20zM760,40h20v20h-20zM840,40h20v20h-20zM860,40h20v20h-20zM880,40h20v20h-20zM900,40h20v20h-20zM980,40h20v20h-20zM1000,40h20v20h-20zM140,60h20v20h-20zM160,60h20v20h-20zM280,60h20v20h-20zM300,60h20v20h-20zM380,60h20v20h-20zM400,60h20v20h-20zM480,60h20v20h-20zM560,60h20v20h-20zM580,60h20v20h-20zM600,60h20v20h-20zM620,60h20v20h-20zM720,60h20v20h-20zM740,60h20v20h-20zM760,60h20v20h-20zM820,60h20v20h-20zM880,60h20v20h-20zM900,60h20v20h-20zM960,60h20v20h-20zM1000,60h20v20h-20zM1020,60h20v20h-20zM1040,60h20v20h-20zM1120,60h20v20h-20zM1140,60h20v20h-20zM1160,60h20v20h-20zM1180,60h20v20h-20zM40,80h20v20h-20zM60,80h20v20h-20zM280,80h20v20h-20zM300,80h20v20h-20zM320,80h20v20h-20zM360,80h20v20h-20zM420,80h20v20h-20zM540,80h20v20h-20zM780,80h20v20h-20zM800,80h20v20h-20zM920,80h20v20h-20zM980,80h20v20h-20zM1060,80h20v20h-20zM1080,80h20v20h-20zM1100,80h20v20h-20zM1120,80h20v20h-20zM1180,80h20v20h-20zM0,100h20v20h-20zM20,100h20v20h-20zM40,100h20v20h-20zM60,100h20v20h-20zM80,100h20v20h-20zM300,100h20v20h-20zM340,100h20v20h-20zM360,100h20v20h-20zM400,100h20v20h-20zM420,100h20v20h-20zM520,100h20v20h-20zM540,100h20v20h-20zM560,100h20v20h-20zM820,100h20v20h-20zM840,100h20v20h-20zM860,100h20v20h-20zM940,100h20v20h-20zM960,100h20v20h-20zM1000,100h20v20h-20zM1040,100h20v20h-20zM1080,100h20v20h-20zM1100,100h20v20h-20zM1140,100h20v20h-20zM100,120h20v20h-20zM120,120h20v20h-20zM140,120h20v20h-20zM160,120h20v20h-20zM180,120h20v20h-20zM200,120h20v20h-20zM220,120h20v20h-20zM320,120h20v20h-20zM340,120h20v20h-20zM360,120h20v20h-20zM420,120h20v20h-20zM480,120h20v20h-20zM520,120h20v20h-20zM540,120h20v20h-20zM860,120h20v20h-20zM880,120h20v20h-20zM960,120h20v20h-20zM1000,120h20v20h-20zM1040,120h20v20h-20zM1060,120h20v20h-20zM1080,120h20v20h-20zM1140,120h20v20h-20zM1180,120h20v20h-20zM60,140h20v20h-20zM80,140h20v20h-20zM120,140h20v20h-20zM180,140h20v20h-20zM220,140h20v20h-20zM240,140h20v20h-20zM360,140h20v20h-20zM380,140h20v20h-20zM440,140h20v20h-20zM460,140h20v20h-20zM500,140h20v20h-20zM520,140h20v20h-20zM860,140h20v20h-20zM880,140h20v20h-20zM980,140h20v20h-20zM1000,140h20v20h-20zM1020,140h20v20h-20zM1040,140h20v20h-20zM1060,140h20v20h-20zM1080,140h20v20h-20zM1120,140h20v20h-20zM1140,140h20v20h-20zM1160,140h20v20h-20zM40,160h20v20h-20zM60,160h20v20h-20zM140,160h20v20h-20zM180,160h20v20h-20zM200,160h20v20h-20zM320,160h20v20h-20zM360,160h20v20h-20zM440,160h20v20h-20zM480,160h20v20h-20zM500,160h20v20h-20zM880,160h20v20h-20zM900,160h20v20h-20zM920,160h20v20h-20zM940,160h20v20h-20zM1020,160h20v20h-20zM1080,160h20v20h-20zM1100,160h20v20h-20zM1160,160h20v20h-20zM1180,160h20v20h-20zM60,180h20v20h-20zM100,180h20v20h-20zM120,180h20v20h-20zM140,180h20v20h-20zM160,180h20v20h-20zM180,180h20v20h-20zM200,180h20v20h-20zM220,180h20v20h-20zM240,180h20v20h-20zM260,180h20v20h-20zM280,180h20v20h-20zM300,180h20v20h-20zM460,180h20v20h-20zM920,180h20v20h-20zM1020,180h20v20h-20zM1040,180h20v20h-20zM1060,180h20v20h-20zM1080,180h20v20h-20zM1100,180h20v20h-20zM1120,180h20v20h-20zM1160,180h20v20h-20zM0,200h20v20h-20zM40,200h20v20h-20zM60,200h20v20h-20zM100,200h20v20h-20zM140,200h20v20h-20zM200,200h20v20h-20zM220,200h20v20h-20zM240,200h20v20h-20zM260,200h20v20h-20zM300,200h20v20h-20zM420,200h20v20h-20zM460,200h20v20h-20zM920,200h20v20h-20zM940,200h20v20h-20zM980,200h20v20h-20zM1020,200h20v20h-20zM1040,200h20v20h-20zM1100,200h20v20h-20zM1120,200h20v20h-20zM1160,200h20v20h-20zM1180,200h20v20h-20zM0,220h20v20h-20zM20,220h20v20h-20zM40,220h20v20h-20zM60,220h20v20h-20zM100,220h20v20h-20zM120,220h20v20h-20zM140,220h20v20h-20zM200,220h20v20h-20zM220,220h20v20h-20zM240,220h20v20h-20zM260,220h20v20h-20zM280,220h20v20h-20zM300,220h20v20h-20zM400,220h20v20h-20zM420,220h20v20h-20zM440,220h20v20h-20zM920,220h20v20h-20zM940,220h20v20h-20zM960,220h20v20h-20zM980,220h20v20h-20zM1020,220h20v20h-20zM1040,220h20v20h-20zM1060,220h20v20h-20zM1100,220h20v20h-20zM1180,220h20v20h-20zM20,240h20v20h-20zM60,240h20v20h-20zM140,240h20v20h-20zM200,240h20v20h-20zM220,240h20v20h-20zM240,240h20v20h-20zM280,240h20v20h-20zM380,240h20v20h-20zM420,240h20v20h-20zM920,240h20v20h-20zM940,240h20v20h-20zM960,240h20v20h-20zM980,240h20v20h-20zM1020,240h20v20h-20zM1040,240h20v20h-20zM1060,240h20v20h-20zM1080,240h20v20h-20zM1100,240h20v20h-20zM1180,240h20v20h-20zM20,260h20v20h-20zM60,260h20v20h-20zM80,260h20v20h-20zM100,260h20v20h-20zM120,260h20v20h-20zM260,260h20v20h-20zM280,260h20v20h-20zM380,260h20v20h-20zM400,260h20v20h-20zM420,260h20v20h-20zM900,260h20v20h-20zM920,260h20v20h-20zM940,260h20v20h-20zM980,260h20v20h-20zM1020,260h20v20h-20zM1080,260h20v20h-20zM1160,260h20v20h-20zM0,280h20v20h-20zM40,280h20v20h-20zM80,280h20v20h-20zM120,280h20v20h-20zM260,280h20v20h-20zM380,280h20v20h-20zM400,280h20v20h-20zM420,280h20v20h-20zM940,280h20v20h-20zM960,280h20v20h-20zM980,280h20v20h-20zM1020,280h20v20h-20zM1080,280h20v20h-20zM1100,280h20v20h-20zM1120,280h20v20h-20zM1140,280h20v20h-20zM1180,280h20v20h-20zM100,300h20v20h-20zM220,300h20v20h-20zM240,300h20v20h-20zM360,300h20v20h-20zM400,300h20v20h-20zM960,300h20v20h-20zM1020,300h20v20h-20zM1100,300h20v20h-20zM1140,300h20v20h-20zM1180,300h20v20h-20zM0,320h20v20h-20zM100,320h20v20h-20zM140,320h20v20h-20zM200,320h20v20h-20zM220,320h20v20h-20zM240,320h20v20h-20zM940,320h20v20h-20zM960,320h20v20h-20zM1020,320h20v20h-20zM1140,320h20v20h-20zM60,340h20v20h-20zM80,340h20v20h-20zM100,340h20v20h-20zM160,340h20v20h-20zM240,340h20v20h-20zM260,340h20v20h-20zM340,340h20v20h-20zM360,340h20v20h-20zM380,340h20v20h-20zM940,340h20v20h-20zM1020,340h20v20h-20zM1160,340h20v20h-20zM1180,340h20v20h-20zM0,360h20v20h-20zM40,360h20v20h-20zM60,360h20v20h-20zM80,360h20v20h-20zM100,360h20v20h-20zM140,360h20v20h-20zM180,360h20v20h-20zM200,360h20v20h-20zM220,360h20v20h-20zM240,360h20v20h-20zM260,360h20v20h-20zM280,360h20v20h-20zM340,360h20v20h-20zM360,360h20v20h-20zM940,360h20v20h-20zM980,360h20v20h-20zM1160,360h20v20h-20zM1180,360h20v20h-20zM20,380h20v20h-20zM40,380h20v20h-20zM60,380h20v20h-20zM80,380h20v20h-20zM140,380h20v20h-20zM220,380h20v20h-20zM340,380h20v20h-20zM940,380h20v20h-20zM960,380h20v20h-20zM980,380h20v20h-20zM1160,380h20v20h-20zM1180,380h20v20h-20z" fill="#4a6fe3"/><path d="M160,0h20v20h-20zM180,0h20v20h-20zM340,0h20v20h-20zM360,0h20v20h-20zM400,0h20v20h-20zM560,0h20v20h-20zM580,0h20v20h-20zM600,0h20v20h-20zM620,0h20v20h-20zM640,0h20v20h-20zM660,0h20v20h-20zM680,0h20v20h-20zM700,0h20v20h-20zM740,0h20v20h-20zM760,0h20v20h-20zM60,20h20v20h-20zM160,20h20v20h-20zM180,20h20v20h-20zM340,20h20v20h-20zM360,20h20v20h-20zM540,20h20v20h-20zM560,20h20v20h-20zM580,20h20v20h-20zM600,20h20v20h-20zM620,20h20v20h-20zM640,20h20v20h-20zM660,20h20v20h-20zM680,20h20v20h-20zM700,20h20v20h-20zM720,20h20v20h-20zM740,20h20v20h-20zM760,20h20v20h-20zM780,20h20v20h-20zM800,20h20v20h-20zM820,20h20v20h-20zM1000,20h20v20h-20zM140,40h20v20h-20zM160,40h20v20h-20zM320,40h20v20h-20zM340,40h20v20h-20zM360,40h20v20h-20zM520,40h20v20h-20zM540,40h20v20h-20zM560,40h20v20h-20zM580,40h20v20h-20zM680,40h20v20h-20zM700,40h20v20h-20zM780,40h20v20h-20zM800,40h20v20h-20zM820,40h20v20h-20zM320,60h20v20h-20zM340,60h20v20h-20zM360,60h20v20h-20zM500,60h20v20h-20zM520,60h20v20h-20zM540,60h20v20h-20zM840,60h20v20h-20zM860,60h20v20h-20zM980,60h20v20h-20zM380,80h20v20h-20zM480,80h20v20h-20zM500,80h20v20h-20zM520,80h20v20h-20zM560,80h20v20h-20zM840,80h20v20h-20zM860,80h20v20h-20zM880,80h20v20h-20zM900,80h20v20h-20zM1000,80h20v20h-20zM1020,80h20v20h-20zM1040,80h20v20h-20zM1140,80h20v20h-20zM1160,80h20v20h-20zM320,100h20v20h-20zM380,100h20v20h-20zM440,100h20v20h-20zM460,100h20v20h-20zM480,100h20v20h-20zM500,100h20v20h-20zM880,100h20v20h-20zM900,100h20v20h-20zM920,100h20v20h-20zM1020,100h20v20h-20zM1160,100h20v20h-20zM60,120h20v20h-20zM80,120h20v20h-20zM260,120h20v20h-20zM280,120h20v20h-20zM300,120h20v20h-20zM380,120h20v20h-20zM400,120h20v20h-20zM440,120h20v20h-20zM460,120h20v20h-20zM500,120h20v20h-20zM900,120h20v20h-20zM920,120h20v20h-20zM980,120h20v20h-20zM1020,120h20v20h-20zM1160,120h20v20h-20zM140,140h20v20h-20zM200,140h20v20h-20zM260,140h20v20h-20zM280,140h20v20h-20zM300,140h20v20h-20zM320,140h20v20h-20zM340,140h20v20h-20zM400,140h20v20h-20zM420,140h20v20h-20zM480,140h20v20h-20zM900,140h20v20h-20zM920,140h20v20h-20zM1180,140h20v20h-20zM240,160h20v20h-20zM260,160h20v20h-20zM280,160h20v20h-20zM300,160h20v20h-20zM340,160h20v20h-20zM380,160h20v20h-20zM400,160h20v20h-20zM420,160h20v20h-20zM1040,160h20v20h-20zM1060,160h20v20h-20zM1120,160h20v20h-20zM1140,160h20v20h-20zM40,180h20v20h-20zM320,180h20v20h-20zM340,180h20v20h-20zM360,180h20v20h-20zM380,180h20v20h-20zM400,180h20v20h-20zM420,180h20v20h-20zM440,180h20v20h-20zM1000,180h20v20h-20zM1140,180h20v20h-20zM120,200h20v20h-20zM160,200h20v20h-20zM180,200h20v20h-20zM320,200h20v20h-20zM340,200h20v20h-20zM360,200h20v20h-20zM380,200h20v20h-20zM400,200h20v20h-20zM440,200h20v20h-20zM1000,200h20v20h-20zM1080,200h20v20h-20zM1140,200h20v20h-20zM160,220h20v20h-20zM180,220h20v20h-20zM320,220h20v20h-20zM340,220h20v20h-20zM360,220h20v20h-20zM380,220h20v20h-20zM1000,220h20v20h-20zM1080,220h20v20h-20zM40,240h20v20h-20zM160,240h20v20h-20zM180,240h20v20h-20zM300,240h20v20h-20zM320,240h20v20h-20zM340,240h20v20h-20zM360,240h20v20h-20zM400,240h20v20h-20zM1000,240h20v20h-20zM40,260h20v20h-20zM140,260h20v20h-20zM160,260h20v20h-20zM300,260h20v20h-20zM320,260h20v20h-20zM340,260h20v20h-20zM360,260h20v20h-20zM960,260h20v20h-20zM1000,260h20v20h-20zM1180,260h20v20h-20zM20,280h20v20h-20zM60,280h20v20h-20zM140,280h20v20h-20zM160,280h20v20h-20zM280,280h20v20h-20zM300,280h20v20h-20zM320,280h20v20h-20zM340,280h20v20h-20zM360,280h20v20h-20zM1000,280h20v20h-20zM1160,280h20v20h-20zM120,300h20v20h-20zM140,300h20v20h-20zM160,300h20v20h-20zM180,300h20v20h-20zM200,300h20v20h-20zM260,300h20v20h-20zM280,300h20v20h-20zM300,300h20v20h-20zM320,300h20v20h-20zM340,300h20v20h-20zM380,300h20v20h-20zM980,300h20v20h-20zM1000,300h20v20h-20zM1160,300h20v20h-20zM120,320h20v20h-20zM160,320h20v20h-20zM260,320h20v20h-20zM280,320h20v20h-20zM300,320h20v20h-20zM320,320h20v20h-20zM340,320h20v20h-20zM360,320h20v20h-20zM380,320h20v20h-20zM980,320h20v20h-20zM1000,320h20v20h-20zM1160,320h20v20h-20zM1180,320h20v20h-20zM0,340h20v20h-20zM20,340h20v20h-20zM40,340h20v20h-20zM120,340h20v20h-20zM140,340h20v20h-20zM280,340h20v20h-20zM300,340h20v20h-20zM320,340h20v20h-20zM960,340h20v20h-20zM980,340h20v20h-20zM1000,340h20v20h-20zM20,360h20v20h-20zM120,360h20v20h-20zM300,360h20v20h-20zM320,360h20v20h-20zM960,360h20v20h-20zM1000,360h20v20h-20zM100,380h20v20h-20zM120,380h20v20h-20zM160,380h20v20h-20zM180,380h20v20h-20zM200,380h20v20h-20zM240,380h20v20h-20zM260,380h20v20h-20zM280,380h20v20h-20zM300,380h20v20h-20zM320,380h20v20h-20zM1000,380h20v20h-20z" fill="#f7f1e3"/></svg>
+        -->
+      </div>
+
+      <div class="hero-split">
+        <div>
+          <h1 class="hero-title">Hi, I'm <span class="ansil-stamp-target" id="hero-ansil-stamp" role="button" tabindex="0" aria-pressed="false" aria-label="Ansil — hover or click to stamp"><span class="ansil-plain">Ansil</span><span class="ansil-svg" aria-hidden="true"></span></span></h1>
+          <p class="hero-sub">
+            Computer Science student at KMEA Engineering College, Kerala. Online I go by ClashLex.
+          </p>
+          <!-- Commented out per content verification report:
+          <p class="hero-sub">
+            I build WebGL and Three.js TSL shaders, gesture interfaces, IoT dashboards, satellite imaging models and multi-agent systems, mostly late at night.
+          </p>
+          -->
+          <div class="hero-meta-row">
+            <div class="social-row">
+              <a class="icon-pill" href="https://github.com/ClashLex" target="_blank" rel="noopener" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                <span class="dock-tip">GitHub</span>
+              </a>
+              <a class="icon-pill" href="https://x.com/Claashhhhh" target="_blank" rel="noopener" aria-label="X / Twitter">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg>
+                <span class="dock-tip">X / Twitter</span>
+              </a>
+              <a class="icon-pill" href="https://www.linkedin.com/in/ansil-muhammed-n-s-882449377" target="_blank" rel="noopener" aria-label="LinkedIn">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                <span class="dock-tip">LinkedIn</span>
+              </a>
+              <a class="icon-pill" href="mailto:ansilmuhammed919@gmail.com" aria-label="Email">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <span class="dock-tip">Email</span>
+              </a>
+            </div>
+            <span class="clock-tag cd">My time <span id="clk"></span></span>
+          </div>
+        </div>
+
+        <!-- Commented out Ansil moon stamp: <div id="hero-stamp"></div> -->
+      </div>
+    </section>
+
+    <!-- Commented out entire About & Personal Interests section
+    <section id="about" class="blur-fade">
+      <h2 class="sec-h2">About</h2>
+      <p class="prose">
+        I have been a Google Student Ambassador since May 2026 (GID 3212, Team Gemini &amp; Communique India), and served as a GeeksforGeeks Campus Mantri from May to November 2026. I am also an active member of IEDC, TinkerHub, and Research &amp; Idea Cafe (AICTE-affiliated).
+      </p>
+      <p class="prose">
+        My projects lean on one visual idea from the anime BLEACH: a hard blue against heavy shapes. You will see that reiatsu blue in Reiatsu System, in my GitHub profile, and across my risograph stamps. Outside code I follow Chelsea FC.
+      </p>
+    </section>
+    -->
+
+    <section id="volunteer" class="blur-fade">
+      <h2 class="sec-h2">Volunteering &amp; Community</h2>
+      <div class="card-list" id="volunteer-list"></div>
+    </section>
+
+    <section id="education" class="blur-fade">
+      <h2 class="sec-h2">Education</h2>
+      <div class="card-list">
+        <div class="resume-card" style="cursor:default">
+          <div class="pm-avatar" id="pm-kmea"></div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="card-org">KMEA Engineering College</span>
+              <span class="card-date">Kerala, India</span>
+            </div>
+            <div class="card-role">B.Tech in Computer Science &amp; Engineering · Second Year</div>
+            <!-- Commented out focus-area block:
+            <div class="card-details">
+              Studying computer science and data structures &amp; algorithms in C (binary search, circular queues, bubble sort), while building real-time WebGL/Three.js TSL shaders, multi-agent systems, and IoT prototypes.
+            </div>
+            -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="blur-fade">
+      <h2 class="sec-h2">Skills</h2>
+      <div class="skill-groups" id="skill-groups"></div>
+    </section>
+
+    <section id="activity" class="blur-fade">
+      <h2 class="sec-h2">GitHub Activity</h2>
+      <div class="gh-wrap" id="gh-graph"></div>
+      <p class="prose gh-note" id="gh-note">Loading contributions…</p>
+    </section>
+
+    <section id="contact" class="contact-sec blur-fade">
+      <span class="pill-tag">Contact</span>
+      <h2 class="contact-h2">Get in Touch</h2>
+      <div class="contact-icons">
+        <a class="contact-stamp-btn" href="https://x.com/Claashhhhh" target="_blank" rel="noopener" aria-label="X (@Claashhhhh)">
+          <svg width="38" height="38" viewBox="0 0 28 28" aria-hidden="true">
+            <g filter="url(#rough2)">
+              <rect x="2" y="2" width="24" height="24" rx="4" fill="#ff6b2c"/>
+              <g transform="translate(2 2)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1">
+                <path d="M4 4l11.733 16h4.267l-11.733 -16z" stroke="#f7f1e3"/>
+                <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" stroke="#4a6fe3"/>
+              </g>
+            </g>
+          </svg>
+          <span class="dock-tip">X / @Claashhhhh</span>
+        </a>
+        <a class="contact-stamp-btn" href="https://www.linkedin.com/in/ansil-muhammed-n-s-882449377" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg width="38" height="38" viewBox="0 0 28 28" aria-hidden="true">
+            <g filter="url(#rough2)">
+              <rect x="2" y="2" width="24" height="24" rx="4" fill="#ff6b2c"/>
+              <circle cx="9.5" cy="9.5" r="1.5" fill="#4a6fe3"/>
+              <path d="M9.5 12.5V19M13.5 19V12.5M13.5 14.8C13.5 12.8 18.5 12.5 18.5 15.2V19" fill="none" stroke="#f7f1e3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </svg>
+          <span class="dock-tip">LinkedIn</span>
+        </a>
+        <button type="button" class="contact-stamp-btn" id="copy-mail-btn" aria-label="Copy email address ansilmuhammed919@gmail.com">
+          <svg width="38" height="38" viewBox="0 0 28 28" aria-hidden="true">
+            <g filter="url(#rough2)">
+              <rect x="2" y="2" width="24" height="24" rx="4" fill="#ff6b2c"/>
+              <rect x="6.5" y="9" width="15" height="10" rx="1.5" fill="none" stroke="#f7f1e3" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M7 9.5L14 15L21 9.5" fill="none" stroke="#4a6fe3" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </svg>
+          <span class="dock-tip">Copy Email</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- VIEW 2: PROJECTS -->
+  <section id="view-projects" class="view-panel" aria-label="Projects">
+    <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px">
+      <span class="pill-tag">Work</span>
+      <h2 class="contact-h2">Projects</h2>
+      <p class="contact-p">Every stamp is drawn in code and animated on twos with 3-plate misregistration.</p>
+    </div>
+
+    <div style="display:flex;justify-content:center">
+      <div class="tab-bar" role="tablist" aria-label="Filter projects">
+        <button type="button" class="tab-btn active" data-cat="all">All</button>
+        <button type="button" class="tab-btn" data-cat="iot">IoT &amp; 3D</button>
+        <button type="button" class="tab-btn" data-cat="web">Web Apps</button>
+        <button type="button" class="tab-btn" data-cat="app">Android</button>
+        <!-- Commented out empty category tabs:
+        <button type="button" class="tab-btn" data-cat="webgl">WebGL / 3D</button>
+        <button type="button" class="tab-btn" data-cat="ai">AI &amp; Agents</button>
+        -->
+      </div>
+    </div>
+
+    <div class="proj-grid" id="projects-grid"></div>
+  </section>
+
+  <!-- VIEW 3: HACKATHONS & SMALLER BUILDS -->
+  <section id="view-hackathons" class="view-panel" aria-label="Hackathons">
+    <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px">
+      <span class="pill-tag">Hackathons</span>
+      <h2 class="contact-h2">I like building things</h2>
+    </div>
+
+    <div class="card-list" id="hackathons-list"></div>
+
+    <!-- Commented out Smaller Builds section
+    <div style="margin-top:12px">
+      <h2 class="sec-h2">Smaller builds</h2>
+      <div class="small-grid" id="small-grid"></div>
+    </div>
+    -->
+  </section>
+
+</div>
+
+<!-- Floating Bottom Glass Dock with Risograph Orange Stamp Icons -->
+<div class="dock-backdrop" aria-hidden="true"></div>
+<div class="dock-wrap">
+  <nav class="dock" aria-label="Primary dock">
+    <!-- Risograph Stamp Home Icon -->
+    <button type="button" class="dock-btn active" data-view="home" aria-label="Index">
+      <svg width="24" height="24" viewBox="0 0 28 28" aria-hidden="true">
+        <g filter="url(#rough2)">
+          <rect class="dock-plate" x="3" y="3" width="22" height="22" rx="3" fill="#3d2c24"/>
+          <path class="g-home" d="M14 8L20 13V20H16V15H12V20H8V13Z" fill="#f7f1e3"/>
+        </g>
+      </svg>
+      <span class="dock-tip">Home</span>
+    </button>
+    <!-- Risograph Stamp Work Icon -->
+    <button type="button" class="dock-btn" data-view="work" aria-label="Work">
+      <svg width="24" height="24" viewBox="0 0 28 28" aria-hidden="true">
+        <g filter="url(#rough2)">
+          <rect class="dock-plate" x="3" y="3" width="22" height="22" rx="3" fill="#3d2c24"/>
+          <path class="g-top" d="M14 7L21 11L14 15L7 11Z" fill="#f7f1e3"/>
+          <path class="g-bot" d="M7 15L14 19L21 15" fill="none" stroke="#4a6fe3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg>
+      <span class="dock-tip">Projects</span>
+    </button>
+    <!-- Risograph Stamp Hackathons Icon -->
+    <button type="button" class="dock-btn" data-view="hackathons" aria-label="Hackathons">
+      <svg width="24" height="24" viewBox="0 0 28 28" aria-hidden="true">
+        <g filter="url(#rough2)">
+          <rect class="dock-plate" x="3" y="3" width="22" height="22" rx="3" fill="#3d2c24"/>
+          <path class="g-bolt" d="M15 6L9 15H14L13 22L19 13H14Z" fill="#f7f1e3"/>
+        </g>
+      </svg>
+      <span class="dock-tip">Hackathons</span>
+    </button>
+    <div class="dock-sep" aria-hidden="true"></div>
+    <!-- Risograph Stamp Ink-Drop Theme Toggle Icon -->
+    <button type="button" class="dock-btn" id="theme-toggle" aria-label="Toggle Paper or Ink mode">
+      <svg width="24" height="24" viewBox="0 0 28 28" aria-hidden="true">
+        <g filter="url(#rough2)">
+          <rect class="dock-plate" x="3" y="3" width="22" height="22" rx="3" fill="#3d2c24"/>
+          <path id="dock-drop" class="g-drop" d="M14 6.5C14 6.5 19.5 12.2 19.5 15.8A5.5 5.5 0 0 1 8.5 15.8C8.5 12.2 14 6.5 14 6.5Z" fill="#4a6fe3" stroke="#f7f1e3" stroke-width="1.5"/>
+        </g>
+      </svg>
+      <span class="dock-tip">Ink / Paper</span>
+    </button>
+  </nav>
+</div>
+
+<script type="application/json" id="gh-snapshot">{"start":"2025-12-07","counts":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7,5,0,0,3,0,0,0,0,0,6,5,22,8,10,3,0,0,4,5,4,2,5,4,6,14,10,2,0,1,1,2,8,5,9,2,1,2,15,17,25,3,15,7,7,13,2,4,5,12,4,3,12,1,2,1,3,1,1,2,1,2,3,3,2,2,1,2,3,0,6,7,7,2,8,7,12,1,3,14,3,0,2,9,7,13,0,6,2,6,3,13,6,5,1,4,4,2,2,4,2,7,1,2,1,2,9,1,0,2,2,4,15,20,12,10,10,7,2,11,8,26,7,5,2,2,6,1,2,1,1,4,1,4,1,2,10,1,1,2,4,1,2,1,8,1,2,1,1,1,1,1,1,1,4,0,0,8,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7,6,1,18,0,0,0,0,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,3,4,5,9,11,3,1,1,7,1,3,0,0,2,0,1,0,5,22,4,0,1,0,0,0,26,0,3,0,0,0,5,0,0,8,2,0,0,19,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,6,0,0,0,0,1,1,0]}</script>
+<script>
+/* =====================================================================
+   Zero-Lag WebGL2 InkBleed Frontier + View Transitions API
+   No html2canvas DOM cloning lag; starts instantaneously at button (x,y)
+   ===================================================================== */
+(function (global) {
+  'use strict';
+  const VERT = `#version 300 es
+void main() {
+  vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2));
+  gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);
+}`;
+  const FRAG = `#version 300 es
+precision mediump float;
+uniform vec2 uRes;
+uniform float uDpr;
+uniform vec2 uCenter;
+uniform float uRadius;
+uniform float uTime;
+uniform float uRef;
+uniform vec2 uSeed;
+uniform mat2 uSeedRot;
+uniform vec3 uRimColor;
+uniform vec3 uInkColor;
+uniform sampler2D uNoise;
+out vec4 outColor;
+
+const float INV_CELLS = 1.0 / 32.0;
+const mat2 OCT = mat2(0.8, 0.6, -0.6, 0.8) * 2.03;
+
+float gnoise(vec2 p) { return textureLod(uNoise, p * INV_CELLS, 0.0).r * 2.0 - 1.0; }
+float gnoise2(vec2 p) { return textureLod(uNoise, p * INV_CELLS, 0.0).g * 2.0 - 1.0; }
+float fbm3(vec2 p) {
+  float s = 0.0, a = 0.5;
+  for (int i = 0; i < 3; i++) { s += a * gnoise(p); p = OCT * p + 17.13; a *= 0.5; }
+  return s / 0.875;
+}
+
+void main() {
+  vec2 css = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y) / uDpr;
+  vec2 rel = css - uCenter;
+  float d = length(rel);
+  float R = uRadius;
+
+  // Only shade a tight organic band around the expanding radius R
+  float band = max(48.0, R * 0.28);
+  if (abs(d - R) > band) { outColor = vec4(0.0); return; }
+
+  vec2 p = rel / uRef;
+  vec2 dir = uSeedRot * (rel / max(d, 1e-3));
+  vec2 q = p * 2.4 + uSeed;
+  vec2 w = vec2(fbm3(q + vec2(0.0, 0.31 * uTime)), fbm3(q + vec2(5.2, 1.3) - vec2(0.27 * uTime, 0.0)));
+  float blob = fbm3(q + 2.1 * w);
+  float lobes = gnoise(dir * 0.9 + uSeed.yx * 0.37);
+  float f = d - R * clamp(1.0 + 0.18 * lobes + 0.18 * blob, 0.68, 1.32);
+
+  // Tendrils
+  float gate = smoothstep(-0.35, 0.4, gnoise(dir * 1.6 + uSeed * 0.61 + 3.7));
+  float n = fbm3(dir * 2.2 + (d / uRef) * vec2(2.6, -1.9) + 1.1 * w + uSeed * 1.7);
+  float ridgePx = abs(n) * max(d, 20.0) / 4.0;
+  float L = 0.22 * R * gate * (0.5 + 0.5 * gnoise(dir * 3.1 + uSeed * 0.43));
+  float along = clamp(f / max(L, 1.0), 0.0, 1.0);
+  float width = clamp(R * 0.022, 1.5, 8.0) * (1.0 - along * along) * gate;
+  float ft = max(f - L, ridgePx - width);
+  float hh = clamp(0.5 + 0.5 * (ft - f) / 6.0, 0.0, 1.0);
+  f = mix(ft, f, hh) - 6.0 * hh * (1.0 - hh);
+  f += gnoise2(css * 0.34 + uSeed * 13.0) * 1.6;
+
+  // Pigment rim + speckles right along the frontier
+  float rim = exp(-pow(f / 4.2, 2.0));
+  float speck = 0.0;
+  if (f > 0.0 && f < 16.0) {
+    float sn = gnoise2(css * 0.55 + uSeed * 7.0) * 0.5 + 0.5;
+    speck = smoothstep(0.83, 0.93, sn) * (1.0 - f / 16.0) * 0.75;
+  }
+  float alpha = clamp(rim * 0.85 + speck, 0.0, 1.0);
+  vec3 col = mix(uInkColor, uRimColor, rim);
+  outColor = vec4(col, alpha);
+}`;
+
+  const NOISE_SIZE = 256, NOISE_CELLS = 32;
+  function createNoiseTexture(gl) {
+    let a = 0x1b1eed;
+    const rand = () => { a = (a + 0x6d2b79f5) >>> 0; let t = Math.imul(a ^ (a >>> 15), a | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const mk = () => {
+      const gx = new Float32Array(NOISE_CELLS * NOISE_CELLS), gy = new Float32Array(NOISE_CELLS * NOISE_CELLS);
+      for (let i = 0; i < gx.length; i++) { const ang = rand() * Math.PI * 2; gx[i] = Math.cos(ang); gy[i] = Math.sin(ang); }
+      const step = NOISE_SIZE / NOISE_CELLS, out = new Float32Array(NOISE_SIZE * NOISE_SIZE);
+      const fade = t => t * t * t * (t * (t * 6 - 15) + 10);
+      const at = (cx, cy) => ((cy + NOISE_CELLS) % NOISE_CELLS) * NOISE_CELLS + ((cx + NOISE_CELLS) % NOISE_CELLS);
+      for (let y = 0; y < NOISE_SIZE; y++) {
+        const py = (y + 0.5) / step, cy = Math.floor(py), fy = py - cy, v = fade(fy);
+        for (let x = 0; x < NOISE_SIZE; x++) {
+          const px = (x + 0.5) / step, cx = Math.floor(px), fx = px - cx, u = fade(fx);
+          const i00 = at(cx, cy), i10 = at(cx + 1, cy), i01 = at(cx, cy + 1), i11 = at(cx + 1, cy + 1);
+          const n00 = gx[i00] * fx + gy[i00] * fy, n10 = gx[i10] * (fx - 1) + gy[i10] * fy;
+          const n01 = gx[i01] * fx + gy[i01] * (fy - 1), n11 = gx[i11] * (fx - 1) + gy[i11] * (fy - 1);
+          out[y * NOISE_SIZE + x] = Math.max(-1, Math.min(1, (n00 + (n10 - n00) * u + ((n01 + (n11 - n01) * u) - (n00 + (n10 - n00) * u)) * v) * 1.45));
+        }
+      }
+      return out;
+    };
+    const r = mk(), g = mk(), data = new Uint8Array(NOISE_SIZE * NOISE_SIZE * 4);
+    for (let i = 0; i < NOISE_SIZE * NOISE_SIZE; i++) {
+      data[i * 4] = Math.round((r[i] * 0.5 + 0.5) * 255);
+      data[i * 4 + 1] = Math.round((g[i] * 0.5 + 0.5) * 255);
+      data[i * 4 + 2] = 128; data[i * 4 + 3] = 255;
+    }
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, NOISE_SIZE, NOISE_SIZE, 0, gl.RGBA, gl.UNSIGNED_BYTE, data);
+    return tex;
+  }
+
+  class InkBleed {
+    constructor() {
+      this.canvas = document.createElement('canvas');
+      Object.assign(this.canvas.style, { position: 'fixed', inset: '0', width: '100vw', height: '100vh', display: 'block', opacity: '0', pointerEvents: 'none', zIndex: '2147483000' });
+      document.body.appendChild(this.canvas);
+      this.gl = this.canvas.getContext('webgl2', { alpha: true, antialias: false, depth: false, stencil: false, premultipliedAlpha: false, powerPreference: 'high-performance' });
+      this.raf = 0; this.active = null;
+      if (this.gl) this.initGL();
+    }
+    initGL() {
+      const gl = this.gl;
+      const comp = (t, s) => { const sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh); return gl.getShaderParameter(sh, gl.COMPILE_STATUS) ? sh : null; };
+      const vs = comp(gl.VERTEX_SHADER, VERT), fs = comp(gl.FRAGMENT_SHADER, FRAG);
+      if (!vs || !fs) { this.gl = null; return; }
+      this.prog = gl.createProgram();
+      gl.attachShader(this.prog, vs); gl.attachShader(this.prog, fs); gl.linkProgram(this.prog);
+      this.vao = gl.createVertexArray();
+      this.noiseTex = createNoiseTexture(gl);
+      this.u = {};
+      ['uRes', 'uDpr', 'uCenter', 'uRadius', 'uTime', 'uRef', 'uSeed', 'uSeedRot', 'uRimColor', 'uInkColor', 'uNoise']
+        .forEach(n => { this.u[n] = gl.getUniformLocation(this.prog, n); });
+    }
+    trigger(update, origin, goingDark) {
+      const cx = origin.x, cy = origin.y;
+      document.documentElement.style.setProperty('--ink-x', `${cx}px`);
+      document.documentElement.style.setProperty('--ink-y', `${cy}px`);
+
+      // Native View Transitions API for zero-lag GPU DOM cross-clip
+      if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.startViewTransition(() => update());
+      } else {
+        update();
+      }
+
+      if (!this.gl || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      cancelAnimationFrame(this.raf);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      this.canvas.width = Math.max(1, Math.round(innerWidth * dpr));
+      this.canvas.height = Math.max(1, Math.round(innerHeight * dpr));
+
+      const maxDist = Math.max(Math.hypot(cx, cy), Math.hypot(innerWidth - cx, cy), Math.hypot(cx, innerHeight - cy), Math.hypot(innerWidth - cx, innerHeight - cy)) * 1.1;
+      this.active = {
+        cx, cy, dpr, maxDist,
+        dur: 1.35,
+        start: performance.now(),
+        seed: { x: Math.random() * 64 - 32, y: Math.random() * 64 - 32, angle: Math.random() * Math.PI * 2 },
+        rim: goingDark ? [1.0, 0.42, 0.173] : [0.29, 0.435, 0.89],
+        ink: goingDark ? [0.11, 0.08, 0.07] : [0.914, 0.894, 0.839]
+      };
+      this.tick(this.active.start);
+      this.canvas.style.opacity = '1';
+    }
+    tick(now) {
+      if (!this.active) return;
+      const a = this.active;
+      const elapsed = (now - a.start) / 1000;
+      const p = Math.min(1, elapsed / a.dur);
+      // Matches CSS cubic-bezier(.22,.61,.36,1) roughly for tight visual sync
+      const ease = 1 - Math.pow(1 - p, 2.6);
+
+      const gl = this.gl, u = this.u;
+      gl.viewport(0, 0, this.canvas.width, this.canvas.height);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.useProgram(this.prog);
+      gl.bindVertexArray(this.vao);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.noiseTex);
+      gl.uniform1i(u.uNoise, 0);
+      gl.uniform2f(u.uRes, this.canvas.width, this.canvas.height);
+      gl.uniform1f(u.uDpr, a.dpr);
+      gl.uniform2f(u.uCenter, a.cx, a.cy);
+      gl.uniform1f(u.uRadius, ease * a.maxDist);
+      gl.uniform1f(u.uTime, elapsed);
+      gl.uniform1f(u.uRef, Math.max(innerWidth, innerHeight));
+      gl.uniform2f(u.uSeed, a.seed.x, a.seed.y);
+      const c = Math.cos(a.seed.angle), s = Math.sin(a.seed.angle);
+      gl.uniformMatrix2fv(u.uSeedRot, false, [c, s, -s, c]);
+      gl.uniform3fv(u.uRimColor, a.rim);
+      gl.uniform3fv(u.uInkColor, a.ink);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+      if (p >= 1) {
+        this.active = null;
+        this.canvas.style.opacity = '0';
+        return;
+      }
+      this.raf = requestAnimationFrame(t => this.tick(t));
+    }
+  }
+  global.InkBleed = InkBleed;
+})(window);
+
+/* =====================================================================
+   Portfolio App
+   ===================================================================== */
+(() => {
+  const C = '#f7f1e3', B = '#4a6fe3', BR = '#5b3a2c', HL = '#ebe3d0', O = '#ff6b2c';
+  const F = `fill="${C}" stroke="none"`;
+  const $ = id => document.getElementById(id);
+  let t = 0;
+  const live = [], visible = new Set();
+  const renderStamp = L => {
+    const i = t + L.o;
+    L.mv.innerHTML = L.sc.m ? L.sc.m(i) : '';
+    L.bl.innerHTML = lay(L.sc.b ? L.sc.b(i) : '');
+  };
+  // Only animate stamps that are actually on screen (hidden views and offscreen cards cost nothing)
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(entries => entries.forEach(e => {
+    const L = e.target._L; if (!L) return;
+    if (e.isIntersecting) { visible.add(L); renderStamp(L); } else visible.delete(L);
+  }), { rootMargin: '120px' }) : null;
+  let inkBleed = null;
+  const warmInk = () => { if (!inkBleed) inkBleed = new window.InkBleed(); };
+  if ('requestIdleCallback' in window) requestIdleCallback(warmInk, { timeout: 1500 });
+  else setTimeout(warmInk, 800);
+
+  const P = (w, h, s, r) => {
+    const nx = Math.round(w / s), ny = Math.round(h / s), sx = w / nx, sy = h / ny, x1 = 10 + w, y1 = 10 + h;
+    let d = 'M10,10', i, j;
+    for (i = 0; i < nx; i++) { const x = 10 + sx * (i + .5); d += `L${x - r},10A${r},${r} 0 0 0 ${x + r},10`; }
+    d += `L${x1},10`;
+    for (j = 0; j < ny; j++) { const y = 10 + sy * (j + .5); d += `L${x1},${y - r}A${r},${r} 0 0 0 ${x1},${y + r}`; }
+    d += `L${x1},${y1}`;
+    for (i = nx - 1; i >= 0; i--) { const x = 10 + sx * (i + .5); d += `L${x + r},${y1}A${r},${r} 0 0 0 ${x - r},${y1}`; }
+    d += `L10,${y1}`;
+    for (j = ny - 1; j >= 0; j--) { const y = 10 + sy * (j + .5); d += `L10,${y + r}A${r},${r} 0 0 0 10,${y - r}`; }
+    return d + 'Z';
+  };
+  const lay = s => `<g transform="translate(-4.5 4)" color="${BR}">${s}</g><g transform="translate(4.5 -3.5)" color="${HL}">${s}</g><g color="${B}">${s}</g>`;
+
+  function stamp(host, sc, label, w = 300, aria) {
+    const h = w * .75, k = w / 400, a = 'stroke-linecap="round" stroke-linejoin="round"';
+    host.innerHTML = `<svg viewBox="0 0 ${w + 20} ${h + 20}" role="img" aria-label="${aria || label}"><g filter="url(#rough)"><path d="${P(w, h, 20, 7)}" fill="${O}" filter="url(#gr)"/></g><g filter="url(#rough)" transform="translate(10 10) scale(${k})"><g fill="none" stroke="${C}" stroke-width="5" ${a}>${sc.s || ''}</g><g class="mv" fill="none" stroke="${C}" stroke-width="3" ${a}></g><g class="bl" fill="none" stroke="currentColor" stroke-width="9" ${a}></g></g><g filter="url(#rough2)"><text x="${10 + 40 * k}" y="${10 + 254 * k}" fill="${C}" font-family="'Barlow Semi Condensed','Arial Narrow',sans-serif" font-weight="600" font-size="${17 * k}" letter-spacing="${3.6 * k}">${label}</text></g></svg>`;
+    const L = { sc, mv: host.querySelector('.mv'), bl: host.querySelector('.bl'), o: live.length * 3 };
+    live.push(L); host._L = L; renderStamp(L);
+    if (io) io.observe(host); else visible.add(L);
+  }
+
+  const SL = '#3d2c24';
+  function mini(t, fs = 13, ls = 1.6) {
+    const w = Math.round(t.length * (fs * .62 + ls) + 26), h = 36;
+    return `<svg width="${w + 20}" height="${h + 20}" viewBox="0 0 ${w + 20} ${h + 20}" role="img" aria-label="${t}"><g filter="url(#rough)"><path class="pill-plate" d="${P(w, h, 11, 3.5)}" fill="${SL}" filter="url(#gr)"/></g><g filter="url(#rough2)"><text x="${w / 2 + 10}" y="${h / 2 + 14}" text-anchor="middle" fill="${C}" font-family="'Barlow Semi Condensed','Arial Narrow',sans-serif" font-weight="600" font-size="${fs}" letter-spacing="${ls}">${t}</text></g></svg>`;
+  }
+
+  function tipStamp(txt) {
+    const label = txt.toUpperCase(), fs = 12, ls = 1.6;
+    const w = Math.round(label.length * (fs * .56 + ls) + 24), h = 26, d = P(w, h, 9, 3);
+    return `<svg width="${w + 20}" height="${h + 20}" viewBox="0 0 ${w + 20} ${h + 20}" aria-hidden="true"><g filter="url(#rough2)"><path d="${d}" fill="${BR}" transform="translate(-2.5 2)"/><path d="${d}" fill="${B}" transform="translate(2.5 -2)"/><path d="${d}" fill="${SL}" filter="url(#gr)"/></g><g filter="url(#rough2)"><text x="${w / 2 + 10}" y="${h / 2 + 14.2}" text-anchor="middle" fill="${C}" font-family="'Barlow Semi Condensed','Arial Narrow',sans-serif" font-weight="700" font-size="${fs}" letter-spacing="${ls}">${label}</text></g></svg>`;
+  }
+  document.querySelectorAll('.dock-tip').forEach(el => { el.innerHTML = tipStamp(el.textContent.trim()); });
+
+  const ansilStampEl = $('hero-ansil-stamp');
+  if (ansilStampEl) {
+    const hw = 136, hh = 56, hd = P(hw, hh, 11, 3.5);
+    const svgWrap = ansilStampEl.querySelector('.ansil-svg');
+    if (svgWrap) {
+      svgWrap.innerHTML = `<svg viewBox="0 0 ${hw + 20} ${hh + 20}" aria-hidden="true"><defs><path id="ansil-warp-path" d="M 20,52 Q 78,41 136,52"/></defs><g filter="url(#rough)"><path d="${hd}" fill="${BR}" transform="translate(-2.5 2)"/><path d="${hd}" fill="${B}" transform="translate(2.5 -2)"/><path d="${hd}" fill="${O}" filter="url(#gr)"/></g><g filter="url(#rough2)" fill="none" stroke="${C}" stroke-opacity=".42" stroke-width="1.6"><rect x="17" y="17" width="${hw - 14}" height="${hh - 14}" rx="1.5" stroke-dasharray="3 3"/></g><g filter="url(#rough2)" font-family="'Barlow Semi Condensed','Arial Narrow',sans-serif" font-weight="700" font-size="29" letter-spacing="3.2"><text fill="${B}" fill-opacity=".65" transform="translate(1.8 -1.5)"><textPath href="#ansil-warp-path" startOffset="50%" text-anchor="middle">ANSIL</textPath></text><text fill="${C}"><textPath href="#ansil-warp-path" startOffset="50%" text-anchor="middle">ANSIL</textPath></text></g></svg>`;
+    }
+    const toggleAnsilStamp = () => {
+      const on = ansilStampEl.classList.toggle('stamped');
+      ansilStampEl.setAttribute('aria-pressed', String(on));
+    };
+    ansilStampEl.addEventListener('click', toggleAnsilStamp);
+    ansilStampEl.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleAnsilStamp(); }
+    });
+  }
+
+  function postmarkAvatar(txt) {
+    return `<svg viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#rough)" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="3.5"><circle cx="50" cy="50" r="42"/><circle cx="50" cy="50" r="35" stroke-width="1.6"/></g><g filter="url(#rough2)" fill="currentColor" font-family="'Barlow Semi Condensed','Arial Narrow',sans-serif" font-weight="700" font-size="22" letter-spacing="1" text-anchor="middle"><text x="50" y="57">${txt}</text></g></svg>`;
+  }
+
+  const gear = (cx, cy, R, n, rot) => {
+    const p = [], q = 6.2832 / n;
+    for (let k = 0; k < n; k++) {
+      const a = rot + k * q;
+      [[-.32, R - 12], [-.2, R], [.2, R], [.32, R - 12]].forEach(([o, r]) => p.push(`${(cx + r * Math.cos(a + o * q * 1.2)).toFixed(1)},${(cy + r * Math.sin(a + o * q * 1.2)).toFixed(1)}`));
+    }
+    return `<path d="M${p.join('L')}Z"/>`;
+  };
+
+  const S = {
+    hero: {
+      s: `<text x="38" y="196" ${F} font-family="'Barlow Semi Condensed','Arial Narrow',sans-serif" font-weight="700" font-size="100" letter-spacing="4">ANSIL</text>`,
+      m: i => [[230, 52, 3], [184, 92, 4.5], [346, 44, 3], [262, 136, 2.5]].map(([x, y, r], n) => `<circle cx="${x}" cy="${y}" r="${[r, r * 1.5, r][(i + n) % 3]}" ${F}/>`).join(''),
+      b: i => `<path transform="translate(0 ${[0, 2, 0, -2][i % 4]})" fill="currentColor" stroke-width="3" d="M300,56A54,54 0 1 0 334,150A44,44 0 1 1 300,56Z"/>`
+    },
+    reiatsu: {
+      s: `<circle cx="200" cy="130" r="88" stroke-width="3.5"/><circle cx="200" cy="130" r="62" stroke-width="3.5"/>`,
+      m: i => [0, 1, 2].map(k => { const a = i * .45 + k * 2.09; return `<circle cx="${200 + 62 * Math.cos(a)}" cy="${130 + 62 * Math.sin(a)}" r="6" ${F}/>`; }).join(''),
+      b: i => `<circle cx="200" cy="130" r="${[26, 32, 38, 32][i % 4]}" fill="currentColor" stroke-width="3"/>`
+    },
+    coins14: {
+      s: `<circle cx="200" cy="135" r="76" stroke-width="4.5" stroke-dasharray="14 10"/><circle cx="200" cy="135" r="44" stroke-width="3.5"/><path d="M60,214H340" stroke-width="3.5"/>`,
+      m: i => [[116, 74], [284, 74], [116, 196], [284, 196]].map(([x, y], k) => `<circle cx="${x}" cy="${y + ((i + k) % 3) * 3}" r="4.5" ${F}/>`).join(''),
+      b: i => { const ang = (i * 30) % 360, rad = ang * Math.PI / 180; return `<ellipse cx="${(200 + Math.cos(rad) * 76).toFixed(1)}" cy="${(135 + Math.sin(rad) * 76).toFixed(1)}" rx="${Math.max(4, Math.abs(Math.cos(rad * 2)) * 18).toFixed(1)}" ry="18" fill="currentColor" stroke-width="3"/>`; }
+    },
+    humangit: (() => {
+      /* Pose skeleton (webcam tracking) -> dotted link -> commit graph with a branch.
+         The waving arm is the "movement"; the blue node is the commit it just produced. */
+      const commits = [[290, 56], [290, 104], [332, 140], [290, 200]];
+      const arm = [[172, 112, 192, 94], [170, 96, 190, 72], [172, 112, 192, 94], [170, 126, 196, 134]];
+      const joints = [[130, 98], [130, 142], [102, 120], [90, 146], [114, 174], [148, 174], [108, 208], [156, 208]];
+      return {
+        s: `<circle cx="130" cy="64" r="17" stroke-width="5"/>`
+          + `<path d="M130,84V142M112,98H148M130,142L114,174L108,208M130,142L148,174L156,208M112,98L102,120L90,146" stroke-width="5"/>`
+          + joints.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5.5" ${F}/>`).join('')
+          + `<path d="M152,64H276" stroke-width="3" stroke-dasharray="1 10"/>`
+          + `<path d="M290,56V200M290,104C290,128 332,116 332,140V160C332,184 290,176 290,200" stroke-width="5"/>`
+          + [[290, 56], [290, 104], [290, 152], [290, 200], [332, 140]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="10" ${F}/>`).join(''),
+        m: i => { const [x, y] = commits[i % 4]; return `<circle cx="${x}" cy="${y}" r="18" stroke-width="3"/>`; },
+        b: i => { const [ex, ey, hx, hy] = arm[i % 4], [x, y] = commits[i % 4]; return `<path d="M142,98L${ex},${ey}L${hx},${hy}" stroke-width="9"/><circle cx="${x}" cy="${y}" r="9" fill="currentColor" stroke-width="2.5"/>`; }
+      };
+    })(),
+    karakura: {
+      s: `<path d="M130,140C190,140 200,70 258,70M130,140H258M130,140C190,140 200,210 258,210" stroke-width="4"/><circle cx="118" cy="140" r="14" ${F}/><circle cx="272" cy="70" r="12" ${F}/><circle cx="272" cy="140" r="12" ${F}/><circle cx="272" cy="210" r="12" ${F}/>`,
+      b: i => { const n = i % 6; return n < 3 ? `<circle cx="${150 + n * 40}" cy="140" r="9" fill="currentColor" stroke-width="2"/>` : [70, 140, 210].map(y => `<circle cx="272" cy="${y}" r="${n === 4 ? 12 : 8}" fill="currentColor" stroke-width="2"/>`).join(''); }
+    },
+    setu: {
+      s: `<rect x="70" y="120" width="30" height="85" rx="6" ${F}/><rect x="300" y="120" width="30" height="85" rx="6" ${F}/><path d="M100,205Q200,60 300,205" stroke-width="4"/><path d="M60,205H340" stroke-width="4"/>`,
+      b: i => `<rect x="${110 + (i % 5) * 46}" y="${132 - (i % 5 === 2 ? 10 : 0)}" width="36" height="26" fill="currentColor" stroke-width="3"/>`
+    },
+    aqua: {
+      /* Water line + vertical probe gauge (pH / TDS style ticks); the drop falls, ripples spread, the reading wobbles */
+      s: `<path d="M50,205q30,-14 60,0t60,0t60,0t60,0" stroke-width="4"/><path d="M335,60V200" stroke-width="3.5"/>`
+        + [0, 1, 2, 3, 4, 5].map(k => `<path d="M${k % 5 === 0 ? 321 : 325},${60 + k * 28}H335" stroke-width="3"/>`).join(''),
+      m: i => [0, 1].map(k => { const p = (i + k * 2) % 4; return `<ellipse cx="200" cy="206" rx="${26 + p * 22}" ry="${6 + p * 3}" stroke-width="3" stroke-opacity="${[1, .8, .5, .25][p]}"/>`; }).join('')
+        + `<circle cx="335" cy="${[116, 88, 102, 74][i % 4]}" r="7" ${F}/>`,
+      b: i => `<path transform="translate(0 ${[-16, -8, 0, -8][i % 4]})" fill="currentColor" stroke-width="3" d="M200,50C172,100 150,128 150,156A50,50 0 0 0 250,156C250,128 228,100 200,50Z"/>`
+    },
+    twin: (() => {
+      /* Physical gear (cream) meshed with its digital twin (blue), RUL telemetry trace underneath with a live blue reading */
+      const A = { x: 150, y: 128, R: 56, n: 10 }, Bn = { R: 44, n: 8 };
+      const d = A.R + Bn.R - 10, phi = -.52;
+      const B = { x: A.x + d * Math.cos(phi), y: A.y + d * Math.sin(phi) };
+      const qB = 6.2832 / Bn.n, step = .1;
+      const rotA = i => phi + i * step, rotB = i => phi + Math.PI - qB / 2 - i * step * A.n / Bn.n;
+      const tr = [[170, 210], [214, 210], [224, 188], [236, 230], [246, 200], [254, 210], [360, 210]];
+      const yAt = x => { for (let k = 1; k < tr.length; k++) if (x <= tr[k][0]) { const [x0, y0] = tr[k - 1], [x1, y1] = tr[k]; return y0 + (y1 - y0) * (x - x0) / (x1 - x0); } return 210; };
+      return {
+        s: `<path d="M${tr.map(p => p.join(',')).join('L')}" stroke-width="4"/>`,
+        m: i => gear(A.x, A.y, A.R, A.n, rotA(i))
+          + `<circle cx="${A.x}" cy="${A.y}" r="16" stroke-width="4"/>`
+          + [0, 1, 2].map(k => { const a = rotA(i) + k * 2.0944 + .5; return `<path d="M${(A.x + 16 * Math.cos(a)).toFixed(1)},${(A.y + 16 * Math.sin(a)).toFixed(1)}L${(A.x + 40 * Math.cos(a)).toFixed(1)},${(A.y + 40 * Math.sin(a)).toFixed(1)}" stroke-width="3"/>`; }).join(''),
+        b: i => { const x = 170 + (i % 10) * 20; return gear(B.x, B.y, Bn.R, Bn.n, rotB(i))
+          + `<circle cx="${B.x.toFixed(1)}" cy="${B.y.toFixed(1)}" r="11" stroke-width="6"/>`
+          + `<circle cx="${x}" cy="${yAt(x).toFixed(1)}" r="9" fill="currentColor" stroke-width="2.5"/>`; }
+      };
+    })(),
+    valen: {
+      s: `<path d="M158,196L138,216" stroke-width="5"/>`,
+      m: i => [[96, 172, 0], [304, 186, 2], [350, 128, 4]].map(([x, y, o]) => `<circle cx="${x}" cy="${y - ((i + o) % 6) * 14}" r="${6 + (o % 3) * 2}" stroke-width="3"/>`).join(''),
+      b: i => `<g transform="rotate(${[0, -3, 0, 3][i % 4]} 158 196)"><path fill="currentColor" stroke-width="3" d="M158,196C112,128 148,66 268,50C292,128 244,200 158,196Z"/><g fill="none" stroke="#ff6b2c" stroke-width="4"><path d="M158,196Q212,140 258,66"/><path d="M191,158L162,135M191,158L222,176M219,122L185,100M219,122L254,138M240,90L216,76M240,90L268,106"/></g></g>`
+    },
+    clean: {
+      s: `<rect x="100" y="36" width="100" height="172" rx="16" stroke-width="5"/><path d="M138,50H162M138,198H162" stroke-width="4"/>`
+        + [64, 94, 124].map(y => `<rect x="114" y="${y}" width="72" height="18" rx="3" stroke-width="3"/>`).join('')
+        + `<rect x="114" y="160" width="72" height="10" rx="4" stroke-width="3"/>`,
+      m: i => `<rect x="114" y="160" width="${[64, 52, 40, 52][i % 4]}" height="10" rx="4" ${F}/>`
+        + [0, 1, 2].map(k => { const p = (i + k * 2) % 6; return `<circle cx="${206 + p * 10}" cy="${130 + ((k * 37 + p * 11) % 40)}" r="${[4, 3, 2.5][k]}" ${F}/>`; }).join(''),
+      b: i => `<g transform="rotate(${[0, -8, 0, 8][i % 4]} 330 50)"><path d="M330,50L262,150" stroke-width="7"/><path fill="currentColor" stroke-width="3" d="M244,144L282,168L268,190L230,164Z"/></g>`
+    },
+    risk: {
+      s: `<g stroke-width="4"><rect x="90" y="145" width="34" height="60"/><rect x="140" y="115" width="34" height="90"/><rect x="190" y="85" width="34" height="120"/><rect x="240" y="125" width="34" height="80"/></g><path d="M70,205H340" stroke-width="4"/>`,
+      b: i => { const h = [120, 100, 70, 100][i % 4]; return `<rect x="292" y="${205 - h}" width="34" height="${h}" fill="currentColor" stroke-width="3"/>`; }
+    },
+    cam: {
+      s: `<circle cx="200" cy="190" r="9" ${F}/>`,
+      b: i => [0, 1, 2].filter(k => k < i % 4).map(k => { const r = [44, 80, 116][k], d = r * .72; return `<path d="M${200 - d},${190 - d}A${r},${r} 0 0 1 ${200 + d},${190 - d}" stroke-width="10"/>`; }).join('')
+    },
+    readme: {
+      s: '',
+      m: () => {
+        let o = '';
+        for (let c = 0; c < 7; c++) for (let r = 0; r < 5; r++) {
+          if ((c * 3 + r * 5) % 4 < 2) o += `<rect x="${95 + c * 32}" y="${46 + r * 32}" width="24" height="24" rx="3" ${F}/>`;
+          else o += `<rect x="${95 + c * 32}" y="${46 + r * 32}" width="24" height="24" rx="3" stroke-width="3"/>`;
+        }
+        return o;
+      },
+      b: i => { const n = (i * 3) % 35; return `<rect x="${95 + (n % 7) * 32}" y="${46 + Math.floor(n / 7) * 32}" width="24" height="24" rx="3" fill="currentColor" stroke-width="2"/>`; }
+    }
+  };
+
+  /* Commented out Ansil moon stamp:
+  stamp($('hero-stamp'), S.hero, 'CLASHLEX', 300, 'Stamp reading Ansil, ClashLex, with a blue crescent moon');
+  */
+  $('pm-kmea').innerHTML = postmarkAvatar('KMEA');
+
+  const volunteerData = [
+    {
+      abbr: 'GSA',
+      org: 'Google Student Ambassador',
+      role: 'Ambassador (GID 3212) · Team Gemini & Communique India',
+      date: 'May 2026 — Present',
+      detail: 'Serving as Google Student Ambassador since May 2026. Hosted "Game On: Imagine the Impossible" live prototyping session (Nov 29, 2026) with Gemini & Nano Banana, alongside Google Play Arena and Side Quest initiatives.'
+    },
+    {
+      abbr: 'GFG',
+      org: 'GeeksforGeeks',
+      role: 'Campus Mantri',
+      date: 'May 2026 — Nov 2026',
+      detail: 'GeeksforGeeks Campus Mantri, May to November 2026.'
+    },
+    {
+      abbr: 'IEDC',
+      org: 'IEDC · TinkerHub · Research & Idea Cafe',
+      role: 'Active member',
+      date: 'Present',
+      detail: 'Member of IEDC, TinkerHub, and Research & Idea Cafe (AICTE-affiliated).'
+    }
+  ];
+
+  $('volunteer-list').innerHTML = volunteerData.map(v => `
+    <div class="resume-card" tabindex="0" role="button" aria-expanded="false">
+      <div class="pm-avatar">${postmarkAvatar(v.abbr)}</div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="card-org">${v.org}
+            <svg class="chevron" viewBox="0 0 16 16" fill="currentColor"><path d="M5 3l6 5-6 5z"/></svg>
+          </span>
+          <span class="card-date">${v.date}</span>
+        </div>
+        <div class="card-role">${v.role}</div>
+        <div class="card-details">${v.detail}</div>
+      </div>
+    </div>
+  `).join('');
+
+  const skillData = [
+    { title: 'Languages', sub: 'Core Stack', items: ['C', 'JavaScript', 'HTML', 'Python'] /* Commented out: 'GLSL', 'TypeScript', 'Kotlin' */ },
+    /* Commented out Graphics & Web:
+    { title: 'Graphics & Web', sub: '3D & Interfaces', items: ['WebGL / WebGPU', 'Three.js / TSL', 'React', 'Next.js', 'Tailwind CSS'] },
+    */
+    /* Commented out AI & Hardware:
+    { title: 'AI & Hardware', sub: 'Vision, Agents & Edge', items: ['MediaPipe', 'ADK Multi-Agent', 'CNN & Mamba', 'IoT & BLE / Wi-Fi'] },
+    */
+    { title: 'Backend & Infra', sub: 'Automation', items: ['GitHub Actions'] /* Commented out: 'FastAPI', 'Node.js', 'Supabase' */ }
+  ];
+  $('skill-groups').innerHTML = skillData.map(g => `
+    <div class="skill-group">
+      <div class="skill-head">
+        <span class="cat-label">${g.title}</span>
+        <span class="cat-sub">${g.sub}</span>
+      </div>
+      <div class="skill-pills">
+        ${g.items.map(name => mini(name, 15, 1.4)).join('')}
+      </div>
+    </div>
+  `).join('');
+
+  const projectsData = [
+    { cat: 'iot', k: 'twin', lb: 'RESILITWIN', title: 'ResiliTwin', desc: '3D Digital Twin industrial safety platform streaming live sensor telemetry, Remaining Useful Life predictions, and an AI maintenance assistant.', tags: 'TypeScript · React · Three.js · WebSockets · Express', url: 'https://resilitwin.pages.dev/', ln: 'Open live demo', src: 'https://github.com/ClashLex/RESILITWIN' },
+    { cat: 'iot', k: 'aqua', lb: 'AQUASENSE', title: 'AquaSense 2.0', desc: 'Real-time smart water quality monitoring platform tracking pH, turbidity, temperature, dissolved oxygen, and TDS with anomaly detection and linear-regression forecasts.', tags: 'React 19 · TypeScript · Tailwind · Recharts', url: 'https://aquasense.clashlex.workers.dev/', ln: 'Open live demo', src: 'https://github.com/ClashLex/Aqua-Sense' },
+    { cat: 'app', k: 'clean', lb: 'SMART CLEANER', title: 'Smart Storage Cleaner', desc: 'Privacy-conscious Android storage cleaner with local-first workflows, a Node.js/Express REST API, web admin telemetry dashboard, and on-device AI analysis.', tags: 'Kotlin · Jetpack Compose · Node.js · MongoDB · TFLite', url: '', ln: '', src: 'https://github.com/ClashLex/Smart-storage-cleaner-' },
+    { cat: 'web', k: 'valen', lb: 'VALENQUOTIENT', title: 'ValenQuotient', desc: 'Interactive climate awareness and carbon-footprint telemetry platform modeling commutes, diet, and residential grids for PromptWars Virtual 2026.', tags: 'React 19 · TypeScript · Tailwind v4 · Firebase · Cloudflare Pages', url: 'https://valenquotient.pages.dev/', ln: 'Open live demo', src: 'https://github.com/ClashLex/ValenQuotient' },
+    { cat: 'web', k: 'humangit', lb: 'HUMAN.GIT', title: 'human.git', desc: 'Version control for humans: tracks your webcam pose in the browser, turns movements into commits, and lets you run log, checkout, diff, branch, and merge on yourself.', tags: 'JavaScript · Three.js · MediaPipe · GitHub Pages', url: 'https://clashlex.github.io/useless_project_temp/', ln: 'Open live demo', src: 'https://github.com/ClashLex/useless_project_temp' }
+    /* Commented out per content verification report:
+    ,{ cat: 'webgl', k: 'reiatsu', img: '', lb: 'REIATSU SYSTEM', title: 'Reiatsu System v3', desc: 'BLEACH-themed gesture visualizer where MediaPipe hand tracking drives the 3D Three.js scene.', tags: 'MediaPipe · Three.js', url: '', ln: '' }
+    ,{ cat: 'webgl', k: 'coins14', lb: '14COINS.HTML', title: '14Coins & Burn Engine', desc: '14-coin 3D ring simulation with domain-warped InkBleed burn frontier, OKLab blending, and mobile-safe analytical ray-disc shaders.', tags: 'WebGL · Three.js TSL · burn-engine.js', url: '', ln: '' }
+    ,{ cat: 'ai', k: 'karakura', lb: 'KARAKURA PROTOCOL', title: 'Karakura Protocol', desc: 'Incident-response system built from sequential and parallel agents with a citizen liaison app (Gen AI Academy APAC Hackathon).', tags: 'Agent Development Kit · Multi-Agent', url: '', ln: '' }
+    ,{ cat: 'ai', k: 'setu', lb: 'SETU', title: 'SETU', desc: 'Satellite temporal upsampling filling missing frames between captures via a dual-branch CNN and Mamba architecture.', tags: 'CNN · Mamba · Bharatiya Antariksh Hackathon', url: '', ln: '' }
+    ,{ cat: 'ai', k: 'risk', lb: 'RISVANTA', title: 'Risvanta', desc: 'Explainable portfolio-risk analysis for Indian retail investors: mutual fund overlap, sector/currency exposure, and rupee stress tests.', tags: 'Finance · Explainable AI', url: '', ln: '' }
+    ,{ cat: 'systems', k: 'cam', lb: 'NO.IDEA', title: 'no.idea (CamMask)', desc: 'Nearby-device project migrating transport from BLE GATT to Wi-Fi for better security and speed.', tags: 'BLE · Wi-Fi', url: '', ln: '' }
+    ,{ cat: 'systems', k: 'readme', lb: 'README PIPELINE', title: 'GitHub Profile README', desc: 'Self-updating profile with ASCII portrait, neofetch info card, and contribution heatmap via GitHub Actions.', tags: 'GitHub Actions · Automation', url: 'https://github.com/ClashLex', ln: 'View profile' }
+    */
+  ];
+
+  /* Add repo URLs here, keyed by project key: SRC.coins14 = 'https://github.com/ClashLex/...' */
+  const SRC = {};
+  projectsData.forEach(p => { if (SRC[p.k]) p.src = SRC[p.k]; });
+
+  const pg = $('projects-grid');
+  projectsData.forEach(p => {
+    const el = document.createElement('article');
+    el.className = 'proj-entry';
+    el.dataset.cat = p.cat;
+    el.innerHTML = `<div></div>${p.img ? `<img class="proj-shot" src="${p.img}" alt="${p.title} screenshot" loading="lazy">` : ''}<h3 class="proj-title">${p.title}</h3><p class="proj-desc">${p.desc}</p><div class="proj-tags">${p.tags}</div><div class="proj-links">${p.url ? `<a class="proj-link" href="${p.url}" target="_blank" rel="noopener">${p.ln} ↗</a>` : ''}${p.src ? `<a class="proj-link" href="${p.src}" target="_blank" rel="noopener">Source ↗</a>` : ''}</div>`;
+    pg.appendChild(el);
+    stamp(el.firstChild, S[p.k], p.lb, 300, p.title);
+  });
+
+  const hackData = [
+    /* Commented out per content verification report:
+    { abbr: 'BAH', org: 'Bharatiya Antariksh Hackathon (Obsidian Orbs)', role: 'SETU — Satellite Temporal Upsampling', date: '2026', detail: 'Dual-branch CNN and Mamba architecture reconstructing missing temporal frames between satellite captures.' },
+    */
+    { abbr: 'ADK', org: 'Gen AI Academy APAC Hackathon', role: 'Karakura Protocol — Multi-Agent System', date: '2026', detail: 'Sequential and parallel Agent Development Kit architecture with a citizen-facing liaison app.' },
+    { abbr: 'PW', org: 'PromptWars Virtual 2026', role: 'ValenQuotient — Carbon Footprint Platform', date: '2026', detail: 'Carbon-footprint platform built for PromptWars Virtual 2026.' }
+    /* Commented out per content verification report:
+    ,{ abbr: 'KAG', org: 'ROGII Wellbore Geology Contest', role: 'Kaggle Competition Package', date: '2026', detail: 'Feature engineering and predictive modeling pipeline for wellbore geology prediction.' }
+    */
+  ];
+
+  $('hackathons-list').innerHTML = hackData.map(h => `
+    <div class="resume-card open" tabindex="0" role="button" aria-expanded="true">
+      <div class="pm-avatar">${postmarkAvatar(h.abbr)}</div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="card-org">${h.org}
+            <svg class="chevron" viewBox="0 0 16 16" fill="currentColor"><path d="M5 3l6 5-6 5z"/></svg>
+          </span>
+          <span class="card-date">${h.date}</span>
+        </div>
+        <div class="card-role">${h.role}</div>
+        <div class="card-details">${h.detail}${h.result ? ` <strong>${h.result}</strong>` : ''}</div>
+      </div>
+    </div>
+  `).join('');
+
+  /* Commented out Smaller Builds:
+  [
+    ['SKEUOMORPH.JS', 'Showcase site with an industrial control-panel look.'],
+    ['MALBOLGE', 'Interpreter for the esoteric language, written in Python.'],
+    ['ATTENTION', 'Jupyter notebook visualizing "Attention Is All You Need".'],
+    ['BLITZ GAME', 'Arcade hub built with Vite, React, and TypeScript, tested with Vitest.'],
+    ['ELEMENTAL POWERS', 'Webcam hand-tracking AR toy, deployed on GitHub Pages.'],
+    ['HALFTONE', 'Canvas and CSS motion replicas: halftone countdown, dither menu, and flipping coin ring.'],
+    ['DSA IN C', 'Binary search, circular queues, and bubble sort implementations in C.']
+  ].forEach(([a, b]) => $('small-grid').insertAdjacentHTML('beforeend', `<div class="small-item">${mini(a, 14, 2)}<p>${b}</p></div>`));
+  */
+
+  document.querySelectorAll('.resume-card').forEach(card => {
+    const toggle = () => {
+      const open = card.classList.toggle('open');
+      card.setAttribute('aria-expanded', String(open));
+    };
+    card.addEventListener('click', toggle);
+    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  });
+
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* Resume link: set RESUME_URL to a real file (e.g. 'resume.pdf') and the button appears in Contact */
+  const RESUME_URL = '';
+  if (RESUME_URL) {
+    const a = document.createElement('a');
+    a.className = 'blue-link';
+    a.href = RESUME_URL; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = 'Resume (PDF)';
+    $('contact').appendChild(a);
+  }
+
+  /* Hash-routed views: #home, #work, #hackathons (back button + shareable links) */
+  const views = { home: $('view-home'), work: $('view-projects'), hackathons: $('view-hackathons') };
+  const titles = { home: 'Ansil (ClashLex) — Portfolio', work: 'Work — Ansil (ClashLex)', hackathons: 'Hackathons — Ansil (ClashLex)' };
+  const dockBtns = document.querySelectorAll('.dock-btn[data-view]');
+  let currentView = null;
+  const viewFromHash = () => { const h = location.hash.slice(1); return views[h] ? h : 'home'; };
+  const showView = name => {
+    if (name === currentView) return;
+    Object.entries(views).forEach(([k, v]) => v.classList.toggle('active', k === name));
+    dockBtns.forEach(b => {
+      const on = b.dataset.view === name;
+      b.classList.toggle('active', on);
+      if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+    document.title = titles[name];
+    if (currentView !== null) window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    currentView = name;
+  };
+  dockBtns.forEach(btn => btn.addEventListener('click', () => {
+    const target = btn.dataset.view;
+    if (location.hash.slice(1) !== target) location.hash = target; else showView(target);
+  }));
+  window.addEventListener('hashchange', () => showView(viewFromHash()));
+  showView(viewFromHash());
+
+  /* Dock tooltips: shown on hover / keyboard focus / touch tap, dismissed by any interaction with the page */
+  const allDock = [...document.querySelectorAll('.dock-btn, .icon-pill, .contact-stamp-btn')];
+  let tipBtn = null, tipTimer = 0, tipLock = null, lastPtr = 'mouse', quietUntil = 0;
+  const hideTip = () => { clearTimeout(tipTimer); if (tipBtn) { tipBtn.classList.remove('tip-on'); tipBtn = null; } };
+  const showTip = btn => { if (tipLock === btn) return; hideTip(); tipBtn = btn; btn.classList.add('tip-on'); };
+  const dismissPops = () => { hideTip(); document.querySelectorAll('.stamp-toast').forEach(n => n.remove()); };
+  allDock.forEach(btn => {
+    btn.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(tipTimer);
+      tipTimer = setTimeout(() => showTip(btn), 40);
+    });
+    btn.addEventListener('pointerleave', e => { if (e.pointerType === 'touch') return; if (tipLock === btn) tipLock = null; hideTip(); });
+    btn.addEventListener('pointerdown', e => { lastPtr = e.pointerType; hideTip(); if (e.pointerType !== 'touch') tipLock = btn; });
+    /* After any press the themed popup pops back in: stays while hovered (mouse) or ~1.4s (touch) */
+    btn.addEventListener('click', () => {
+      tipLock = null;
+      quietUntil = performance.now() + 1500;
+      setTimeout(() => {
+        showTip(btn);
+        if (lastPtr === 'touch' || !btn.matches(':hover')) tipTimer = setTimeout(hideTip, 1400);
+      }, 30);
+    });
+    btn.addEventListener('pointercancel', hideTip);
+    btn.addEventListener('focus', () => { if (btn.matches(':focus-visible')) showTip(btn); });
+    btn.addEventListener('blur', hideTip);
+  });
+  addEventListener('scroll', () => { if (performance.now() < quietUntil) return; dismissPops(); }, { passive: true, capture: true });
+  addEventListener('wheel', dismissPops, { passive: true });
+  addEventListener('touchmove', dismissPops, { passive: true });
+  addEventListener('blur', dismissPops);
+    document.addEventListener('visibilitychange', dismissPops);
+  document.addEventListener('pointerdown', e => { if (!e.target.closest('.dock-btn, .icon-pill, .contact-stamp-btn')) dismissPops(); }, true);
+  document.addEventListener('keydown', e => { if (e.key !== 'Shift' && e.key !== 'Tab') dismissPops(); });
+
+  /* Project filter tabs (proper ARIA tabs + arrow-key support) */
+  const tabs = [...document.querySelectorAll('.tab-btn[data-cat]')];
+  pg.setAttribute('role', 'tabpanel');
+  const selectTab = btn => {
+    const cat = btn.dataset.cat;
+    tabs.forEach(b => {
+      const on = b === btn;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', String(on));
+      b.tabIndex = on ? 0 : -1;
+    });
+    document.querySelectorAll('.proj-entry').forEach(card => {
+      card.classList.toggle('hidden', cat !== 'all' && card.dataset.cat !== cat);
+    });
+  };
+  tabs.forEach((btn, i) => {
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-selected', String(btn.classList.contains('active')));
+    btn.tabIndex = btn.classList.contains('active') ? 0 : -1;
+    btn.addEventListener('click', () => selectTab(btn));
+    btn.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      next.focus(); selectTab(next);
+    });
+  });
+
+  /* Theme: saved choice > system preference; InkBleed created on first toggle */
+  const root = document.documentElement;
+  const toggleBtn = $('theme-toggle');
+  let storedTheme = null;
+  try { storedTheme = localStorage.getItem('theme'); } catch (_) {}
+  const applyTheme = dark => {
+    root.classList.toggle('dark', dark);
+    const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = dark ? '#1c1512' : '#e9e4d6';
+    toggleBtn.setAttribute('aria-pressed', String(dark));
+    const drop = $('dock-drop');
+    if (drop) drop.setAttribute('fill', dark ? '#f7f1e3' : '#4a6fe3');
+  };
+  applyTheme(root.classList.contains('dark'));
+  const schemeMq = matchMedia('(prefers-color-scheme: dark)');
+  if (schemeMq.addEventListener) schemeMq.addEventListener('change', e => { if (!storedTheme) applyTheme(e.matches); });
+  toggleBtn.addEventListener('click', e => {
+    const goingDark = !root.classList.contains('dark');
+    const rect = toggleBtn.getBoundingClientRect();
+    const origin = {
+      x: (e.clientX && e.clientX > 0) ? e.clientX : rect.left + rect.width / 2,
+      y: (e.clientY && e.clientY > 0) ? e.clientY : rect.top + rect.height / 2
+    };
+    storedTheme = goingDark ? 'dark' : 'light';
+    try { localStorage.setItem('theme', storedTheme); } catch (_) {}
+    if (!inkBleed) inkBleed = new window.InkBleed();
+    inkBleed.trigger(() => applyTheme(goingDark), origin, goingDark);
+  });
+
+  /* Copy email: Clipboard API with a working fallback */
+  $('copy-mail-btn').addEventListener('click', async () => {
+    const btn = $('copy-mail-btn'), email = 'ansilmuhammed919@gmail.com';
+    const done = ok => {
+      document.querySelectorAll('.stamp-toast').forEach(n => n.remove());
+      const el = document.createElement('div');
+      el.className = 'stamp-toast';
+      el.setAttribute('role', 'status');
+      const msg = ok ? 'Copied' : 'Copy failed';
+      el.innerHTML = tipStamp(msg) + `<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">${msg}</span>`;
+      document.body.appendChild(el);
+      setTimeout(() => el.classList.add('out'), 1500);
+      setTimeout(() => el.remove(), 1700);
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(email); return done(true); }
+    } catch (_) {}
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = email; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:-100px;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand('copy'); ta.remove(); done(ok);
+    } catch (_) { done(false); }
+  });
+
+  document.querySelectorAll('.blur-fade').forEach((el, idx) => setTimeout(() => el.classList.add('in'), 50 + idx * 75));
+
+  const lowEnd = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
+  setInterval(() => {
+    if (document.hidden || reduceMotion.matches) return;
+    t++; visible.forEach(renderStamp);
+  }, lowEnd ? 320 : 200);
+  const clk = () => { $('clk').textContent = new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit' }); };
+  clk();
+  setInterval(clk, 15000);
+
+  /* ---- GitHub activity: orange perforated stamp, same edge and grain as the project stamps ----
+     Data: github-contributions-api.jogruber.de (public, no token). Cached 6h in localStorage.
+     Add ?ghmock to the URL to preview with fake data. */
+  const GH_USER = 'ClashLex';
+  const ghHost = $('gh-graph'), ghNote = $('gh-note');
+  const ghTip = document.createElement('div');
+  ghTip.className = 'gh-tip'; ghTip.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(ghTip);
+  let ghDays = null, ghNarrow = null, ghTipTimer = 0, ghIsSnap = false;
+  const GH_LINK = `<a class="proj-link" href="https://github.com/${GH_USER}" target="_blank" rel="noopener">@${GH_USER} ↗</a>`;
+  const monShort = m => new Date(2000, m - 1, 1).toLocaleDateString('en-US', { month: 'short' }).toUpperCase();
+  const dayLabel = iso => new Date(iso + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+  function ghMock() {
+    const out = [], d = new Date();
+    d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - 365);
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 366; i++) {
+      const wd = d.getDay(), count = rnd() < .42 ? 0 : Math.floor(rnd() * (wd % 6 === 0 ? 4 : 13));
+      const level = count === 0 ? 0 : count < 3 ? 1 : count < 6 ? 2 : count < 9 ? 3 : 4;
+      const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      out.push({ date: iso, count, level });
+      d.setDate(d.getDate() + 1);
+    }
+    return out;
+  }
+
+  /* Saved copy of the real data (generated Dec 7, 2026). Used only when the live API can't be reached. */
+  function ghSnapshot() {
+    try {
+      const j = JSON.parse(document.getElementById('gh-snapshot').textContent);
+      const max = Math.max(1, ...j.counts), d = new Date(j.start + 'T00:00:00');
+      return j.counts.map(n => {
+        const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        d.setDate(d.getDate() + 1);
+        const q = n / max;
+        return { date: iso, count: n, level: n === 0 ? 0 : q <= .25 ? 1 : q <= .5 ? 2 : q <= .75 ? 3 : 4 };
+      });
+    } catch (_) { return null; }
+  }
+
+  async function ghLoad() {
+    if (new URLSearchParams(location.search).has('ghmock')) return ghMock();
+    const key = 'gh-days-v1';
+    let cached = null;
+    try { cached = JSON.parse(localStorage.getItem(key) || 'null'); } catch (_) {}
+    if (cached && Date.now() - cached.t < 6 * 3600e3) return cached.d;
+    try {
+      const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 8000);
+      const r = await fetch(`https://github-contributions-api.jogruber.de/v4/${GH_USER}?y=last`, { signal: ctl.signal });
+      clearTimeout(to);
+      if (!r.ok) throw new Error('http ' + r.status);
+      const j = await r.json();
+      if (!Array.isArray(j.contributions) || !j.contributions.length) throw new Error('empty');
+      try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), d: j.contributions })); } catch (_) {}
+      return j.contributions;
+    } catch (err) {
+      console.warn('[gh-graph] live fetch failed (' + (err && err.message) + '). On file:// the browser often blocks it; serve the folder over http or deploy.');
+      if (cached) return cached.d;   // stale data beats an empty panel
+      const snap = ghSnapshot();
+      if (snap) { ghIsSnap = true; return snap; }
+      throw err;
+    }
+  }
+
+  function renderGH() {
+    if (!ghDays) return;
+    ghNarrow = innerWidth < 560;
+    const dow = new Date(ghDays[0].date + 'T00:00:00').getDay(), cols = [];
+    ghDays.forEach((d, i) => { const k = i + dow; (cols[(k / 7) | 0] = cols[(k / 7) | 0] || [])[k % 7] = d; });
+    const shown = cols.slice(ghNarrow ? -27 : -53);
+    const cell = 10, pitch = 13, padX = 24, top = 40;
+    const W = padX * 2 + shown.length * pitch - 3, H = top + 7 * pitch - 3 + 54;
+    const OP = [.18, .42, .75, 1];
+    const rect = (L, x, y, extra = '') => L >= 4
+      ? `<rect ${extra} x="${x}" y="${y}" width="${cell}" height="${cell}" rx="2" fill="${B}" stroke="${C}" stroke-width="1.4"/>`
+      : `<rect ${extra} x="${x}" y="${y}" width="${cell}" height="${cell}" rx="2" fill="${C}" fill-opacity="${OP[L]}"/>`;
+
+    let cells = '', shownTotal = 0;
+    shown.forEach((col, ci) => {
+      for (let r = 0; r < 7; r++) {
+        const d = col[r]; if (!d) continue;
+        shownTotal += d.count;
+        cells += rect(Math.min(4, d.level | 0), padX + ci * pitch, top + r * pitch, `class="gh-cell" data-d="${d.date}" data-n="${d.count}"`);
+      }
+    });
+
+    const cand = []; let lastM = -1;
+    shown.forEach((col, ci) => { const d = col.find(Boolean), m = +d.date.slice(5, 7); if (m !== lastM) { cand.push([ci, m]); lastM = m; } });
+    if (cand.length > 1 && cand[1][0] - cand[0][0] < 3) cand.shift();
+    const txt = `fill="${C}" font-family="'Barlow Semi Condensed','Arial Narrow',sans-serif" font-weight="600"`;
+    const months = cand.map(([ci, m]) => `<text x="${padX + ci * pitch}" y="28" ${txt} font-size="10.5" letter-spacing="1.6">${monShort(m)}</text>`).join('');
+
+    const fy = H - 18, xr = W - padX;
+    let legend = '';
+    if (!ghNarrow) {
+      const cs = xr - 48 - (5 * pitch - 3);
+      legend = `<text x="${cs - 8}" y="${fy}" text-anchor="end" ${txt} font-size="10" letter-spacing="1.6">LESS</text>`
+        + [0, 1, 2, 3, 4].map(L => rect(L, cs + L * pitch, fy - 9)).join('')
+        + `<text x="${xr}" y="${fy}" text-anchor="end" ${txt} font-size="10" letter-spacing="1.6">MORE</text>`;
+    }
+    const total = ghDays.reduce((a, d) => a + d.count, 0);
+    ghHost.innerHTML = `<svg viewBox="0 0 ${W + 20} ${H + 20}" role="img" aria-label="GitHub contribution graph for ${GH_USER}: ${total} contributions in the last year"><g filter="url(#rough)"><path d="${P(W, H, 20, 6)}" fill="${O}" filter="url(#gr)"/></g><g filter="url(#rough2)" transform="translate(10 10)">${months}${cells}${legend}<text x="${padX}" y="${fy + 1}" ${txt} font-size="13" letter-spacing="2.6">${shownTotal} CONTRIBUTIONS</text></g></svg>`;
+    const last = ghDays[ghDays.length - 1].date;
+    ghNote.innerHTML = ghIsSnap
+      ? `${total} contributions · snapshot from ${new Date(last + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })} · ${GH_LINK}`
+      : `${total} contributions in the last year · ${GH_LINK}`;
+  }
+
+  const ghHide = () => { clearTimeout(ghTipTimer); ghTip.style.display = 'none'; };
+  const ghShow = el => {
+    const n = +el.dataset.n, day = dayLabel(el.dataset.d);
+    ghTip.innerHTML = tipStamp(n ? `${n} contribution${n === 1 ? '' : 's'} · ${day}` : `No contributions · ${day}`);
+    ghTip.style.display = 'block';
+    const r = el.getBoundingClientRect(), w = ghTip.offsetWidth;
+    ghTip.style.left = Math.min(Math.max(r.left + r.width / 2, w / 2 + 6), innerWidth - w / 2 - 6) + 'px';
+    ghTip.style.top = (r.top + 2) + 'px';
+  };
+  ghHost.addEventListener('pointerover', e => { if (e.pointerType === 'touch') return; const c = e.target.closest('.gh-cell'); if (c) ghShow(c); });
+  ghHost.addEventListener('pointerout', e => { if (e.pointerType === 'touch') return; if (e.target.closest('.gh-cell')) ghHide(); });
+  ghHost.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'touch') return;
+    const c = e.target.closest('.gh-cell');
+    if (c) { ghShow(c); clearTimeout(ghTipTimer); ghTipTimer = setTimeout(ghHide, 1600); } else ghHide();
+  });
+  addEventListener('scroll', ghHide, { passive: true, capture: true });
+  let ghRz = 0;
+  addEventListener('resize', () => { clearTimeout(ghRz); ghRz = setTimeout(() => { if (ghDays && (innerWidth < 560) !== ghNarrow) renderGH(); }, 150); }, { passive: true });
+  ghLoad().then(d => { ghDays = d; renderGH(); })
+    .catch(() => { ghNote.innerHTML = `Contribution graph is unavailable right now. See ${GH_LINK}.`; });
+
+  /* Banner WebGL Shader: pauses offscreen / hidden tab, static under reduced motion */
+  const canvas = $('banner-gl');
+  const gl = canvas ? canvas.getContext('webgl', { alpha: false, antialias: false, preserveDrawingBuffer: true, powerPreference: 'low-power' }) : null;
+  const bannerFallback = () => { canvas.parentElement.style.background = 'linear-gradient(135deg,#2b1f17 0%,#4a6fe3 55%,#ff6b2c 100%)'; };
+  if (!canvas) { /* banner is an inline SVG now */ }
+  else if (!gl) bannerFallback();
+  else {
+    const compile = (type, src) => {
+      const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh);
+      return gl.getShaderParameter(sh, gl.COMPILE_STATUS) ? sh : null;
+    };
+    const vs = compile(gl.VERTEX_SHADER, `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`);
+    const fs = compile(gl.FRAGMENT_SHADER, `
+      precision mediump float;
+      uniform vec2 r; uniform float t;
+      float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+      float noise(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),u.x),u.y);}
+      float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<3;i++){v+=a*noise(p);p*=2.02;a*=.5;}return v;}
+      void main(){
+        vec2 uv=gl_FragCoord.xy/r;
+        float st=floor(t*6.25)/6.25;
+        float w=fbm(uv*vec2(3.4,2.2)+vec2(st*.1,-st*.07));
+        vec2 cell=fract(gl_FragCoord.xy/6.)-0.5;
+        float dots=step(length(cell),0.32);
+        vec3 umber=vec3(0.17,0.12,0.09);
+        vec3 blue=vec3(0.29,0.435,0.89);
+        vec3 orange=vec3(1.0,0.42,0.173);
+        vec3 col=mix(umber,blue,smoothstep(0.42,0.72,w)*0.88);
+        col=mix(col,orange,smoothstep(0.66,0.82,w)*dots*0.72);
+        gl_FragColor=vec4(col,1.0);
+      }
+    `);
+    const prog = vs && fs ? gl.createProgram() : null;
+    if (prog) { gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog); }
+    if (!prog || !gl.getProgramParameter(prog, gl.LINK_STATUS)) bannerFallback();
+    else {
+      gl.useProgram(prog);
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, 'p');
+      gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      const uR = gl.getUniformLocation(prog, 'r'), uT = gl.getUniformLocation(prog, 't');
+      let raf = 0, onScreen = true, lastDraw = 0;
+      const render = now => {
+        gl.uniform2f(uR, canvas.width, canvas.height);
+        gl.uniform1f(uT, now * 0.001);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+      };
+      const loop = now => {
+        raf = 0;
+        if (!onScreen || document.hidden || reduceMotion.matches) return;
+        if (now - lastDraw >= 160) { lastDraw = now; render(now); }
+        raf = requestAnimationFrame(loop);
+      };
+      const start = () => { if (!raf && onScreen && !document.hidden && !reduceMotion.matches) raf = requestAnimationFrame(loop); };
+      const resize = () => {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        canvas.width = Math.max(300, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(100, Math.floor(rect.height * dpr));
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        render(performance.now());
+      };
+      window.addEventListener('resize', resize, { passive: true });
+      document.addEventListener('visibilitychange', start);
+      if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', () => { render(performance.now()); start(); });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; if (onScreen) { render(performance.now()); start(); } }).observe(canvas);
+      }
+      resize();
+      start();
+    }
+  }
+})();
+</script>
+</body>
+</html>
