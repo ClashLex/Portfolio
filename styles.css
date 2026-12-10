@@ -1,0 +1,569 @@
+  /* Portfolio styles (extracted from index.html) */
+  :root{
+    --bg:#e9e4d6;
+    --fg:#2b2118;
+    --muted:#dfd8c7;
+    --muted-fg:#5a5243;
+    --border:rgba(91,58,44,.22);
+    --or:#ff6b2c;
+    --blue:#4a6fe3;
+    --blue-text:#2c4cb8;
+    --ink-on-or:#1c1512;
+    --cream:#f7f1e3;
+    --halo:#ebe3d0;
+    --br:#5b3a2c;
+    --slate:#3d2c24;
+    --ink-x:50vw;
+    --ink-y:92vh;
+  }
+  html.dark{
+    --slate:#5b3a2c;
+    --bg:#1c1512;
+    --fg:#f7f1e3;
+    --muted:#2b211c;
+    --muted-fg:#b6ab96;
+    --blue-text:#8fa8ff;
+    --border:rgba(247,241,227,.18);
+  }
+  html{color-scheme:light}
+  html.dark{color-scheme:dark}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:rgba(255,107,44,.18)}
+  ::selection{background:var(--or);color:var(--ink-on-or)}
+  html{scrollbar-width:thin;scrollbar-color:var(--br) var(--bg)}
+  @supports not (scrollbar-color:auto){
+    ::-webkit-scrollbar{width:10px;height:10px}
+    ::-webkit-scrollbar-track{background:var(--bg)}
+    ::-webkit-scrollbar-thumb{background:var(--br);border:2px solid var(--bg);border-radius:6px}
+  }
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--fg);
+    font:500 16px/1.6 'Barlow',-apple-system,BlinkMacSystemFont,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:40;
+    opacity:.72;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Native View Transition API circular reveal synced with WebGL2 InkBleed frontier */
+  ::view-transition-image-pair(root){isolation:auto}
+  ::view-transition-old(root),
+  ::view-transition-new(root){
+    mix-blend-mode:normal;
+    animation-fill-mode:both;
+  }
+  ::view-transition-old(root){
+    z-index:1;
+    animation:holdOld 1.35s linear both;
+  }
+  ::view-transition-new(root){
+    z-index:2;
+    animation:inkClipReveal 1.35s cubic-bezier(.22,.61,.36,1) both;
+  }
+  @keyframes holdOld{
+    from,to{opacity:1}
+  }
+  @keyframes inkClipReveal{
+    from{clip-path:circle(0px at var(--ink-x) var(--ink-y))}
+    to{clip-path:circle(150vmax at var(--ink-x) var(--ink-y))}
+  }
+
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;cursor:pointer}
+  :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+  h1,h2,h3,.cd{font-family:'Barlow Semi Condensed','Arial Narrow',sans-serif}
+  svg{display:block;max-width:100%;height:auto;overflow:visible}
+
+  /* Single-column max-w-2xl layout */
+  .page-shell{
+    max-width:42rem;
+    margin:0 auto;
+    padding:44px 24px 128px;
+    position:relative;
+    z-index:2;
+  }
+  @media (min-width:640px){
+    .page-shell{padding-top:84px}
+  }
+  .view-panel{display:none;flex-direction:column;gap:40px}
+  .view-panel.active{display:flex}
+
+  .blur-fade{
+    opacity:0;
+    filter:blur(6px);
+    transform:translateY(8px);
+    transition:opacity .45s ease,filter .45s ease,transform .45s ease;
+  }
+  .blur-fade.in{opacity:1;filter:blur(0);transform:translateY(0)}
+
+  /* Hero */
+  .hero{display:flex;flex-direction:column;gap:26px}
+  .hero-banner{
+    width:100%;
+    aspect-ratio:1200/630;
+    border-radius:6px;
+    overflow:hidden;
+    border:2px solid var(--br);
+    box-shadow:3px -3px 0 var(--blue),-3px 3px 0 var(--or);
+    filter:url(#rough2);
+    position:relative;
+  }
+  .hero-banner img{width:100%;height:100%;display:block;object-fit:cover}
+  .hero-split{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:24px;
+    align-items:center;
+  }
+  @media (max-width:600px){
+    .hero-split{grid-template-columns:1fr;gap:20px}
+  }
+  .hero-title{
+    margin:0;
+    font-size:clamp(36px,6vw,54px);
+    font-weight:700;
+    letter-spacing:-.02em;
+    line-height:1;
+  }
+  .ansil-stamp-target{
+    position:relative;
+    display:inline-block;
+    cursor:pointer;
+    user-select:none;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .ansil-plain{
+    display:inline-block;
+    transform-origin:center center;
+    transition:transform .2s steps(3),opacity .16s steps(2);
+  }
+  .ansil-svg{
+    position:absolute;
+    left:50%;
+    top:50%;
+    width:136%;
+    transform:translate(-50%,-50%) scale(.88) rotate(2deg);
+    transform-origin:center center;
+    opacity:0;
+    pointer-events:none;
+    z-index:3;
+    transition:transform .22s steps(3),opacity .16s steps(2);
+  }
+  .ansil-svg svg{display:block;width:100%;height:auto;overflow:visible}
+  @media (hover:hover){
+    .ansil-stamp-target:hover .ansil-plain{opacity:0;transform:skewX(-12deg) scale(1.08,.78)}
+    .ansil-stamp-target:hover .ansil-svg{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-2deg)}
+  }
+  .ansil-stamp-target:focus-visible .ansil-plain,
+  .ansil-stamp-target.stamped .ansil-plain{
+    opacity:0;
+    transform:skewX(-12deg) scale(1.08,.78);
+  }
+  .ansil-stamp-target:focus-visible .ansil-svg,
+  .ansil-stamp-target.stamped .ansil-svg{
+    opacity:1;
+    transform:translate(-50%,-50%) scale(1) rotate(-2deg);
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .ansil-stamp-target.stamped .ansil-svg{animation:ansilStampPop .28s steps(1) 1}
+  }
+  @keyframes ansilStampPop{
+    0%{transform:translate(-50%,-50%) scale(1.16) rotate(-5deg)}
+    45%{transform:translate(-50%,-50%) scale(.95) rotate(-.5deg)}
+    100%{transform:translate(-50%,-50%) scale(1) rotate(-2deg)}
+  }
+  .hero-lead{margin:14px 0 0;font-size:19px;font-weight:600;line-height:1.4}
+  .hero-sub{
+    margin:6px 0 0;
+    font-size:16px;
+    line-height:1.55;
+    color:var(--muted-fg);
+  }
+  .hero-meta-row{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:14px;
+    margin-top:14px;
+  }
+  .social-row{display:flex;align-items:center;gap:4px}
+  .icon-pill{
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:34px;
+    height:34px;
+    border-radius:8px;
+    color:var(--muted-fg);
+    transition:background-color .15s,color .15s;
+  }
+  .icon-pill .dock-tip{bottom:38px}
+  .icon-pill.tip-on .dock-tip{opacity:1;visibility:visible;transform:translateX(-50%) scale(1);transition:opacity .08s steps(1),visibility 0s}
+  .icon-pill:hover{background:var(--muted);color:var(--fg)}
+  .clock-tag{
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.05em;
+    color:var(--muted-fg);
+  }
+
+  /* Section Headings */
+  .sec-h2{margin:0 0 14px;font-size:24px;font-weight:700;letter-spacing:-.01em}
+  .prose{margin:0;font-size:15px;line-height:1.68;color:var(--muted-fg)}
+  .prose + .prose{margin-top:10px}
+
+  /* Accordion Resume Cards */
+  .card-list{display:flex;flex-direction:column;gap:14px}
+  .resume-card{
+    display:flex;
+    align-items:flex-start;
+    gap:16px;
+    padding:4px 0;
+    cursor:pointer;
+  }
+  .resume-card.static{cursor:inherit}
+  .pm-avatar{width:48px;height:48px;flex-shrink:0}
+  .card-body{flex:1;min-width:0}
+  .card-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .card-org{font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+  .chevron{width:14px;height:14px;color:var(--muted-fg);opacity:0;transition:transform .2s ease,opacity .2s ease}
+  .resume-card:hover .chevron,.resume-card.open .chevron{opacity:1}
+  .resume-card.open .chevron{transform:rotate(90deg)}
+  .card-date{font-size:12px;color:var(--muted-fg);white-space:nowrap}
+  @media (max-width:420px){.card-top{flex-direction:column;align-items:flex-start;gap:0}}
+  .card-role{font-size:13px;color:var(--muted-fg);margin-top:2px}
+  .card-details{
+    max-height:0;
+    overflow:hidden;
+    font-size:13.5px;
+    line-height:1.6;
+    color:var(--muted-fg);
+    opacity:0;
+    transition:max-height .28s ease,margin-top .2s ease,opacity .2s ease;
+  }
+  .resume-card.open .card-details{max-height:400px;margin-top:8px;opacity:1}
+
+  /* Skills (2x2 Editorial Grid with Risograph Ink Pills) */
+  .skill-groups{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:26px 32px;
+  }
+  @media (max-width:560px){
+    .skill-groups{grid-template-columns:1fr;gap:22px}
+  }
+  .skill-group{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .skill-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:8px;
+    padding-bottom:6px;
+    border-bottom:1px dashed var(--border);
+  }
+  .cat-label{
+    font-family:'Barlow Semi Condensed','Arial Narrow',sans-serif;
+    font-size:15px;
+    font-weight:700;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--fg);
+  }
+  .pill-plate{fill:var(--slate)}
+  .skill-pills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:2px 0;
+    align-items:center;
+  }
+  .skill-pills svg{
+    height:44px;
+    width:auto;
+    transition:transform .12s steps(2);
+  }
+  .skill-pills svg:hover{
+    transform:translateY(-2px);
+  }
+
+  /* Projects & Hackathons Views */
+  .tab-bar{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    width:fit-content;
+  }
+  .tab-btn{
+    border:1.5px dashed var(--border);
+    background:transparent;
+    padding:5px 13px 4px;
+    border-radius:3px;
+    font-family:'Barlow Semi Condensed','Arial Narrow',sans-serif;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--muted-fg);
+    filter:url(#rough2);
+    transition:background-color .12s steps(2),color .12s steps(2),transform .12s steps(2);
+  }
+  .tab-btn:hover{color:var(--fg);border-color:var(--or);transform:translateY(-1.5px)}
+  .tab-btn.active{
+    background:var(--or);
+    color:var(--ink-on-or);
+    border-style:solid;
+    border-color:var(--or);
+    box-shadow:2px -2px 0 var(--blue),-2px 2px 0 var(--br);
+  }
+  .proj-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:36px 26px;
+  }
+  @media (max-width:600px){
+    .proj-grid{grid-template-columns:1fr}
+  }
+  .featured-more{margin:18px 0 0}
+  .proj-entry{display:flex;flex-direction:column;gap:10px}
+  .proj-entry.hidden{display:none}
+  .proj-title{margin:4px 0 0;font-size:21px;font-weight:700;line-height:1.1}
+  .proj-desc{margin:0;font-size:14px;line-height:1.55;color:var(--muted-fg)}
+  .proj-tags{font-family:'Barlow Semi Condensed','Arial Narrow',sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-text)}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .blur-fade{transition:none;filter:none;transform:none}
+    .dock-btn,.chevron,.card-details{transition:none}
+  }
+  .proj-link{
+    font-size:13px;
+    font-weight:600;
+    color:var(--fg);
+    text-decoration:underline 2px var(--or);
+    text-underline-offset:4px;
+    width:fit-content;
+  }
+
+  .proj-links{display:flex;flex-wrap:wrap;gap:6px 18px}
+  .proj-links:empty{display:none}
+  /* GitHub activity */
+  .gh-wrap svg{width:100%;height:auto}
+  .gh-cell:hover{stroke:#f7f1e3;stroke-width:1.6}
+  .gh-note{margin-top:12px;font-size:13.5px}
+  .gh-tip{position:fixed;z-index:70;display:none;pointer-events:none;line-height:0;white-space:nowrap;transform:translate(-50%,-100%)}
+  .gh-tip svg{display:block;max-width:none}
+
+  /* Contact */
+  .contact-sec{
+    text-align:center;
+    padding:24px 12px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:16px;
+  }
+  .contact-icons{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    margin-top:4px;
+  }
+  .contact-stamp-btn{
+    position:relative;
+    width:46px;
+    height:46px;
+    border-radius:10px;
+    border:none;
+    background:transparent;
+    padding:0;
+    display:grid;
+    place-items:center;
+    transition:transform .14s steps(2);
+  }
+  .contact-stamp-btn:hover{transform:translateY(-3px) scale(1.08)}
+  .contact-stamp-btn:active{transform:scale(.9)}
+  .contact-stamp-btn .dock-tip{bottom:48px}
+  .contact-stamp-btn.tip-on .dock-tip{opacity:1;visibility:visible;transform:translateX(-50%) scale(1);transition:opacity .08s steps(1),visibility 0s}
+  .pill-tag{
+    display:inline-block;
+    border-radius:3px;
+    background:var(--or);
+    color:var(--ink-on-or);
+    padding:5px 14px 4px;
+    font-family:'Barlow Semi Condensed','Arial Narrow',sans-serif;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    box-shadow:2.5px -2px 0 var(--blue),-2.5px 2px 0 var(--br);
+    filter:url(#rough2);
+  }
+  .contact-h2{margin:0;font-size:clamp(30px,5vw,44px);font-weight:700;letter-spacing:-.02em}
+  .contact-p{margin:0;max-width:460px;font-size:15px;line-height:1.6;color:var(--muted-fg)}
+  .blue-link{color:var(--blue-text);font-weight:600;text-decoration:underline 2px var(--blue-text);text-underline-offset:4px}
+
+  /* Bottom Floating Glass Dock with Risograph Stamp Icons */
+  .dock-backdrop{
+    position:fixed;
+    inset:auto 0 0 0;
+    height:68px;
+    background:linear-gradient(to top,var(--bg),transparent);
+    backdrop-filter:blur(8px);
+    -webkit-mask-image:linear-gradient(to top,black 40%,transparent);
+    mask-image:linear-gradient(to top,black 40%,transparent);
+    pointer-events:none;
+    z-index:25;
+  }
+  .dock-wrap{
+    position:fixed;
+    left:0;
+    right:0;
+    bottom:16px;
+    z-index:30;
+    display:flex;
+    justify-content:center;
+    pointer-events:none;
+  }
+  .dock{
+    pointer-events:auto;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    height:56px;
+    padding:0 12px;
+    border-radius:8px;
+    border:1.5px solid var(--br);
+    background:rgba(233,228,214,.92);
+    backdrop-filter:blur(10px);
+    box-shadow:3px -3px 0 var(--blue),-3px 3px 0 var(--br);
+  }
+  html.dark .dock{
+    background:rgba(28,21,18,.92);
+    border-color:rgba(247,241,227,.28);
+    box-shadow:3px -3px 0 var(--blue),-3px 3px 0 var(--or);
+  }
+  .dock-btn{
+    position:relative;
+    width:42px;
+    height:42px;
+    border-radius:9999px;
+    border:none;
+    background:transparent;
+    display:grid;
+    place-items:center;
+    transition:transform .16s steps(3),background-color .15s;
+  }
+  .dock-btn:hover{
+    transform:scale(1.16) translateY(-3px);
+    background:var(--muted);
+  }
+  .dock-btn .dock-plate{fill:var(--slate);transition:fill .15s}
+  .dock-btn.active{
+    background:var(--muted);
+    box-shadow:inset 0 0 0 2px var(--or);
+  }
+  .dock-btn.active .dock-plate,#theme-toggle:hover .dock-plate{fill:var(--or)}
+  /* Pop-ups match the portfolio's Paper / Ink theme with subtle risograph accent */
+  .dock-tip,.stamp-toast{line-height:0;white-space:nowrap;pointer-events:none;z-index:60}
+  .dock-tip svg,.stamp-toast svg{display:block;max-width:none}
+  .dock-tip{
+    position:absolute;
+    bottom:48px;
+    left:50%;
+    transform:translateX(-50%) scale(.7);
+    opacity:0;
+    visibility:hidden;
+    transition:opacity .12s steps(2),visibility 0s linear .12s;
+  }
+  .dock-btn.tip-on .dock-tip{opacity:1;visibility:visible;transform:translateX(-50%) scale(1);transition:opacity .08s steps(1),visibility 0s}
+  .stamp-toast{
+    position:fixed;
+    left:50%;
+    bottom:80px;
+    z-index:50;
+    transform:translateX(-50%);
+  }
+  .stamp-toast.out{opacity:0;transition:opacity .16s steps(2)}
+  @media (prefers-reduced-motion:no-preference){
+    .dock-btn.tip-on .dock-tip,.icon-pill.tip-on .dock-tip,.contact-stamp-btn.tip-on .dock-tip{animation:tipPop .26s steps(1) 1}
+    .stamp-toast{animation:toastPop .3s steps(1) 1}
+  }
+  @keyframes tipPop{0%{transform:translateX(-50%) translateY(5px) scale(.6)}25%{transform:translateX(-50%) translateY(-2px) scale(1.14)}50%{transform:translateX(-50%) scale(.95)}75%{transform:translateX(-50%) scale(1.04)}100%{transform:translateX(-50%) scale(1)}}
+  @keyframes toastPop{0%{transform:translateX(-50%) translateY(8px) scale(.6)}25%{transform:translateX(-50%) translateY(-3px) scale(1.14)}50%{transform:translateX(-50%) scale(.95)}75%{transform:translateX(-50%) scale(1.04)}100%{transform:translateX(-50%) scale(1)}}
+  .dock-sep{width:1px;height:24px;background:var(--border);margin:0 3px}
+
+  /* Dock icon micro-animations: stepped "on twos" to match the risograph look */
+  .g-home,.g-top,.g-bot,.g-bolt,.g-drop{transform-box:fill-box;transform-origin:center}
+  .dock-btn svg{transition:transform .09s steps(2)}
+  .dock-btn:active svg{transform:scale(.86)}
+  @media (prefers-reduced-motion:no-preference){
+    .dock-btn.active svg{animation:dockPop .32s steps(1) 1}
+    .dock-btn:hover .g-home,.dock-btn:focus-visible .g-home{animation:gHome .5s steps(1) 1}
+    .dock-btn:hover .g-top,.dock-btn:focus-visible .g-top{animation:gTop .5s steps(1) 1}
+    .dock-btn:hover .g-bot,.dock-btn:focus-visible .g-bot{animation:gBot .5s steps(1) 1}
+    .dock-btn:hover .g-bolt,.dock-btn:focus-visible .g-bolt{animation:gBolt .5s steps(1) 1}
+    .dock-btn:hover .g-drop,.dock-btn:focus-visible .g-drop{animation:gDrop .5s steps(1) 1}
+  }
+  @keyframes dockPop{0%{transform:scale(.8)}33%{transform:scale(1.14)}66%{transform:scale(.96)}100%{transform:scale(1)}}
+  @keyframes gHome{0%{transform:none}20%{transform:translateY(-1.6px) rotate(-5deg)}40%{transform:translateY(0) rotate(5deg)}60%{transform:translateY(-1px) rotate(-3deg)}80%{transform:rotate(2deg)}100%{transform:none}}
+  @keyframes gTop{0%{transform:none}25%{transform:translateY(-1.6px)}50%{transform:translateY(-2.4px)}75%{transform:translateY(-1px)}100%{transform:none}}
+  @keyframes gBot{0%{transform:none}25%{transform:translateY(1px)}50%{transform:translateY(1.8px)}75%{transform:translateY(.8px)}100%{transform:none}}
+  @keyframes gBolt{0%{transform:none;opacity:1}16%{transform:scale(1.2) rotate(-7deg)}32%{transform:scale(1.05) rotate(4deg);opacity:.45}48%{transform:scale(1.18) rotate(-4deg);opacity:1}64%{transform:scale(1.08);opacity:.6}80%{transform:scale(1.12) rotate(2deg);opacity:1}100%{transform:none;opacity:1}}
+  @keyframes gDrop{0%{transform:none}20%{transform:translateY(-1px) scale(.9,1.16)}40%{transform:translateY(1px) scale(1.12,.88)}60%{transform:scale(.95,1.07)}80%{transform:scale(1.03,.98)}100%{transform:none}}
+
+  /* Secret word */
+  .bankai{position:fixed;inset:0;z-index:80;pointer-events:none;display:grid;place-items:center;background:#4a6fe3;clip-path:circle(0 at 50% 50%);animation:bankai 1.9s steps(22) both}
+  .bankai b{font:700 clamp(52px,15vw,150px)/1 'Barlow Semi Condensed','Arial Narrow',sans-serif;letter-spacing:.08em;color:#f7f1e3;text-shadow:5px -4px 0 #ff6b2c,-5px 4px 0 #1c1512;filter:url(#rough);transform:rotate(-4deg)}
+  @keyframes bankai{0%{clip-path:circle(0 at 50% 50%);opacity:1}30%,72%{clip-path:circle(120vmax at 50% 50%);opacity:1}100%{clip-path:circle(120vmax at 50% 50%);opacity:0}}
+
+  @media (prefers-reduced-motion:reduce){
+    .bankai{animation:none;clip-path:none}
+  }
+
+  /* Risograph stamp cursors: mouse / trackpad only, system cursor stays as fallback */
+  @media (hover:hover) and (pointer:fine){
+    :root{
+      --cur-copy:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cg transform=%22translate(1 1) scale(.78)%22%3E%3Cpath d=%22M4 3L23.5 17L15.2 18.2L19.6 26.4L14.6 29L10.4 20.6L4.6 26Z%22 fill=%22%234a6fe3%22 stroke=%22%234a6fe3%22 stroke-width=%221.8%22 transform=%22translate(2.0 -1.2)%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M4 3L23.5 17L15.2 18.2L19.6 26.4L14.6 29L10.4 20.6L4.6 26Z%22 fill=%22%235b3a2c%22 stroke=%22%235b3a2c%22 stroke-width=%221.8%22 transform=%22translate(-1.2 2.0)%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M4 3L23.5 17L15.2 18.2L19.6 26.4L14.6 29L10.4 20.6L4.6 26Z%22 fill=%22%23ff6b2c%22 stroke=%22%23f7f1e3%22 stroke-width=%221.8%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3CclipPath id=%22c%22%3E%3Cpath d=%22M4 3L23.5 17L15.2 18.2L19.6 26.4L14.6 29L10.4 20.6L4.6 26Z%22/%3E%3C/clipPath%3E%3Cg clip-path=%22url(%23c)%22 fill=%22%235b3a2c%22 fill-opacity=%22.45%22%3E%3Ccircle cx=%228%22 cy=%229%22 r=%22.6%22/%3E%3Ccircle cx=%2211%22 cy=%2214%22 r=%22.6%22/%3E%3Ccircle cx=%229%22 cy=%2218%22 r=%22.6%22/%3E%3Ccircle cx=%2215%22 cy=%2217%22 r=%22.6%22/%3E%3Ccircle cx=%2213%22 cy=%2221%22 r=%22.6%22/%3E%3Ccircle cx=%2218%22 cy=%2220%22 r=%22.6%22/%3E%3Ccircle cx=%2216%22 cy=%2212%22 r=%22.6%22/%3E%3Ccircle cx=%2212%22 cy=%226%22 r=%22.6%22/%3E%3C/g%3E%3C/g%3E%3Crect x=%2216%22 y=%2215%22 width=%2211%22 height=%2212%22 rx=%221.5%22 fill=%22%234a6fe3%22 stroke=%22%23f7f1e3%22 stroke-width=%221.5%22/%3E%3Crect x=%2219.5%22 y=%2218.5%22 width=%2211%22 height=%2212%22 rx=%221.5%22 fill=%22%23ff6b2c%22 stroke=%22%23f7f1e3%22 stroke-width=%221.5%22/%3E%3Cpath d=%22M22.5 23H27.5M22.5 26.5H27.5%22 stroke=%22%23f7f1e3%22 stroke-width=%221.4%22 stroke-linecap=%22round%22/%3E%3C/svg%3E") 4 3,copy;
+      --cur-external:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M10 4.6C10 2.4 14 2.4 14 4.6V13L15.4 12.2C16.6 11.4 18 12 18.4 13.2C19.6 12.4 21.2 12.8 21.6 14.2C23.2 13.6 25 14.6 25 16.4V21C25 25.6 22 28.6 17.6 28.6H15.4C12.8 28.6 11 27.4 9.6 25.2L5.4 18.8C4.2 16.6 6.8 14.8 8.4 16.6L10 18.4Z%22 fill=%22%234a6fe3%22 stroke=%22%234a6fe3%22 stroke-width=%221.8%22 transform=%22translate(2.0 -1.2)%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M10 4.6C10 2.4 14 2.4 14 4.6V13L15.4 12.2C16.6 11.4 18 12 18.4 13.2C19.6 12.4 21.2 12.8 21.6 14.2C23.2 13.6 25 14.6 25 16.4V21C25 25.6 22 28.6 17.6 28.6H15.4C12.8 28.6 11 27.4 9.6 25.2L5.4 18.8C4.2 16.6 6.8 14.8 8.4 16.6L10 18.4Z%22 fill=%22%235b3a2c%22 stroke=%22%235b3a2c%22 stroke-width=%221.8%22 transform=%22translate(-1.2 2.0)%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M10 4.6C10 2.4 14 2.4 14 4.6V13L15.4 12.2C16.6 11.4 18 12 18.4 13.2C19.6 12.4 21.2 12.8 21.6 14.2C23.2 13.6 25 14.6 25 16.4V21C25 25.6 22 28.6 17.6 28.6H15.4C12.8 28.6 11 27.4 9.6 25.2L5.4 18.8C4.2 16.6 6.8 14.8 8.4 16.6L10 18.4Z%22 fill=%22%23ff6b2c%22 stroke=%22%23f7f1e3%22 stroke-width=%221.8%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3CclipPath id=%22c%22%3E%3Cpath d=%22M10 4.6C10 2.4 14 2.4 14 4.6V13L15.4 12.2C16.6 11.4 18 12 18.4 13.2C19.6 12.4 21.2 12.8 21.6 14.2C23.2 13.6 25 14.6 25 16.4V21C25 25.6 22 28.6 17.6 28.6H15.4C12.8 28.6 11 27.4 9.6 25.2L5.4 18.8C4.2 16.6 6.8 14.8 8.4 16.6L10 18.4Z%22/%3E%3C/clipPath%3E%3Cg clip-path=%22url(%23c)%22 fill=%22%235b3a2c%22 fill-opacity=%22.45%22%3E%3Ccircle cx=%228%22 cy=%229%22 r=%22.6%22/%3E%3Ccircle cx=%2211%22 cy=%2214%22 r=%22.6%22/%3E%3Ccircle cx=%229%22 cy=%2218%22 r=%22.6%22/%3E%3Ccircle cx=%2215%22 cy=%2217%22 r=%22.6%22/%3E%3Ccircle cx=%2213%22 cy=%2221%22 r=%22.6%22/%3E%3Ccircle cx=%2218%22 cy=%2220%22 r=%22.6%22/%3E%3Ccircle cx=%2216%22 cy=%2212%22 r=%22.6%22/%3E%3Ccircle cx=%2212%22 cy=%226%22 r=%22.6%22/%3E%3C/g%3E%3Cpath d=%22M20 10L28 2.5M22 2.5H28V8.5%22 stroke=%22%23f7f1e3%22 stroke-width=%225.0%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M20 10L28 2.5M22 2.5H28V8.5%22 stroke=%22%234a6fe3%22 stroke-width=%222.2%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") 12 3,pointer;
+      --cur-stamp:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M16 3C19 3 20.6 5.2 20 8C19.4 10.6 18.4 12 18.6 16H25C26.2 16 27 16.8 27 18V22H5V18C5 16.8 5.8 16 7 16H13.4C13.6 12 12.6 10.6 12 8C11.4 5.2 13 3 16 3Z%22 fill=%22%234a6fe3%22 stroke=%22%234a6fe3%22 stroke-width=%221.8%22 transform=%22translate(2.0 -1.2)%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M16 3C19 3 20.6 5.2 20 8C19.4 10.6 18.4 12 18.6 16H25C26.2 16 27 16.8 27 18V22H5V18C5 16.8 5.8 16 7 16H13.4C13.6 12 12.6 10.6 12 8C11.4 5.2 13 3 16 3Z%22 fill=%22%235b3a2c%22 stroke=%22%235b3a2c%22 stroke-width=%221.8%22 transform=%22translate(-1.2 2.0)%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M16 3C19 3 20.6 5.2 20 8C19.4 10.6 18.4 12 18.6 16H25C26.2 16 27 16.8 27 18V22H5V18C5 16.8 5.8 16 7 16H13.4C13.6 12 12.6 10.6 12 8C11.4 5.2 13 3 16 3Z%22 fill=%22%23ff6b2c%22 stroke=%22%23f7f1e3%22 stroke-width=%221.8%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3CclipPath id=%22c%22%3E%3Cpath d=%22M16 3C19 3 20.6 5.2 20 8C19.4 10.6 18.4 12 18.6 16H25C26.2 16 27 16.8 27 18V22H5V18C5 16.8 5.8 16 7 16H13.4C13.6 12 12.6 10.6 12 8C11.4 5.2 13 3 16 3Z%22/%3E%3C/clipPath%3E%3Cg clip-path=%22url(%23c)%22 fill=%22%235b3a2c%22 fill-opacity=%22.45%22%3E%3Ccircle cx=%228%22 cy=%229%22 r=%22.6%22/%3E%3Ccircle cx=%2211%22 cy=%2214%22 r=%22.6%22/%3E%3Ccircle cx=%229%22 cy=%2218%22 r=%22.6%22/%3E%3Ccircle cx=%2215%22 cy=%2217%22 r=%22.6%22/%3E%3Ccircle cx=%2213%22 cy=%2221%22 r=%22.6%22/%3E%3Ccircle cx=%2218%22 cy=%2220%22 r=%22.6%22/%3E%3Ccircle cx=%2216%22 cy=%2212%22 r=%22.6%22/%3E%3Ccircle cx=%2212%22 cy=%226%22 r=%22.6%22/%3E%3C/g%3E%3Cpath d=%22M6 27H26%22 stroke=%22%23f7f1e3%22 stroke-width=%225.199999999999999%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M6 27H26%22 stroke=%22%234a6fe3%22 stroke-width=%222.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") 16 27,pointer;
+      --cur-ink:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M4 4C14 5 26.5 10 26.5 19.5C26.5 24 23 27.5 18.5 27.5C10 27.5 5 14 4 4Z%22 fill=%22%234a6fe3%22 stroke=%22%234a6fe3%22 stroke-width=%221.8%22 transform=%22translate(2.0 -1.2)%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M4 4C14 5 26.5 10 26.5 19.5C26.5 24 23 27.5 18.5 27.5C10 27.5 5 14 4 4Z%22 fill=%22%235b3a2c%22 stroke=%22%235b3a2c%22 stroke-width=%221.8%22 transform=%22translate(-1.2 2.0)%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M4 4C14 5 26.5 10 26.5 19.5C26.5 24 23 27.5 18.5 27.5C10 27.5 5 14 4 4Z%22 fill=%22%234a6fe3%22 stroke=%22%23f7f1e3%22 stroke-width=%221.8%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3CclipPath id=%22c%22%3E%3Cpath d=%22M4 4C14 5 26.5 10 26.5 19.5C26.5 24 23 27.5 18.5 27.5C10 27.5 5 14 4 4Z%22/%3E%3C/clipPath%3E%3Cg clip-path=%22url(%23c)%22 fill=%22%235b3a2c%22 fill-opacity=%22.45%22%3E%3Ccircle cx=%228%22 cy=%229%22 r=%22.6%22/%3E%3Ccircle cx=%2211%22 cy=%2214%22 r=%22.6%22/%3E%3Ccircle cx=%229%22 cy=%2218%22 r=%22.6%22/%3E%3Ccircle cx=%2215%22 cy=%2217%22 r=%22.6%22/%3E%3Ccircle cx=%2213%22 cy=%2221%22 r=%22.6%22/%3E%3Ccircle cx=%2218%22 cy=%2220%22 r=%22.6%22/%3E%3Ccircle cx=%2216%22 cy=%2212%22 r=%22.6%22/%3E%3Ccircle cx=%2212%22 cy=%226%22 r=%22.6%22/%3E%3C/g%3E%3C/svg%3E") 4 4,pointer;
+      --cur-expand:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cg transform=%22translate(1 1) scale(.78)%22%3E%3Cpath d=%22M4 3L23.5 17L15.2 18.2L19.6 26.4L14.6 29L10.4 20.6L4.6 26Z%22 fill=%22%234a6fe3%22 stroke=%22%234a6fe3%22 stroke-width=%221.8%22 transform=%22translate(2.0 -1.2)%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M4 3L23.5 17L15.2 18.2L19.6 26.4L14.6 29L10.4 20.6L4.6 26Z%22 fill=%22%235b3a2c%22 stroke=%22%235b3a2c%22 stroke-width=%221.8%22 transform=%22translate(-1.2 2.0)%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M4 3L23.5 17L15.2 18.2L19.6 26.4L14.6 29L10.4 20.6L4.6 26Z%22 fill=%22%23ff6b2c%22 stroke=%22%23f7f1e3%22 stroke-width=%221.8%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3CclipPath id=%22c%22%3E%3Cpath d=%22M4 3L23.5 17L15.2 18.2L19.6 26.4L14.6 29L10.4 20.6L4.6 26Z%22/%3E%3C/clipPath%3E%3Cg clip-path=%22url(%23c)%22 fill=%22%235b3a2c%22 fill-opacity=%22.45%22%3E%3Ccircle cx=%228%22 cy=%229%22 r=%22.6%22/%3E%3Ccircle cx=%2211%22 cy=%2214%22 r=%22.6%22/%3E%3Ccircle cx=%229%22 cy=%2218%22 r=%22.6%22/%3E%3Ccircle cx=%2215%22 cy=%2217%22 r=%22.6%22/%3E%3Ccircle cx=%2213%22 cy=%2221%22 r=%22.6%22/%3E%3Ccircle cx=%2218%22 cy=%2220%22 r=%22.6%22/%3E%3Ccircle cx=%2216%22 cy=%2212%22 r=%22.6%22/%3E%3Ccircle cx=%2212%22 cy=%226%22 r=%22.6%22/%3E%3C/g%3E%3C/g%3E%3Cpath d=%22M18.5 18.5H29.5V29.5H18.5Z%22 fill=%22%234a6fe3%22 stroke=%22%23f7f1e3%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M21 24H27M24 21V27%22 stroke=%22%23f7f1e3%22 stroke-width=%222%22 stroke-linecap=%22round%22/%3E%3C/svg%3E") 4 3,pointer;
+      --cur-collapse:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cg transform=%22translate(1 1) scale(.78)%22%3E%3Cpath d=%22M4 3L23.5 17L15.2 18.2L19.6 26.4L14.6 29L10.4 20.6L4.6 26Z%22 fill=%22%234a6fe3%22 stroke=%22%234a6fe3%22 stroke-width=%221.8%22 transform=%22translate(2.0 -1.2)%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M4 3L23.5 17L15.2 18.2L19.6 26.4L14.6 29L10.4 20.6L4.6 26Z%22 fill=%22%235b3a2c%22 stroke=%22%235b3a2c%22 stroke-width=%221.8%22 transform=%22translate(-1.2 2.0)%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M4 3L23.5 17L15.2 18.2L19.6 26.4L14.6 29L10.4 20.6L4.6 26Z%22 fill=%22%23ff6b2c%22 stroke=%22%23f7f1e3%22 stroke-width=%221.8%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3CclipPath id=%22c%22%3E%3Cpath d=%22M4 3L23.5 17L15.2 18.2L19.6 26.4L14.6 29L10.4 20.6L4.6 26Z%22/%3E%3C/clipPath%3E%3Cg clip-path=%22url(%23c)%22 fill=%22%235b3a2c%22 fill-opacity=%22.45%22%3E%3Ccircle cx=%228%22 cy=%229%22 r=%22.6%22/%3E%3Ccircle cx=%2211%22 cy=%2214%22 r=%22.6%22/%3E%3Ccircle cx=%229%22 cy=%2218%22 r=%22.6%22/%3E%3Ccircle cx=%2215%22 cy=%2217%22 r=%22.6%22/%3E%3Ccircle cx=%2213%22 cy=%2221%22 r=%22.6%22/%3E%3Ccircle cx=%2218%22 cy=%2220%22 r=%22.6%22/%3E%3Ccircle cx=%2216%22 cy=%2212%22 r=%22.6%22/%3E%3Ccircle cx=%2212%22 cy=%226%22 r=%22.6%22/%3E%3C/g%3E%3C/g%3E%3Cpath d=%22M18.5 18.5H29.5V29.5H18.5Z%22 fill=%22%234a6fe3%22 stroke=%22%23f7f1e3%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M21 24H27%22 stroke=%22%23f7f1e3%22 stroke-width=%222%22 stroke-linecap=%22round%22/%3E%3C/svg%3E") 4 3,pointer;
+      --cur-arrow:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M4 3L23.5 17L15.2 18.2L19.6 26.4L14.6 29L10.4 20.6L4.6 26Z%22 fill=%22%234a6fe3%22 stroke=%22%234a6fe3%22 stroke-width=%221.8%22 transform=%22translate(2.0 -1.2)%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M4 3L23.5 17L15.2 18.2L19.6 26.4L14.6 29L10.4 20.6L4.6 26Z%22 fill=%22%235b3a2c%22 stroke=%22%235b3a2c%22 stroke-width=%221.8%22 transform=%22translate(-1.2 2.0)%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M4 3L23.5 17L15.2 18.2L19.6 26.4L14.6 29L10.4 20.6L4.6 26Z%22 fill=%22%23ff6b2c%22 stroke=%22%23f7f1e3%22 stroke-width=%221.8%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3CclipPath id=%22c%22%3E%3Cpath d=%22M4 3L23.5 17L15.2 18.2L19.6 26.4L14.6 29L10.4 20.6L4.6 26Z%22/%3E%3C/clipPath%3E%3Cg clip-path=%22url(%23c)%22 fill=%22%235b3a2c%22 fill-opacity=%22.45%22%3E%3Ccircle cx=%228%22 cy=%229%22 r=%22.6%22/%3E%3Ccircle cx=%2211%22 cy=%2214%22 r=%22.6%22/%3E%3Ccircle cx=%229%22 cy=%2218%22 r=%22.6%22/%3E%3Ccircle cx=%2215%22 cy=%2217%22 r=%22.6%22/%3E%3Ccircle cx=%2213%22 cy=%2221%22 r=%22.6%22/%3E%3Ccircle cx=%2218%22 cy=%2220%22 r=%22.6%22/%3E%3Ccircle cx=%2216%22 cy=%2212%22 r=%22.6%22/%3E%3Ccircle cx=%2212%22 cy=%226%22 r=%22.6%22/%3E%3C/g%3E%3C/svg%3E") 4 3,default;
+      --cur-arrow-down:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cg transform=%22translate(4 3) scale(.86) translate(-4 -3)%22%3E%3Cpath d=%22M4 3L23.5 17L15.2 18.2L19.6 26.4L14.6 29L10.4 20.6L4.6 26Z%22 fill=%22%234a6fe3%22 stroke=%22%234a6fe3%22 stroke-width=%221.8%22 transform=%22translate(1 -0.6)%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M4 3L23.5 17L15.2 18.2L19.6 26.4L14.6 29L10.4 20.6L4.6 26Z%22 fill=%22%235b3a2c%22 stroke=%22%235b3a2c%22 stroke-width=%221.8%22 transform=%22translate(-0.6 1)%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M4 3L23.5 17L15.2 18.2L19.6 26.4L14.6 29L10.4 20.6L4.6 26Z%22 fill=%22%23ff6b2c%22 stroke=%22%23f7f1e3%22 stroke-width=%221.8%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3CclipPath id=%22c%22%3E%3Cpath d=%22M4 3L23.5 17L15.2 18.2L19.6 26.4L14.6 29L10.4 20.6L4.6 26Z%22/%3E%3C/clipPath%3E%3Cg clip-path=%22url(%23c)%22 fill=%22%235b3a2c%22 fill-opacity=%22.45%22%3E%3Ccircle cx=%228%22 cy=%229%22 r=%22.6%22/%3E%3Ccircle cx=%2211%22 cy=%2214%22 r=%22.6%22/%3E%3Ccircle cx=%229%22 cy=%2218%22 r=%22.6%22/%3E%3Ccircle cx=%2215%22 cy=%2217%22 r=%22.6%22/%3E%3Ccircle cx=%2213%22 cy=%2221%22 r=%22.6%22/%3E%3Ccircle cx=%2218%22 cy=%2220%22 r=%22.6%22/%3E%3Ccircle cx=%2216%22 cy=%2212%22 r=%22.6%22/%3E%3Ccircle cx=%2212%22 cy=%226%22 r=%22.6%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 4 3,default;
+      --cur-point:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M10 4.6C10 2.4 14 2.4 14 4.6V13L15.4 12.2C16.6 11.4 18 12 18.4 13.2C19.6 12.4 21.2 12.8 21.6 14.2C23.2 13.6 25 14.6 25 16.4V21C25 25.6 22 28.6 17.6 28.6H15.4C12.8 28.6 11 27.4 9.6 25.2L5.4 18.8C4.2 16.6 6.8 14.8 8.4 16.6L10 18.4Z%22 fill=%22%234a6fe3%22 stroke=%22%234a6fe3%22 stroke-width=%221.8%22 transform=%22translate(2.0 -1.2)%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M10 4.6C10 2.4 14 2.4 14 4.6V13L15.4 12.2C16.6 11.4 18 12 18.4 13.2C19.6 12.4 21.2 12.8 21.6 14.2C23.2 13.6 25 14.6 25 16.4V21C25 25.6 22 28.6 17.6 28.6H15.4C12.8 28.6 11 27.4 9.6 25.2L5.4 18.8C4.2 16.6 6.8 14.8 8.4 16.6L10 18.4Z%22 fill=%22%235b3a2c%22 stroke=%22%235b3a2c%22 stroke-width=%221.8%22 transform=%22translate(-1.2 2.0)%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M10 4.6C10 2.4 14 2.4 14 4.6V13L15.4 12.2C16.6 11.4 18 12 18.4 13.2C19.6 12.4 21.2 12.8 21.6 14.2C23.2 13.6 25 14.6 25 16.4V21C25 25.6 22 28.6 17.6 28.6H15.4C12.8 28.6 11 27.4 9.6 25.2L5.4 18.8C4.2 16.6 6.8 14.8 8.4 16.6L10 18.4Z%22 fill=%22%23ff6b2c%22 stroke=%22%23f7f1e3%22 stroke-width=%221.8%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3CclipPath id=%22c%22%3E%3Cpath d=%22M10 4.6C10 2.4 14 2.4 14 4.6V13L15.4 12.2C16.6 11.4 18 12 18.4 13.2C19.6 12.4 21.2 12.8 21.6 14.2C23.2 13.6 25 14.6 25 16.4V21C25 25.6 22 28.6 17.6 28.6H15.4C12.8 28.6 11 27.4 9.6 25.2L5.4 18.8C4.2 16.6 6.8 14.8 8.4 16.6L10 18.4Z%22/%3E%3C/clipPath%3E%3Cg clip-path=%22url(%23c)%22 fill=%22%235b3a2c%22 fill-opacity=%22.45%22%3E%3Ccircle cx=%228%22 cy=%229%22 r=%22.6%22/%3E%3Ccircle cx=%2211%22 cy=%2214%22 r=%22.6%22/%3E%3Ccircle cx=%229%22 cy=%2218%22 r=%22.6%22/%3E%3Ccircle cx=%2215%22 cy=%2217%22 r=%22.6%22/%3E%3Ccircle cx=%2213%22 cy=%2221%22 r=%22.6%22/%3E%3Ccircle cx=%2218%22 cy=%2220%22 r=%22.6%22/%3E%3Ccircle cx=%2216%22 cy=%2212%22 r=%22.6%22/%3E%3Ccircle cx=%2212%22 cy=%226%22 r=%22.6%22/%3E%3C/g%3E%3C/svg%3E") 12 3,pointer;
+      --cur-press:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M10 10.6C10 8.4 14 8.4 14 10.6V14L15.4 13.4C16.6 12.8 18 13.2 18.4 14.2C19.6 13.6 21.2 14 21.6 15.2C23.2 14.8 25 15.6 25 17.4V21C25 25.6 22 28.6 17.6 28.6H15.4C12.8 28.6 11 27.4 9.6 25.2L6 19.8C4.8 17.6 7.4 16.2 8.8 17.8L10 19Z%22 fill=%22%234a6fe3%22 stroke=%22%234a6fe3%22 stroke-width=%221.8%22 transform=%22translate(1 -0.6)%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M10 10.6C10 8.4 14 8.4 14 10.6V14L15.4 13.4C16.6 12.8 18 13.2 18.4 14.2C19.6 13.6 21.2 14 21.6 15.2C23.2 14.8 25 15.6 25 17.4V21C25 25.6 22 28.6 17.6 28.6H15.4C12.8 28.6 11 27.4 9.6 25.2L6 19.8C4.8 17.6 7.4 16.2 8.8 17.8L10 19Z%22 fill=%22%235b3a2c%22 stroke=%22%235b3a2c%22 stroke-width=%221.8%22 transform=%22translate(-0.6 1)%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M10 10.6C10 8.4 14 8.4 14 10.6V14L15.4 13.4C16.6 12.8 18 13.2 18.4 14.2C19.6 13.6 21.2 14 21.6 15.2C23.2 14.8 25 15.6 25 17.4V21C25 25.6 22 28.6 17.6 28.6H15.4C12.8 28.6 11 27.4 9.6 25.2L6 19.8C4.8 17.6 7.4 16.2 8.8 17.8L10 19Z%22 fill=%22%23ff6b2c%22 stroke=%22%23f7f1e3%22 stroke-width=%221.8%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3CclipPath id=%22c%22%3E%3Cpath d=%22M10 10.6C10 8.4 14 8.4 14 10.6V14L15.4 13.4C16.6 12.8 18 13.2 18.4 14.2C19.6 13.6 21.2 14 21.6 15.2C23.2 14.8 25 15.6 25 17.4V21C25 25.6 22 28.6 17.6 28.6H15.4C12.8 28.6 11 27.4 9.6 25.2L6 19.8C4.8 17.6 7.4 16.2 8.8 17.8L10 19Z%22/%3E%3C/clipPath%3E%3Cg clip-path=%22url(%23c)%22 fill=%22%235b3a2c%22 fill-opacity=%22.45%22%3E%3Ccircle cx=%228%22 cy=%229%22 r=%22.6%22/%3E%3Ccircle cx=%2211%22 cy=%2214%22 r=%22.6%22/%3E%3Ccircle cx=%229%22 cy=%2218%22 r=%22.6%22/%3E%3Ccircle cx=%2215%22 cy=%2217%22 r=%22.6%22/%3E%3Ccircle cx=%2213%22 cy=%2221%22 r=%22.6%22/%3E%3Ccircle cx=%2218%22 cy=%2220%22 r=%22.6%22/%3E%3Ccircle cx=%2216%22 cy=%2212%22 r=%22.6%22/%3E%3Ccircle cx=%2212%22 cy=%226%22 r=%22.6%22/%3E%3C/g%3E%3Cpath d=%22M7 7L4.5 4.5M14 6V2.5M6 12H2.5%22 stroke=%22%234a6fe3%22 stroke-width=%222%22 stroke-linecap=%22round%22/%3E%3C/svg%3E") 12 9,pointer;
+      --cur-text:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M10 5C14 5 16 6 16 9C16 6 18 5 22 5M16 9V23M10 27C14 27 16 26 16 23C16 26 18 27 22 27M13 16H19%22 stroke=%22%23f7f1e3%22 stroke-width=%226%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M10 5C14 5 16 6 16 9C16 6 18 5 22 5M16 9V23M10 27C14 27 16 26 16 23C16 26 18 27 22 27M13 16H19%22 stroke=%22%234a6fe3%22 stroke-width=%223%22 transform=%22translate(1.3 -1)%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M10 5C14 5 16 6 16 9C16 6 18 5 22 5M16 9V23M10 27C14 27 16 26 16 23C16 26 18 27 22 27M13 16H19%22 stroke=%22%235b3a2c%22 stroke-width=%223%22 transform=%22translate(-1 1.2)%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M10 5C14 5 16 6 16 9C16 6 18 5 22 5M16 9V23M10 27C14 27 16 26 16 23C16 26 18 27 22 27M13 16H19%22 stroke=%22%23ff6b2c%22 stroke-width=%222.6%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") 16 16,text;
+      --cur-inspect:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M16 4V11M16 21V28M4 16H11M21 16H28%22 stroke=%22%23f7f1e3%22 stroke-width=%226%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M16 4V11M16 21V28M4 16H11M21 16H28%22 stroke=%22%234a6fe3%22 stroke-width=%223%22 transform=%22translate(1.3 -1)%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M16 4V11M16 21V28M4 16H11M21 16H28%22 stroke=%22%235b3a2c%22 stroke-width=%223%22 transform=%22translate(-1 1.2)%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M16 4V11M16 21V28M4 16H11M21 16H28%22 stroke=%22%23ff6b2c%22 stroke-width=%222.6%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Crect x=%2212.5%22 y=%2212.5%22 width=%227%22 height=%227%22 rx=%221.5%22 fill=%22none%22 stroke=%22%23f7f1e3%22 stroke-width=%223.6%22/%3E%3Crect x=%2212.5%22 y=%2212.5%22 width=%227%22 height=%227%22 rx=%221.5%22 fill=%22none%22 stroke=%22%234a6fe3%22 stroke-width=%221.8%22/%3E%3C/svg%3E") 16 16,crosshair;
+    }
+    html.dark{
+      --cur-ink:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M4 4C14 5 26.5 10 26.5 19.5C26.5 24 23 27.5 18.5 27.5C10 27.5 5 14 4 4Z%22 fill=%22%234a6fe3%22 stroke=%22%234a6fe3%22 stroke-width=%221.8%22 transform=%22translate(2.0 -1.2)%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M4 4C14 5 26.5 10 26.5 19.5C26.5 24 23 27.5 18.5 27.5C10 27.5 5 14 4 4Z%22 fill=%22%235b3a2c%22 stroke=%22%235b3a2c%22 stroke-width=%221.8%22 transform=%22translate(-1.2 2.0)%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M4 4C14 5 26.5 10 26.5 19.5C26.5 24 23 27.5 18.5 27.5C10 27.5 5 14 4 4Z%22 fill=%22%23f7f1e3%22 stroke=%22%234a6fe3%22 stroke-width=%221.8%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22/%3E%3CclipPath id=%22c%22%3E%3Cpath d=%22M4 4C14 5 26.5 10 26.5 19.5C26.5 24 23 27.5 18.5 27.5C10 27.5 5 14 4 4Z%22/%3E%3C/clipPath%3E%3Cg clip-path=%22url(%23c)%22 fill=%22%235b3a2c%22 fill-opacity=%22.45%22%3E%3Ccircle cx=%228%22 cy=%229%22 r=%22.6%22/%3E%3Ccircle cx=%2211%22 cy=%2214%22 r=%22.6%22/%3E%3Ccircle cx=%229%22 cy=%2218%22 r=%22.6%22/%3E%3Ccircle cx=%2215%22 cy=%2217%22 r=%22.6%22/%3E%3Ccircle cx=%2213%22 cy=%2221%22 r=%22.6%22/%3E%3Ccircle cx=%2218%22 cy=%2220%22 r=%22.6%22/%3E%3Ccircle cx=%2216%22 cy=%2212%22 r=%22.6%22/%3E%3Ccircle cx=%2212%22 cy=%226%22 r=%22.6%22/%3E%3C/g%3E%3C/svg%3E") 4 4,pointer;
+    }
+    html{cursor:var(--cur-arrow)}
+    html:active{cursor:var(--cur-arrow-down)}
+    h1,h2,h3,p,.card-org,.card-role,.card-date,.card-details,.proj-tags,.clock-tag,.cat-label{cursor:var(--cur-text)}
+    a,button,[role="button"],.resume-card[role="button"],.ansil-stamp-target{cursor:var(--cur-point)}
+    a *,button *,[role="button"] *,.resume-card[role="button"] *{cursor:inherit}
+    a:active,button:active,[role="button"]:active,.resume-card[role="button"]:active,.ansil-stamp-target:active{cursor:var(--cur-press)}
+    .gh-cell{cursor:var(--cur-inspect)}
+    #copy-mail-btn{cursor:var(--cur-copy)}
+    #copy-mail-btn:active{cursor:var(--cur-press)}
+    a[target="_blank"]{cursor:var(--cur-external)}
+    #hero-ansil-stamp{cursor:var(--cur-stamp)}
+    #theme-toggle{cursor:var(--cur-ink)}
+    .resume-card[role="button"][aria-expanded="false"]{cursor:var(--cur-expand)}
+    .resume-card[role="button"][aria-expanded="true"]{cursor:var(--cur-collapse)}
+    a[target="_blank"]:active,#hero-ansil-stamp:active,#theme-toggle:active,.resume-card[role="button"][aria-expanded]:active{cursor:var(--cur-press)}
+  }
