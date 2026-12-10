@@ -492,7 +492,14 @@ void main() {
       if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
     document.title = titles[name];
-    if (currentView !== null) window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    /* Jump to the top instantly so the new view starts there.
+       We temporarily disable the global smooth-scroll to avoid animating. */
+    if (currentView !== null) {
+      const prev = document.documentElement.style.scrollBehavior;
+      document.documentElement.style.scrollBehavior = 'auto';
+      window.scrollTo(0, 0);
+      document.documentElement.style.scrollBehavior = prev;
+    }
     currentView = name;
   };
   dockBtns.forEach(btn => btn.addEventListener('click', () => {
@@ -719,35 +726,64 @@ void main() {
     }
   }
 
-  function renderGH() {
-    if (!ghDays) return;
+  /* ---- Reveal: the graph is a heatmap, so it reveals like one. While the data is on its way a cold
+     scan drifts over the grid. When the year is ready and on screen, a heat front sweeps left to right in
+     time order: each day flashes from blue to white-hot (hotter days flash bigger and longer) and cools to
+     its resting shade, while the counter adds up what the front has passed. Reduced motion: static. ---- */
+  const ghFx = !reduceMotion.matches && typeof Element.prototype.animate === 'function';
+  const GH_SWEEP = 1900;                                   /* ms for the front to cross the year */
+  const GH_HOT = ['', '#ffd7a3', '#ffe6bd', '#fff0d6', '#fff8ea'];
+  const OP = [.18, .42, .75, 1];
+  let ghStage = 'done', ghSeenAt = 0;                      /* done | wait (skeleton up) | run */
+
+  function ghSetNote() {
+    const total = ghDays.reduce((a, d) => a + d.count, 0), last = ghDays[ghDays.length - 1].date;
+    ghNote.innerHTML = ghIsSnap
+      ? `${total} contributions · snapshot from ${new Date(last + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })} · ${GH_LINK}`
+      : `${total} contributions in the last year · ${GH_LINK}`;
+  }
+
+  function renderGH(mode) {
     ghNarrow = innerWidth < 560;
-    const dow = new Date(ghDays[0].date + 'T00:00:00').getDay(), cols = [];
-    ghDays.forEach((d, i) => { const k = i + dow; (cols[(k / 7) | 0] = cols[(k / 7) | 0] || [])[k % 7] = d; });
-    const shown = cols.slice(ghNarrow ? -27 : -53);
-    const cell = 10, pitch = 13, padX = 24, top = 40;
-    const W = padX * 2 + shown.length * pitch - 3, H = top + 7 * pitch - 3 + 54;
-    const OP = [.18, .42, .75, 1];
+    const n = ghNarrow ? 27 : 53, cell = 10, pitch = 13, padX = 24, top = 40;
+    const W = padX * 2 + n * pitch - 3, H = top + 7 * pitch - 3 + 54;
+    const fy = H - 18, xr = W - padX;
+    const txt = `fill="${INK}" font-family="'Barlow Semi Condensed','Arial Narrow',sans-serif" font-weight="600"`;
     const rect = (L, x, y, extra = '') => L >= 4
       ? `<rect ${extra} x="${x}" y="${y}" width="${cell}" height="${cell}" rx="2" fill="${B}" stroke="${C}" stroke-width="1.4"/>`
       : `<rect ${extra} x="${x}" y="${y}" width="${cell}" height="${cell}" rx="2" fill="${C}" fill-opacity="${OP[L]}"/>`;
+    const plate = `<g filter="url(#rough)"><path d="${P(W, H, 20, 6)}" fill="${O}" filter="url(#gr)"/></g>`;
+    let body, label = `${n} weeks`;
 
+    if (mode === 'skeleton') {
+      let cells = '';
+      for (let ci = 0; ci < n; ci++) for (let r = 0; r < 7; r++) {
+        const h = ((ci * 7 + r + 1) * 2654435761 >>> 0) / 4294967296;      /* stable per-cell random */
+        cells += `<rect class="gh-sk" style="animation-delay:${(-(ci * .09 + r * .13 + h * 1.4)).toFixed(2)}s;--p:${(.28 + h * .5).toFixed(2)}" x="${padX + ci * pitch}" y="${top + r * pitch}" width="${cell}" height="${cell}" rx="2" fill="${h > .94 ? C : B}"/>`;
+      }
+      body = `${cells}<text class="gh-load" x="${padX}" y="${fy + 1}" ${txt} font-size="13" letter-spacing="2.6">LOADING</text>`;
+      ghHost.innerHTML = `<svg viewBox="0 0 ${W + 20} ${H + 20}" role="img" aria-label="Loading GitHub contribution graph">${plate}<g filter="url(#rough2)" transform="translate(10 10)">${body}</g></svg>`;
+      return;
+    }
+
+    const dow = new Date(ghDays[0].date + 'T00:00:00').getDay(), cols = [];
+    ghDays.forEach((d, i) => { const k = i + dow; (cols[(k / 7) | 0] = cols[(k / 7) | 0] || [])[k % 7] = d; });
+    const shown = cols.slice(-n);
     let cells = '', shownTotal = 0;
     shown.forEach((col, ci) => {
       for (let r = 0; r < 7; r++) {
         const d = col[r]; if (!d) continue;
         shownTotal += d.count;
-        cells += rect(Math.min(4, d.level | 0), padX + ci * pitch, top + r * pitch, `class="gh-cell" data-d="${d.date}" data-n="${d.count}"`);
+        const L = Math.min(4, d.level | 0);
+        cells += rect(L, padX + ci * pitch, top + r * pitch, `class="gh-cell" data-d="${d.date}" data-n="${d.count}" data-l="${L}" data-c="${ci}" data-r="${r}"`);
       }
     });
 
     const cand = []; let lastM = -1;
     shown.forEach((col, ci) => { const d = col.find(Boolean), m = +d.date.slice(5, 7); if (m !== lastM) { cand.push([ci, m]); lastM = m; } });
     if (cand.length > 1 && cand[1][0] - cand[0][0] < 3) cand.shift();
-    const txt = `fill="${INK}" font-family="'Barlow Semi Condensed','Arial Narrow',sans-serif" font-weight="600"`;
     const months = cand.map(([ci, m]) => `<text x="${padX + ci * pitch}" y="28" ${txt} font-size="10.5" letter-spacing="1.6">${monShort(m)}</text>`).join('');
 
-    const fy = H - 18, xr = W - padX;
     let legend = '';
     if (!ghNarrow) {
       const cs = xr - 48 - (5 * pitch - 3);
@@ -756,11 +792,68 @@ void main() {
         + `<text x="${xr}" y="${fy}" text-anchor="end" ${txt} font-size="10" letter-spacing="1.6">MORE</text>`;
     }
     const total = ghDays.reduce((a, d) => a + d.count, 0);
-    ghHost.innerHTML = `<svg viewBox="0 0 ${W + 20} ${H + 20}" role="img" aria-label="GitHub contribution graph for ${GH_USER}: ${total} contributions in the last year"><g filter="url(#rough)"><path d="${P(W, H, 20, 6)}" fill="${O}" filter="url(#gr)"/></g><g filter="url(#rough2)" transform="translate(10 10)">${months}${cells}${legend}<text x="${padX}" y="${fy + 1}" ${txt} font-size="13" letter-spacing="2.6">${shownTotal} CONTRIBUTIONS</text></g></svg>`;
-    const last = ghDays[ghDays.length - 1].date;
-    ghNote.innerHTML = ghIsSnap
-      ? `${total} contributions · snapshot from ${new Date(last + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })} · ${GH_LINK}`
-      : `${total} contributions in the last year · ${GH_LINK}`;
+    const front = mode === 'ignite'
+      ? `<defs><linearGradient id="ghfr"><stop offset="0" stop-color="#fff3de" stop-opacity="0"/><stop offset=".72" stop-color="#fff3de" stop-opacity=".5"/><stop offset="1" stop-color="#fff3de" stop-opacity="0"/></linearGradient></defs>`
+        + `<rect class="gh-front" x="${padX - 50}" y="${top - 8}" width="72" height="${7 * pitch + 13}" fill="url(#ghfr)" opacity="0"/>`
+      : '';
+    ghHost.innerHTML = `<svg viewBox="0 0 ${W + 20} ${H + 20}" role="img" aria-label="GitHub contribution graph for ${GH_USER}: ${total} contributions in the last year">${plate}<g filter="url(#rough2)" transform="translate(10 10)"><g class="gh-months">${months}</g>${cells}${front}<g class="gh-legend">${legend}</g><text id="gh-total" data-final="${shownTotal} CONTRIBUTIONS" x="${padX}" y="${fy + 1}" ${txt} font-size="13" letter-spacing="2.6">${mode === 'ignite' ? '0 CONTRIBUTIONS' : shownTotal + ' CONTRIBUTIONS'}</text></g></svg>`;
+    if (mode !== 'ignite') { ghSetNote(); ghStage = 'done'; }
+  }
+
+  /* The sweep: one Web Animation per cell, delayed by its week so the front moves in real time order */
+  function ghIgnite() {
+    const svg = ghHost.querySelector('svg'), cells = [...ghHost.querySelectorAll('.gh-cell')];
+    const cols = cells.reduce((m, c) => Math.max(m, +c.dataset.c + 1), 1), step = GH_SWEEP / cols;
+    const cum = new Array(cols).fill(0);
+    cells.forEach(c => { cum[+c.dataset.c] += +c.dataset.n; });
+    for (let i = 1; i < cols; i++) cum[i] += cum[i - 1];
+
+    cells.forEach(c => {
+      const L = +c.dataset.l, ci = +c.dataset.c, ri = +c.dataset.r, h = L / 4;
+      const delay = ci * step + ((ci * 31 + ri * 17) % 7) * 13;            /* slight scatter: a front, not a ruler line */
+      const rest = L >= 4 ? { fill: B, fillOpacity: 1 } : { fill: C, fillOpacity: OP[L] };
+      const frames = L === 0
+        ? [{ fillOpacity: 0 }, { fillOpacity: OP[0] }]
+        : [
+            { fill: '#2c4cb8', fillOpacity: 0, transform: 'scale(.2)' },
+            { fill: B, fillOpacity: 1, transform: `scale(${1.2 + .35 * h})`, offset: .28 },
+            { fill: GH_HOT[L], fillOpacity: 1, transform: `scale(${1.05 + .2 * h})`, offset: .55 },
+            { ...rest, transform: 'scale(1)' }
+          ];
+      c.animate(frames, { duration: 650 + L * 190, delay, easing: 'ease-out', fill: 'backwards' });
+    });
+
+    const fade = (sel, delay, dur) => { const el = svg.querySelector(sel); if (el) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: dur, delay, fill: 'backwards' }); };
+    fade('.gh-months', 0, 700);
+    fade('.gh-legend', GH_SWEEP * .8, 600);
+
+    const front = svg.querySelector('.gh-front');
+    if (front) front.animate(
+      [{ transform: 'translateX(0)', opacity: 0 }, { opacity: .85, offset: .1 }, { opacity: .85, offset: .85 }, { transform: `translateX(${cols * 13}px)`, opacity: 0 }],
+      { duration: GH_SWEEP + 200, easing: 'linear' }
+    ).onfinish = () => front.remove();
+
+    const tot = svg.querySelector('#gh-total'), t0 = performance.now();
+    const tick = now => {
+      const el = now - t0, col = Math.min(cols - 1, Math.floor(el / step));
+      if (el < GH_SWEEP + step) { tot.textContent = `${col < 0 ? 0 : cum[col]} CONTRIBUTIONS`; requestAnimationFrame(tick); }
+      else tot.textContent = tot.dataset.final;
+    };
+    requestAnimationFrame(tick);
+
+    setTimeout(() => {                                                      /* cooled down: settle into the normal, resizable graph */
+      ghStage = 'done';
+      ghNote.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500 });
+      ghSetNote();
+      if ((innerWidth < 560) !== ghNarrow) renderGH();
+    }, GH_SWEEP + 1300);
+  }
+
+  /* Plays once the data is in and the graph has been on screen a beat */
+  function ghMaybePlay() {
+    if (ghStage !== 'wait' || !ghDays || !ghSeenAt) return;
+    ghStage = 'run';
+    setTimeout(() => { renderGH('ignite'); ghIgnite(); }, Math.max(0, ghSeenAt + 700 - performance.now()));
   }
 
   const ghHide = () => { clearTimeout(ghTipTimer); ghTip.style.display = 'none'; };
@@ -781,8 +874,23 @@ void main() {
   });
   addEventListener('scroll', ghHide, { passive: true, capture: true });
   let ghRz = 0;
-  addEventListener('resize', () => { clearTimeout(ghRz); ghRz = setTimeout(() => { if (ghDays && (innerWidth < 560) !== ghNarrow) renderGH(); }, 150); }, { passive: true });
-  ghLoad().then(d => { ghDays = d; renderGH(); })
-    .catch(() => { ghNote.innerHTML = `Contribution graph is unavailable right now. See ${GH_LINK}.`; });
+  addEventListener('resize', () => {
+    clearTimeout(ghRz);
+    ghRz = setTimeout(() => {
+      if ((innerWidth < 560) === ghNarrow) return;
+      if (ghStage === 'wait') renderGH('skeleton'); else if (ghStage === 'done' && ghDays) renderGH();
+    }, 150);
+  }, { passive: true });
+
+  if (ghFx) {
+    ghStage = 'wait';
+    renderGH('skeleton');
+    if ('IntersectionObserver' in window) {
+      const seen = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { seen.disconnect(); ghSeenAt = performance.now(); ghMaybePlay(); } }, { threshold: .5 });
+      seen.observe(ghHost);
+    } else ghSeenAt = performance.now();
+  }
+  ghLoad().then(d => { ghDays = d; if (ghFx) ghMaybePlay(); else renderGH(); })
+    .catch(() => { ghStage = 'done'; ghHost.innerHTML = ''; ghNote.innerHTML = `Contribution graph is unavailable right now. See ${GH_LINK}.`; });
 
 })();

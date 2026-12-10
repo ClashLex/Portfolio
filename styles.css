@@ -360,6 +360,11 @@
   /* GitHub activity */
   .gh-wrap svg{width:100%;height:auto}
   .gh-cell:hover{stroke:#f7f1e3;stroke-width:1.6}
+  .gh-cell{transform-box:fill-box;transform-origin:center}
+  /* Waiting state: a cold scan drifting across the grid until the data arrives */
+  .gh-sk{fill-opacity:.1;animation:ghScan 1.9s ease-in-out infinite}
+  @keyframes ghScan{0%,100%{fill-opacity:.1}50%{fill-opacity:var(--p,.5)}}
+  .gh-load{animation:ghScan 1.9s ease-in-out infinite;--p:.9}
   .gh-note{margin-top:12px;font-size:13.5px}
   .gh-tip{position:fixed;z-index:70;display:none;pointer-events:none;line-height:0;white-space:nowrap;transform:translate(-50%,-100%)}
   .gh-tip svg{display:block;max-width:none}
