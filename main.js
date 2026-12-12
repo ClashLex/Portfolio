@@ -218,6 +218,42 @@ void main() {
   const $ = id => document.getElementById(id);
   const isPortfolio = Boolean($('view-home'));
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* Tab icons are often rasterized to a single frame, so supply each pose explicitly. */
+  const stampIcon = document.querySelector('link[data-stamp-icon]');
+  if (stampIcon) {
+    const restingIcon = stampIcon.href;
+    fetch(restingIcon).then(response => response.ok ? response.text() : null).then(svg => {
+      if (!svg?.startsWith('<svg ')) return;
+      const frameUrls = ['lift', 'drop', 'impact', 'bounce', 'ink'].map(frame => {
+        const still = svg.replace('<svg ', `<svg data-frame="${frame}" `);
+        return `data:image/svg+xml,${encodeURIComponent(still)}`;
+      });
+      const interval = 5_000;
+      const frameDuration = 180;
+      let timer;
+
+      function showFrame(index = 0) {
+        if (index === frameUrls.length) {
+          stampIcon.href = restingIcon;
+          timer = setTimeout(showFrame, interval - frameDuration * frameUrls.length);
+          return;
+        }
+        stampIcon.href = frameUrls[index];
+        timer = setTimeout(() => showFrame(index + 1), frameDuration);
+      }
+
+      const reset = () => {
+        clearTimeout(timer);
+        stampIcon.href = restingIcon;
+        if (!document.hidden && !reduceMotion.matches) timer = setTimeout(showFrame, interval);
+      };
+      document.addEventListener('visibilitychange', reset);
+      reduceMotion.addEventListener('change', reset);
+      reset();
+    }).catch(() => { /* The linked icons still work if frame loading fails. */ });
+  }
+
   let t = 0;
   const live = [], visible = new Set();
   const renderStamp = L => {
