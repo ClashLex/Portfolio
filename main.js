@@ -210,12 +210,14 @@ void main() {
 })(window);
 
 /* =====================================================================
-   Portfolio App
+   Shared site interactions and portfolio views
    ===================================================================== */
 (() => {
   const C = '#f7f1e3', B = '#4a6fe3', BR = '#5b3a2c', HL = '#ebe3d0', O = '#ff6b2c', INK = '#1c1512';
   const F = `fill="${C}" stroke="none"`;
   const $ = id => document.getElementById(id);
+  const isPortfolio = Boolean($('view-home'));
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let t = 0;
   const live = [], visible = new Set();
   const renderStamp = L => {
@@ -224,7 +226,7 @@ void main() {
     L.bl.innerHTML = lay(L.sc.b ? L.sc.b(i) : '');
   };
   // Only animate stamps that are actually on screen (hidden views and offscreen cards cost nothing)
-  const io = 'IntersectionObserver' in window ? new IntersectionObserver(entries => entries.forEach(e => {
+  const io = isPortfolio && 'IntersectionObserver' in window ? new IntersectionObserver(entries => entries.forEach(e => {
     const L = e.target._L; if (!L) return;
     if (e.isIntersecting) { visible.add(L); renderStamp(L); } else visible.delete(L);
   }), { rootMargin: '120px' }) : null;
@@ -268,8 +270,82 @@ void main() {
   }
   document.querySelectorAll('.dock-tip').forEach(el => { el.innerHTML = tipStamp(el.textContent.trim()); });
 
+  /* Dock tooltips: shown on hover, keyboard focus, or touch tap. */
+  const tipTargets = '.dock-btn, .icon-pill, .contact-stamp-btn';
+  let tipBtn = null, tipTimer = 0, tipLock = null, lastPtr = 'mouse', quietUntil = 0;
+  const hideTip = () => { clearTimeout(tipTimer); if (tipBtn) { tipBtn.classList.remove('tip-on'); tipBtn = null; } };
+  const showTip = btn => { if (tipLock === btn) return; hideTip(); tipBtn = btn; btn.classList.add('tip-on'); };
+  const dismissPops = () => { hideTip(); document.querySelectorAll('.stamp-toast').forEach(n => n.remove()); };
+  document.querySelectorAll(tipTargets).forEach(btn => {
+    btn.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(tipTimer);
+      tipTimer = setTimeout(() => showTip(btn), 40);
+    });
+    btn.addEventListener('pointerleave', e => { if (e.pointerType === 'touch') return; if (tipLock === btn) tipLock = null; hideTip(); });
+    btn.addEventListener('pointerdown', e => { lastPtr = e.pointerType; hideTip(); if (e.pointerType !== 'touch') tipLock = btn; });
+    btn.addEventListener('click', () => {
+      tipLock = null;
+      quietUntil = performance.now() + 1500;
+      setTimeout(() => {
+        showTip(btn);
+        if (lastPtr === 'touch' || !btn.matches(':hover')) tipTimer = setTimeout(hideTip, 1400);
+      }, 30);
+    });
+    btn.addEventListener('pointercancel', hideTip);
+    btn.addEventListener('focus', () => { if (btn.matches(':focus-visible')) showTip(btn); });
+    btn.addEventListener('blur', hideTip);
+  });
+  addEventListener('scroll', () => { if (performance.now() < quietUntil) return; dismissPops(); }, { passive: true, capture: true });
+  addEventListener('wheel', dismissPops, { passive: true });
+  addEventListener('touchmove', dismissPops, { passive: true });
+  addEventListener('blur', dismissPops);
+  document.addEventListener('visibilitychange', dismissPops);
+  document.addEventListener('pointerdown', e => { if (!e.target.closest(tipTargets)) dismissPops(); }, true);
+  document.addEventListener('keydown', e => { if (e.key !== 'Shift' && e.key !== 'Tab') dismissPops(); });
+
+  /* Theme: saved choice > system preference; InkBleed is built on the first motion-allowed toggle. */
+  const root = document.documentElement;
+  const toggleBtn = $('theme-toggle');
+  const schemeMq = matchMedia('(prefers-color-scheme: dark)');
+  let storedTheme = null;
+  try { storedTheme = localStorage.getItem('theme'); } catch (_) {}
+  const applyTheme = dark => {
+    root.classList.toggle('dark', dark);
+    const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = dark ? '#1c1512' : '#e9e4d6';
+    toggleBtn.setAttribute('aria-pressed', String(dark));
+    const drop = $('dock-drop');
+    if (drop) drop.setAttribute('fill', dark ? '#f7f1e3' : '#4a6fe3');
+  };
+  applyTheme(storedTheme ? storedTheme === 'dark' : schemeMq.matches);
+  toggleBtn.hidden = false;
+  const dockSeparator = toggleBtn.previousElementSibling;
+  if (dockSeparator?.classList.contains('dock-sep')) dockSeparator.hidden = false;
+  if (schemeMq.addEventListener) schemeMq.addEventListener('change', e => { if (!storedTheme) applyTheme(e.matches); });
+  toggleBtn.addEventListener('click', e => {
+    // The requested theme may be ahead of the DOM during a view transition.
+    const goingDark = storedTheme ? storedTheme !== 'dark' : !root.classList.contains('dark');
+    storedTheme = goingDark ? 'dark' : 'light';
+    try { localStorage.setItem('theme', storedTheme); } catch (_) {}
+    const update = () => applyTheme(storedTheme === 'dark');
+    if (reduceMotion.matches) { update(); return; }
+
+    const rect = toggleBtn.getBoundingClientRect();
+    const origin = {
+      x: (e.clientX && e.clientX > 0) ? e.clientX : rect.left + rect.width / 2,
+      y: (e.clientY && e.clientY > 0) ? e.clientY : rect.top + rect.height / 2
+    };
+    if (!inkBleed) inkBleed = new window.InkBleed();
+    inkBleed.trigger(update, origin, goingDark);
+  });
+
   const ansilStampEl = $('hero-ansil-stamp');
   if (ansilStampEl) {
+    ansilStampEl.classList.add('ansil-stamp-target');
+    ansilStampEl.setAttribute('role', 'button');
+    ansilStampEl.setAttribute('aria-label', 'Ansil — stamp');
+    ansilStampEl.setAttribute('aria-pressed', 'false');
+    ansilStampEl.tabIndex = 0;
     const hw = 136, hh = 56, hd = P(hw, hh, 11, 3.5);
     const svgWrap = ansilStampEl.querySelector('.ansil-svg');
     if (svgWrap) {
@@ -284,6 +360,33 @@ void main() {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleAnsilStamp(); }
     });
   }
+
+  /* Secret word: type it, or tap the ANSIL name five times quickly. */
+  const SECRET = 'bankai';
+  let typed = '', taps = [];
+  const release = () => {
+    if (document.querySelector('.bankai')) return;
+    const el = document.createElement('div');
+    el.className = 'bankai'; el.setAttribute('role', 'status');
+    el.innerHTML = '<b>BANKAI</b>';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1900);
+  };
+  addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
+    typed = (typed + e.key.toLowerCase()).slice(-SECRET.length);
+    if (typed === SECRET) { typed = ''; release(); }
+  });
+  ansilStampEl?.addEventListener('click', () => {
+    const now = performance.now();
+    taps = taps.filter(x => now - x < 2000).concat(now);
+    if (taps.length >= 5) { taps = []; release(); }
+  });
+
+  console.log('%c ANSIL %c Reading the source? Say hi: github.com/ClashLex. Try typing "' + SECRET + '" on the page.', 'background:#ff6b2c;color:#1c1512;font-weight:700;padding:3px 6px', 'padding:3px 6px');
+
+  // The 404 uses the shared controls but does not initialize portfolio views or the activity feed.
+  if (!isPortfolio) return;
 
   function postmarkAvatar(txt) {
     return `<svg viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#rough)" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="3.5"><circle cx="50" cy="50" r="42"/><circle cx="50" cy="50" r="35" stroke-width="1.6"/></g><g filter="url(#rough2)" fill="currentColor" font-family="'Barlow Semi Condensed','Arial Narrow',sans-serif" font-weight="700" font-size="22" letter-spacing="1" text-anchor="middle"><text x="50" y="57">${txt}</text></g></svg>`;
@@ -460,8 +563,6 @@ void main() {
 
   renderResumeCards($('hackathons-list'), hackData, true);
 
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-
   /* Resume link: set RESUME_URL to a real file (e.g. 'resume.pdf') and the button appears in Contact */
   const RESUME_URL = '';
   if (RESUME_URL) {
@@ -503,41 +604,6 @@ void main() {
   window.addEventListener('hashchange', () => showView(viewFromHash()));
   showView(viewFromHash());
 
-  /* Dock tooltips: shown on hover / keyboard focus / touch tap, dismissed by any interaction with the page */
-  const allDock = [...document.querySelectorAll('.dock-btn, .icon-pill, .contact-stamp-btn')];
-  let tipBtn = null, tipTimer = 0, tipLock = null, lastPtr = 'mouse', quietUntil = 0;
-  const hideTip = () => { clearTimeout(tipTimer); if (tipBtn) { tipBtn.classList.remove('tip-on'); tipBtn = null; } };
-  const showTip = btn => { if (tipLock === btn) return; hideTip(); tipBtn = btn; btn.classList.add('tip-on'); };
-  const dismissPops = () => { hideTip(); document.querySelectorAll('.stamp-toast').forEach(n => n.remove()); };
-  allDock.forEach(btn => {
-    btn.addEventListener('pointerenter', e => {
-      if (e.pointerType === 'touch') return;
-      clearTimeout(tipTimer);
-      tipTimer = setTimeout(() => showTip(btn), 40);
-    });
-    btn.addEventListener('pointerleave', e => { if (e.pointerType === 'touch') return; if (tipLock === btn) tipLock = null; hideTip(); });
-    btn.addEventListener('pointerdown', e => { lastPtr = e.pointerType; hideTip(); if (e.pointerType !== 'touch') tipLock = btn; });
-    /* After any press the themed popup pops back in: stays while hovered (mouse) or ~1.4s (touch) */
-    btn.addEventListener('click', () => {
-      tipLock = null;
-      quietUntil = performance.now() + 1500;
-      setTimeout(() => {
-        showTip(btn);
-        if (lastPtr === 'touch' || !btn.matches(':hover')) tipTimer = setTimeout(hideTip, 1400);
-      }, 30);
-    });
-    btn.addEventListener('pointercancel', hideTip);
-    btn.addEventListener('focus', () => { if (btn.matches(':focus-visible')) showTip(btn); });
-    btn.addEventListener('blur', hideTip);
-  });
-  addEventListener('scroll', () => { if (performance.now() < quietUntil) return; dismissPops(); }, { passive: true, capture: true });
-  addEventListener('wheel', dismissPops, { passive: true });
-  addEventListener('touchmove', dismissPops, { passive: true });
-  addEventListener('blur', dismissPops);
-    document.addEventListener('visibilitychange', dismissPops);
-  document.addEventListener('pointerdown', e => { if (!e.target.closest('.dock-btn, .icon-pill, .contact-stamp-btn')) dismissPops(); }, true);
-  document.addEventListener('keydown', e => { if (e.key !== 'Shift' && e.key !== 'Tab') dismissPops(); });
-
   /* Project filter tabs share a panel named by the selected tab. */
   const tabs = [...document.querySelectorAll('.tab-btn[data-cat]')];
   const selectTab = btn => {
@@ -570,38 +636,6 @@ void main() {
     });
   });
 
-  /* Theme: saved choice > system preference; InkBleed is built on the first motion-allowed toggle */
-  const root = document.documentElement;
-  const toggleBtn = $('theme-toggle');
-  let storedTheme = null;
-  try { storedTheme = localStorage.getItem('theme'); } catch (_) {}
-  const applyTheme = dark => {
-    root.classList.toggle('dark', dark);
-    const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = dark ? '#1c1512' : '#e9e4d6';
-    toggleBtn.setAttribute('aria-pressed', String(dark));
-    const drop = $('dock-drop');
-    if (drop) drop.setAttribute('fill', dark ? '#f7f1e3' : '#4a6fe3');
-  };
-  applyTheme(root.classList.contains('dark'));
-  const schemeMq = matchMedia('(prefers-color-scheme: dark)');
-  if (schemeMq.addEventListener) schemeMq.addEventListener('change', e => { if (!storedTheme) applyTheme(e.matches); });
-  toggleBtn.addEventListener('click', e => {
-    // The requested theme may be ahead of the DOM during a view transition.
-    const goingDark = storedTheme ? storedTheme !== 'dark' : !root.classList.contains('dark');
-    storedTheme = goingDark ? 'dark' : 'light';
-    try { localStorage.setItem('theme', storedTheme); } catch (_) {}
-    const update = () => applyTheme(storedTheme === 'dark');
-    if (reduceMotion.matches) { update(); return; }
-
-    const rect = toggleBtn.getBoundingClientRect();
-    const origin = {
-      x: (e.clientX && e.clientX > 0) ? e.clientX : rect.left + rect.width / 2,
-      y: (e.clientY && e.clientY > 0) ? e.clientY : rect.top + rect.height / 2
-    };
-    if (!inkBleed) inkBleed = new window.InkBleed();
-    inkBleed.trigger(update, origin, goingDark);
-  });
-
   /* Copy email: Clipboard API with a working fallback */
   $('copy-mail-btn').addEventListener('click', async () => {
     const btn = $('copy-mail-btn'), email = 'ansilmuhammed919@gmail.com';
@@ -627,30 +661,6 @@ void main() {
       const ok = document.execCommand('copy'); ta.remove(); done(ok);
     } catch (_) { done(false); }
   });
-
-  /* Secret word: type it, or tap the ANSIL name five times quickly */
-  const SECRET = 'bankai';
-  let typed = '', taps = [];
-  const release = () => {
-    if (document.querySelector('.bankai')) return;
-    const el = document.createElement('div');
-    el.className = 'bankai'; el.setAttribute('role', 'status');
-    el.innerHTML = '<b>BANKAI</b>';
-    document.body.appendChild(el);
-    setTimeout(() => el.remove(), 1900);
-  };
-  addEventListener('keydown', e => {
-    if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
-    typed = (typed + e.key.toLowerCase()).slice(-SECRET.length);
-    if (typed === SECRET) { typed = ''; release(); }
-  });
-  ansilStampEl.addEventListener('click', () => {
-    const now = performance.now();
-    taps = taps.filter(x => now - x < 2000).concat(now);
-    if (taps.length >= 5) { taps = []; release(); }
-  });
-
-  console.log('%c ANSIL %c Reading the source? Say hi: github.com/ClashLex. Try typing "' + SECRET + '" on the page.', 'background:#ff6b2c;color:#1c1512;font-weight:700;padding:3px 6px', 'padding:3px 6px');
 
   document.querySelectorAll('.blur-fade').forEach((el, idx) => setTimeout(() => el.classList.add('in'), 50 + idx * 75));
 
