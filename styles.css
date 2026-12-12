@@ -108,7 +108,6 @@
   .hero{display:flex;flex-direction:column;gap:26px}
   .hero-banner{
     width:100%;
-    aspect-ratio:1200/630;
     border-radius:6px;
     overflow:hidden;
     border:2px solid var(--br);
@@ -116,7 +115,7 @@
     filter:url(#rough2);
     position:relative;
   }
-  .hero-banner img{width:100%;height:100%;display:block;object-fit:cover}
+  .hero-banner img{width:100%;height:auto;display:block}
   .hero-split{
     display:grid;
     grid-template-columns:1fr;
@@ -231,26 +230,34 @@
     cursor:pointer;
   }
   .resume-card.static{cursor:inherit}
+  .accordion-card{display:block;cursor:auto}
+  .resume-toggle{
+    display:flex;
+    align-items:flex-start;
+    gap:16px;
+    width:100%;
+    padding:0;
+    border:0;
+    background:none;
+    text-align:left;
+  }
   .pm-avatar{width:48px;height:48px;flex-shrink:0}
   .card-body{flex:1;min-width:0}
   .card-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
   .card-org{font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
   .chevron{width:14px;height:14px;color:var(--muted-fg);opacity:0;transition:transform .2s ease,opacity .2s ease}
-  .resume-card:hover .chevron,.resume-card.open .chevron{opacity:1}
-  .resume-card.open .chevron{transform:rotate(90deg)}
+  .resume-toggle:hover .chevron,.resume-toggle:focus-visible .chevron,.resume-toggle[aria-expanded="true"] .chevron{opacity:1}
+  .resume-toggle[aria-expanded="true"] .chevron{transform:rotate(90deg)}
   .card-date{font-size:12px;color:var(--muted-fg);white-space:nowrap}
   @media (max-width:420px){.card-top{flex-direction:column;align-items:flex-start;gap:0}}
   .card-role{font-size:13px;color:var(--muted-fg);margin-top:2px}
+  .resume-toggle .card-role{display:block}
   .card-details{
-    max-height:0;
-    overflow:hidden;
+    margin:8px 0 0 64px;
     font-size:13.5px;
     line-height:1.6;
     color:var(--muted-fg);
-    opacity:0;
-    transition:max-height .28s ease,margin-top .2s ease,opacity .2s ease;
   }
-  .resume-card.open .card-details{max-height:400px;margin-top:8px;opacity:1}
 
   /* Skills (2x2 Editorial Grid with Risograph Ink Pills) */
   .skill-groups{
@@ -344,7 +351,7 @@
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .blur-fade{transition:none;filter:none;transform:none}
-    .dock-btn,.chevron,.card-details{transition:none}
+    .dock-btn,.chevron{transition:none}
   }
   .proj-link{
     font-size:13px;
@@ -559,16 +566,16 @@
     html{cursor:var(--cur-arrow)}
     html:active{cursor:var(--cur-arrow-down)}
     h1,h2,h3,p,.card-org,.card-role,.card-date,.card-details,.proj-tags,.clock-tag,.cat-label{cursor:var(--cur-text)}
-    a,button,[role="button"],.resume-card[role="button"],.ansil-stamp-target{cursor:var(--cur-point)}
-    a *,button *,[role="button"] *,.resume-card[role="button"] *{cursor:inherit}
-    a:active,button:active,[role="button"]:active,.resume-card[role="button"]:active,.ansil-stamp-target:active{cursor:var(--cur-press)}
+    a,button,[role="button"],.ansil-stamp-target{cursor:var(--cur-point)}
+    a *,button *,[role="button"] *{cursor:inherit}
+    a:active,button:active,[role="button"]:active,.ansil-stamp-target:active{cursor:var(--cur-press)}
     .gh-cell{cursor:var(--cur-inspect)}
     #copy-mail-btn{cursor:var(--cur-copy)}
     #copy-mail-btn:active{cursor:var(--cur-press)}
     a[target="_blank"]{cursor:var(--cur-external)}
     #hero-ansil-stamp{cursor:var(--cur-stamp)}
     #theme-toggle{cursor:var(--cur-ink)}
-    .resume-card[role="button"][aria-expanded="false"]{cursor:var(--cur-expand)}
-    .resume-card[role="button"][aria-expanded="true"]{cursor:var(--cur-collapse)}
-    a[target="_blank"]:active,#hero-ansil-stamp:active,#theme-toggle:active,.resume-card[role="button"][aria-expanded]:active{cursor:var(--cur-press)}
+    .resume-toggle[aria-expanded="false"]{cursor:var(--cur-expand)}
+    .resume-toggle[aria-expanded="true"]{cursor:var(--cur-collapse)}
+    a[target="_blank"]:active,#hero-ansil-stamp:active,#theme-toggle:active,.resume-toggle[aria-expanded]:active{cursor:var(--cur-press)}
   }
