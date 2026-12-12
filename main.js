@@ -10,7 +10,7 @@ void main() {
   gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);
 }`;
   const FRAG = `#version 300 es
-precision mediump float;
+precision highp float;
 uniform vec2 uRes;
 uniform float uDpr;
 uniform vec2 uCenter;
@@ -144,7 +144,9 @@ void main() {
 
       // Native View Transitions API for zero-lag GPU DOM cross-clip
       if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.startViewTransition(() => update());
+        const transition = document.startViewTransition(update);
+        // A newer transition can skip the animation; the theme update still runs.
+        transition.ready.catch(() => {});
       } else {
         update();
       }
@@ -227,9 +229,6 @@ void main() {
     if (e.isIntersecting) { visible.add(L); renderStamp(L); } else visible.delete(L);
   }), { rootMargin: '120px' }) : null;
   let inkBleed = null;
-  const warmInk = () => { if (!inkBleed) inkBleed = new window.InkBleed(); };
-  if ('requestIdleCallback' in window) requestIdleCallback(warmInk, { timeout: 1500 });
-  else setTimeout(warmInk, 800);
 
   const P = (w, h, s, r) => {
     const nx = Math.round(w / s), ny = Math.round(h / s), sx = w / nx, sy = h / ny, x1 = 10 + w, y1 = 10 + h;
@@ -247,7 +246,10 @@ void main() {
 
   function stamp(host, sc, label, w = 300, aria) {
     const h = w * .75, k = w / 400, a = 'stroke-linecap="round" stroke-linejoin="round"';
-    host.innerHTML = `<svg viewBox="0 0 ${w + 20} ${h + 20}" role="img" aria-label="${aria || label}"><g filter="url(#rough)"><path d="${P(w, h, 20, 7)}" fill="${O}" filter="url(#gr)"/></g><g filter="url(#rough)" transform="translate(10 10) scale(${k})"><g fill="none" stroke="${C}" stroke-width="5" ${a}>${sc.s || ''}</g><g class="mv" fill="none" stroke="${C}" stroke-width="3" ${a}></g><g class="bl" fill="none" stroke="currentColor" stroke-width="9" ${a}></g></g><g filter="url(#rough2)"><text x="${10 + 40 * k}" y="${10 + 254 * k}" fill="${INK}" font-family="'Barlow Semi Condensed','Arial Narrow',sans-serif" font-weight="700" font-size="${17 * k}" letter-spacing="${3.6 * k}">${label}</text></g></svg>`;
+    /* Animated .mv/.bl layers stay OUTSIDE the rough filter so frame updates don't
+       re-run feTurbulence/feDisplacementMap; static art keeps the filter and the
+       animated layers keep the same transform and paint order. */
+    host.innerHTML = `<svg viewBox="0 0 ${w + 20} ${h + 20}" role="img" aria-label="${aria || label}"><g filter="url(#rough)"><path d="${P(w, h, 20, 7)}" fill="${O}" filter="url(#gr)"/></g><g filter="url(#rough)" transform="translate(10 10) scale(${k})"><g fill="none" stroke="${C}" stroke-width="5" ${a}>${sc.s || ''}</g></g><g transform="translate(10 10) scale(${k})"><g class="mv" fill="none" stroke="${C}" stroke-width="3" ${a}></g><g class="bl" fill="none" stroke="currentColor" stroke-width="9" ${a}></g></g><g filter="url(#rough2)"><text x="${10 + 40 * k}" y="${10 + 254 * k}" fill="${INK}" font-family="'Barlow Semi Condensed','Arial Narrow',sans-serif" font-weight="700" font-size="${17 * k}" letter-spacing="${3.6 * k}">${label}</text></g></svg>`;
     const L = { sc, mv: host.querySelector('.mv'), bl: host.querySelector('.bl'), o: live.length * 3 };
     live.push(L); host._L = L; renderStamp(L);
     if (io) io.observe(host); else visible.add(L);
@@ -382,21 +384,37 @@ void main() {
     }
   ];
 
-  $('volunteer-list').innerHTML = volunteerData.map(v => `
-    <div class="resume-card" tabindex="0" role="button" aria-expanded="false">
-      <div class="pm-avatar">${postmarkAvatar(v.abbr)}</div>
-      <div class="card-body">
-        <div class="card-top">
-          <span class="card-org">${v.org}
-            <svg class="chevron" viewBox="0 0 16 16" fill="currentColor"><path d="M5 3l6 5-6 5z"/></svg>
-          </span>
-          <span class="card-date">${v.date}</span>
-        </div>
-        <div class="card-role">${v.role}</div>
-        <div class="card-details">${v.detail}</div>
-      </div>
-    </div>
-  `).join('');
+  function renderResumeCards(list, entries, initiallyOpen = false) {
+    list.innerHTML = entries.map((entry, index) => {
+      const detailsId = `${list.id}-${index + 1}-details`;
+      return `
+        <div class="resume-card accordion-card">
+          <button type="button" class="resume-toggle" aria-expanded="${initiallyOpen}" aria-controls="${detailsId}">
+            <span class="pm-avatar">${postmarkAvatar(entry.abbr)}</span>
+            <span class="card-body">
+              <span class="card-top">
+                <span class="card-org">${entry.org}
+                  <svg class="chevron" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3l6 5-6 5z"/></svg>
+                </span>
+                <span class="card-date">${entry.date}</span>
+              </span>
+              <span class="card-role">${entry.role}</span>
+            </span>
+          </button>
+          <div class="card-details" id="${detailsId}"${initiallyOpen ? '' : ' hidden'}>${entry.detail}${entry.result ? ` <strong>${entry.result}</strong>` : ''}</div>
+        </div>`;
+    }).join('');
+    list.querySelectorAll('.resume-toggle').forEach(button => {
+      const details = $(button.getAttribute('aria-controls'));
+      button.addEventListener('click', () => {
+        const open = details.hidden;
+        details.hidden = !open;
+        button.setAttribute('aria-expanded', String(open));
+      });
+    });
+  }
+
+  renderResumeCards($('volunteer-list'), volunteerData);
 
   const skillData = [
     { title: 'Languages', items: ['C', 'Python', 'JavaScript', 'TypeScript', 'Kotlin', 'HTML'] },
@@ -440,30 +458,7 @@ void main() {
     { abbr: 'PW', org: 'PromptWars Virtual 2026', role: 'ValenQuotient — Carbon Footprint Platform', date: '2026', detail: 'Carbon-footprint platform built for PromptWars Virtual 2026.' }
   ];
 
-  $('hackathons-list').innerHTML = hackData.map(h => `
-    <div class="resume-card open" tabindex="0" role="button" aria-expanded="true">
-      <div class="pm-avatar">${postmarkAvatar(h.abbr)}</div>
-      <div class="card-body">
-        <div class="card-top">
-          <span class="card-org">${h.org}
-            <svg class="chevron" viewBox="0 0 16 16" fill="currentColor"><path d="M5 3l6 5-6 5z"/></svg>
-          </span>
-          <span class="card-date">${h.date}</span>
-        </div>
-        <div class="card-role">${h.role}</div>
-        <div class="card-details">${h.detail}${h.result ? ` <strong>${h.result}</strong>` : ''}</div>
-      </div>
-    </div>
-  `).join('');
-
-  document.querySelectorAll('.resume-card:not(.static)').forEach(card => {
-    const toggle = () => {
-      const open = card.classList.toggle('open');
-      card.setAttribute('aria-expanded', String(open));
-    };
-    card.addEventListener('click', toggle);
-    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
-  });
+  renderResumeCards($('hackathons-list'), hackData, true);
 
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -482,7 +477,10 @@ void main() {
   const titles = { home: 'Ansil (ClashLex) — Portfolio', work: 'Work — Ansil (ClashLex)', hackathons: 'Hackathons — Ansil (ClashLex)' };
   const dockBtns = document.querySelectorAll('.dock-btn[data-view]');
   let currentView = null;
-  const viewFromHash = () => { const h = location.hash.slice(1); return views[h] ? h : 'home'; };
+  const viewFromHash = () => {
+    const hash = location.hash.slice(1);
+    return Object.prototype.hasOwnProperty.call(views, hash) ? hash : 'home';
+  };
   const showView = name => {
     if (name === currentView) return;
     Object.entries(views).forEach(([k, v]) => v.classList.toggle('active', k === name));
@@ -492,13 +490,9 @@ void main() {
       if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
     document.title = titles[name];
-    /* Jump to the top instantly so the new view starts there.
-       We temporarily disable the global smooth-scroll to avoid animating. */
     if (currentView !== null) {
-      const prev = document.documentElement.style.scrollBehavior;
-      document.documentElement.style.scrollBehavior = 'auto';
-      window.scrollTo(0, 0);
-      document.documentElement.style.scrollBehavior = prev;
+      views[name].querySelector('h1').focus({ preventScroll: true });
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     }
     currentView = name;
   };
@@ -544,9 +538,8 @@ void main() {
   document.addEventListener('pointerdown', e => { if (!e.target.closest('.dock-btn, .icon-pill, .contact-stamp-btn')) dismissPops(); }, true);
   document.addEventListener('keydown', e => { if (e.key !== 'Shift' && e.key !== 'Tab') dismissPops(); });
 
-  /* Project filter tabs (proper ARIA tabs + arrow-key support) */
+  /* Project filter tabs share a panel named by the selected tab. */
   const tabs = [...document.querySelectorAll('.tab-btn[data-cat]')];
-  pg.setAttribute('role', 'tabpanel');
   const selectTab = btn => {
     const cat = btn.dataset.cat;
     tabs.forEach(b => {
@@ -555,24 +548,29 @@ void main() {
       b.setAttribute('aria-selected', String(on));
       b.tabIndex = on ? 0 : -1;
     });
+    pg.setAttribute('aria-labelledby', btn.id);
     pg.querySelectorAll('.proj-entry').forEach(card => {
       card.classList.toggle('hidden', cat !== 'all' && card.dataset.cat !== cat);
     });
   };
   tabs.forEach((btn, i) => {
-    btn.setAttribute('role', 'tab');
-    btn.setAttribute('aria-selected', String(btn.classList.contains('active')));
-    btn.tabIndex = btn.classList.contains('active') ? 0 : -1;
     btn.addEventListener('click', () => selectTab(btn));
     btn.addEventListener('keydown', e => {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      let next;
+      switch (e.key) {
+        case 'ArrowRight': next = tabs[(i + 1) % tabs.length]; break;
+        case 'ArrowLeft': next = tabs[(i + tabs.length - 1) % tabs.length]; break;
+        case 'Home': next = tabs[0]; break;
+        case 'End': next = tabs[tabs.length - 1]; break;
+        default: return;
+      }
       e.preventDefault();
-      const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
-      next.focus(); selectTab(next);
+      selectTab(next);
+      next.focus();
     });
   });
 
-  /* Theme: saved choice > system preference; InkBleed created on first toggle */
+  /* Theme: saved choice > system preference; InkBleed is built on the first motion-allowed toggle */
   const root = document.documentElement;
   const toggleBtn = $('theme-toggle');
   let storedTheme = null;
@@ -588,16 +586,20 @@ void main() {
   const schemeMq = matchMedia('(prefers-color-scheme: dark)');
   if (schemeMq.addEventListener) schemeMq.addEventListener('change', e => { if (!storedTheme) applyTheme(e.matches); });
   toggleBtn.addEventListener('click', e => {
-    const goingDark = !root.classList.contains('dark');
+    // The requested theme may be ahead of the DOM during a view transition.
+    const goingDark = storedTheme ? storedTheme !== 'dark' : !root.classList.contains('dark');
+    storedTheme = goingDark ? 'dark' : 'light';
+    try { localStorage.setItem('theme', storedTheme); } catch (_) {}
+    const update = () => applyTheme(storedTheme === 'dark');
+    if (reduceMotion.matches) { update(); return; }
+
     const rect = toggleBtn.getBoundingClientRect();
     const origin = {
       x: (e.clientX && e.clientX > 0) ? e.clientX : rect.left + rect.width / 2,
       y: (e.clientY && e.clientY > 0) ? e.clientY : rect.top + rect.height / 2
     };
-    storedTheme = goingDark ? 'dark' : 'light';
-    try { localStorage.setItem('theme', storedTheme); } catch (_) {}
     if (!inkBleed) inkBleed = new window.InkBleed();
-    inkBleed.trigger(() => applyTheme(goingDark), origin, goingDark);
+    inkBleed.trigger(update, origin, goingDark);
   });
 
   /* Copy email: Clipboard API with a working fallback */
@@ -797,7 +799,7 @@ void main() {
         + `<rect class="gh-front" x="${padX - 50}" y="${top - 8}" width="72" height="${7 * pitch + 13}" fill="url(#ghfr)" opacity="0"/>`
       : '';
     ghHost.innerHTML = `<svg viewBox="0 0 ${W + 20} ${H + 20}" role="img" aria-label="GitHub contribution graph for ${GH_USER}: ${total} contributions in the last year">${plate}<g filter="url(#rough2)" transform="translate(10 10)"><g class="gh-months">${months}</g>${cells}${front}<g class="gh-legend">${legend}</g><text id="gh-total" data-final="${shownTotal} CONTRIBUTIONS" x="${padX}" y="${fy + 1}" ${txt} font-size="13" letter-spacing="2.6">${mode === 'ignite' ? '0 CONTRIBUTIONS' : shownTotal + ' CONTRIBUTIONS'}</text></g></svg>`;
-    if (mode !== 'ignite') { ghSetNote(); ghStage = 'done'; }
+    if (mode !== 'ignite') ghStage = 'done';
   }
 
   /* The sweep: one Web Animation per cell, delayed by its week so the front moves in real time order */
@@ -843,9 +845,8 @@ void main() {
 
     setTimeout(() => {                                                      /* cooled down: settle into the normal, resizable graph */
       ghStage = 'done';
-      ghNote.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500 });
-      ghSetNote();
       if ((innerWidth < 560) !== ghNarrow) renderGH();
+      ghSetNote();
     }, GH_SWEEP + 1300);
   }
 
@@ -853,7 +854,11 @@ void main() {
   function ghMaybePlay() {
     if (ghStage !== 'wait' || !ghDays || !ghSeenAt) return;
     ghStage = 'run';
-    setTimeout(() => { renderGH('ignite'); ghIgnite(); }, Math.max(0, ghSeenAt + 700 - performance.now()));
+    setTimeout(() => {
+      renderGH('ignite');
+      ghNote.textContent = 'Revealing contributions…';
+      ghIgnite();
+    }, Math.max(0, ghSeenAt + 700 - performance.now()));
   }
 
   const ghHide = () => { clearTimeout(ghTipTimer); ghTip.style.display = 'none'; };
@@ -890,7 +895,14 @@ void main() {
       seen.observe(ghHost);
     } else ghSeenAt = performance.now();
   }
-  ghLoad().then(d => { ghDays = d; if (ghFx) ghMaybePlay(); else renderGH(); })
+  ghLoad().then(d => {
+    ghDays = d;
+    if (ghFx) ghMaybePlay();
+    else {
+      renderGH();
+      ghSetNote();
+    }
+  })
     .catch(() => { ghStage = 'done'; ghHost.innerHTML = ''; ghNote.innerHTML = `Contribution graph is unavailable right now. See ${GH_LINK}.`; });
 
 })();

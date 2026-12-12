@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9e4d6">
+  <title>Page not found — Ansil</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: #e9e4d6;
+      --stamp-paper: #f7f1e3;
+      --ink: #2b2118;
+      --orange: #ff6b2c;
+      --blue: #4a6fe3;
+      --brown: #5b3a2c;
+    }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px; background: var(--paper); color: var(--ink); font: 500 17px/1.6 Barlow, Arial, sans-serif; }
+    main { position: relative; isolation: isolate; width: min(100%, 560px); padding: clamp(28px, 7vw, 56px); }
+    .stamp-frame, main::before { position: absolute; pointer-events: none; }
+    .stamp-frame {
+      inset: 0;
+      z-index: -2;
+      filter: drop-shadow(4px -3px 0 var(--blue)) drop-shadow(-4px 4px 0 var(--brown));
+    }
+    .stamp-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 8px;
+      background: var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 .36 0 0 0 0 .14 0 0 0 0 .05 1.1 0 0 0 -.42'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
+      /* Keep perforations the same size as the card changes shape. */
+      mask:
+        radial-gradient(circle at 50% 0, transparent 3.5px, #000 4px) center top / 16px 100% repeat-x,
+        radial-gradient(circle at 50% 100%, transparent 3.5px, #000 4px) center bottom / 16px 100% repeat-x,
+        radial-gradient(circle at 0 50%, transparent 3.5px, #000 4px) left center / 100% 16px repeat-y,
+        radial-gradient(circle at 100% 50%, transparent 3.5px, #000 4px) right center / 100% 16px repeat-y;
+      mask-composite: intersect;
+    }
+    main::before {
+      content: "";
+      inset: 11px;
+      z-index: -1;
+      border: 1px dashed var(--orange);
+      border-radius: 4px;
+      background: var(--stamp-paper);
+    }
+    .tag { color: #5a5243; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 12px 0; font: 700 clamp(2.6rem, 9vw, 4rem)/1 'Barlow Semi Condensed', 'Arial Narrow', Arial, sans-serif; }
+    p { margin: 0 0 24px; }
+    .back-link { display: inline-block; width: min(100%, 256px); border-radius: 8px; vertical-align: top; }
+    .back-link:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+    .back-link svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .stamp-face { fill: var(--orange); }
+    .back-link:hover .stamp-face, .back-link:focus-visible .stamp-face { fill: #ff854b; }
+    @media (prefers-color-scheme: dark) { :root { --paper: #1c1512; --stamp-paper: #2b211c; --ink: #f7f1e3; } .tag { color: #b6ab96; } }
+    @media (prefers-reduced-motion: no-preference) {
+      main { animation: arrive .35s ease-out both; }
+      .back-link svg { animation: stamp-float 2.2s ease-in-out 2; }
+      .back-link:hover svg, .back-link:focus-visible svg { animation-play-state: paused; }
+      .back-arrow { transition: transform .22s ease-out; }
+      .back-link:hover .back-arrow, .back-link:focus-visible .back-arrow { transform: translateX(-5px); }
+      @keyframes arrive { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes stamp-float {
+        0%, 100% { transform: translateY(0) rotate(0); }
+        50% { transform: translateY(-4px) rotate(1deg); }
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="stamp-frame" aria-hidden="true"></div>
+    <span class="tag">Ansil · ClashLex</span>
+    <h1>404 — Page not found</h1>
+    <p>That page isn’t here. Head back to the portfolio and find your way around.</p>
+    <a class="back-link" href="https://clashlex.github.io/Portfolio/" aria-label="Back to the portfolio">
+      <svg viewBox="0 0 256 72" width="256" height="72" aria-hidden="true">
+        <rect x="6" y="12" width="240" height="52" rx="7" fill="#5b3a2c"/>
+        <rect x="10" y="7" width="240" height="52" rx="7" fill="#4a6fe3"/>
+        <rect class="stamp-face" x="8" y="10" width="240" height="52" rx="7"/>
+        <rect x="13" y="15" width="230" height="42" rx="5" fill="none" stroke="#5b3a2c" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <path class="back-arrow" d="M46 36H26m0 0 8-8m-8 8 8 8" fill="none" stroke="#1c1512" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="57" y="36" dominant-baseline="central" fill="#1c1512" font-family="Barlow, Arial, sans-serif" font-size="18" font-weight="700">Back to the portfolio</text>
+      </svg>
+    </a>
+  </main>
+</body>
+</html>

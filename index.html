@@ -49,7 +49,7 @@
   </defs>
 </svg>
 
-<div class="page-shell">
+<main class="page-shell">
 
   <noscript>
     <p class="prose">This portfolio draws its stamps and sections with JavaScript. Without it, find me here:
@@ -59,7 +59,7 @@
   </noscript>
 
   <!-- VIEW 1: INDEX / HOME -->
-  <main id="view-home" class="view-panel active">
+  <div id="view-home" class="view-panel active">
     <section id="hero" class="hero blur-fade">
       <div class="hero-banner">
         <img src="hero.webp" width="1500" height="500" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='og.png'}else{this.onerror=null;this.src='https://clashlex.github.io/Portfolio/og.png'}" alt="Ansil (ClashLex) — Risograph stamp portrait" loading="eager" fetchpriority="high">
@@ -67,7 +67,7 @@
 
       <div class="hero-split">
         <div>
-          <h1 class="hero-title">Hi, I'm <span class="ansil-stamp-target" id="hero-ansil-stamp" role="button" tabindex="0" aria-pressed="false" aria-label="Ansil — hover or click to stamp"><span class="ansil-plain">Ansil</span><span class="ansil-svg" aria-hidden="true"></span></span></h1>
+          <h1 class="hero-title" tabindex="-1">Hi, I'm <span class="ansil-stamp-target" id="hero-ansil-stamp" role="button" tabindex="0" aria-pressed="false" aria-label="Ansil — hover or click to stamp"><span class="ansil-plain">Ansil</span><span class="ansil-svg" aria-hidden="true"></span></span></h1>
           <p class="hero-lead">I build web and Android projects: digital twins, sensor dashboards and webcam experiments.</p>
           <p class="hero-sub">Computer Science student at KMEA Engineering College, Kerala. Online I go by ClashLex.</p>
           <div class="hero-meta-row">
@@ -131,7 +131,7 @@
     <section id="activity" class="blur-fade">
       <h2 class="sec-h2">GitHub Activity</h2>
       <div class="gh-wrap" id="gh-graph"></div>
-      <p class="prose gh-note" id="gh-note">Loading contributions…</p>
+      <p class="prose gh-note" id="gh-note" role="status">Loading contributions…</p>
     </section>
 
     <section id="contact" class="contact-sec blur-fade">
@@ -172,40 +172,40 @@
         </button>
       </div>
     </section>
-  </main>
+  </div>
 
   <!-- VIEW 2: PROJECTS -->
-  <section id="view-projects" class="view-panel" aria-label="Projects">
+  <section id="view-projects" class="view-panel" aria-labelledby="projects-heading">
     <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px">
       <span class="pill-tag">Work</span>
-      <h2 class="contact-h2">Projects</h2>
+      <h1 class="contact-h2" id="projects-heading" tabindex="-1">Projects</h1>
       <p class="contact-p">Web, 3D and Android builds, with source code and live demos.</p>
     </div>
 
     <div style="display:flex;justify-content:center">
       <div class="tab-bar" role="tablist" aria-label="Filter projects">
-        <button type="button" class="tab-btn active" data-cat="all">All</button>
-        <button type="button" class="tab-btn" data-cat="iot">IoT &amp; 3D</button>
-        <button type="button" class="tab-btn" data-cat="web">Web Apps</button>
-        <button type="button" class="tab-btn" data-cat="app">Android</button>
+        <button type="button" class="tab-btn active" id="projects-tab-all" data-cat="all" role="tab" aria-controls="projects-grid" aria-selected="true">All</button>
+        <button type="button" class="tab-btn" id="projects-tab-iot" data-cat="iot" role="tab" aria-controls="projects-grid" aria-selected="false" tabindex="-1">IoT &amp; 3D</button>
+        <button type="button" class="tab-btn" id="projects-tab-web" data-cat="web" role="tab" aria-controls="projects-grid" aria-selected="false" tabindex="-1">Web Apps</button>
+        <button type="button" class="tab-btn" id="projects-tab-app" data-cat="app" role="tab" aria-controls="projects-grid" aria-selected="false" tabindex="-1">Android</button>
       </div>
     </div>
 
-    <div class="proj-grid" id="projects-grid"></div>
+    <div class="proj-grid" id="projects-grid" role="tabpanel" aria-labelledby="projects-tab-all" tabindex="0"></div>
   </section>
 
   <!-- VIEW 3: HACKATHONS -->
-  <section id="view-hackathons" class="view-panel" aria-label="Hackathons">
+  <section id="view-hackathons" class="view-panel" aria-labelledby="hackathons-heading">
     <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px">
       <span class="pill-tag">Hackathons</span>
-      <h2 class="contact-h2">I like building things</h2>
+      <h1 class="contact-h2" id="hackathons-heading" tabindex="-1" aria-label="Hackathons: I like building things">I like building things</h1>
     </div>
 
     <div class="card-list" id="hackathons-list"></div> 
 
   </section>
 
-</div>
+</main>
 
 <!-- Floating Bottom Glass Dock with Risograph Orange Stamp Icons -->
 <div class="dock-backdrop" aria-hidden="true"></div>
